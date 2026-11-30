@@ -1,0 +1,26 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="rb-default">Default for all crawlers</label><select id="rb-default"><option value="allow">Allow crawling</option><option value="block">Block the whole site</option></select></div>
+    <div class="field"><label for="rb-paths">Paths to block, one per line</label><textarea id="rb-paths" class="mono" style="min-height:110px" placeholder="/admin/&#10;/cart/&#10;/search"></textarea></div>
+    <div class="field"><label for="rb-ai">AI crawlers (GPTBot, ClaudeBot, Google-Extended and others)</label><select id="rb-ai"><option value="allow">Follow the default rule</option><option value="block">Block AI crawlers</option></select></div>
+    <div class="field"><label for="rb-sitemap">Sitemap URL</label><input id="rb-sitemap" type="url" placeholder="https://example.com/sitemap.xml" /></div>
+    <div class="field" style="width:200px"><label for="rb-delay">Crawl-delay in seconds (0 = none)</label><input id="rb-delay" type="number" min="0" max="60" value="0" /></div>
+  </div>
+  <div class="field"><label for="rb-out">robots.txt</label><textarea id="rb-out" class="mono" readonly style="min-height:320px"></textarea>
+    <div class="row"><button class="btn" id="rb-dl" type="button">Download robots.txt</button><button class="btn secondary" id="rb-copy" type="button">Copy</button></div>
+    <p class="status" id="rb-status" role="status"></p>
+  </div>
+</div>
+<script>
+  import { buildRobotsTxt } from '../../engine/src/index.js';
+  import { $, copyText, downloadText } from './_ui.js';
+  const v = (id: string) => ($(id) as HTMLInputElement).value;
+  const out = $('rb-out') as HTMLTextAreaElement;
+  const update = () => {
+    out.value = buildRobotsTxt({ allowAll: v('rb-default') === 'allow', disallow: v('rb-paths').split('\n'), sitemap: v('rb-sitemap'), aiPolicy: v('rb-ai'), crawlDelay: Number(v('rb-delay')) || 0 });
+  };
+  ['rb-default', 'rb-paths', 'rb-ai', 'rb-sitemap', 'rb-delay'].forEach((id) => $(id)!.addEventListener('input', update));
+  $('rb-dl')!.addEventListener('click', () => downloadText('robots.txt', out.value));
+  $('rb-copy')!.addEventListener('click', () => copyText(out.value, $('rb-status')));
+  update();
+</script>

@@ -1,0 +1,27 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="mt-title">Page title <span class="muted" id="mt-title-n"></span></label><input id="mt-title" type="text" maxlength="200" /></div>
+    <div class="field"><label for="mt-desc">Meta description <span class="muted" id="mt-desc-n"></span></label><textarea id="mt-desc" style="min-height:90px" maxlength="400"></textarea></div>
+    <div class="field"><label for="mt-url">Canonical URL</label><input id="mt-url" type="url" placeholder="https://example.com/page/" /></div>
+    <div class="field"><label for="mt-img">Social image URL (1200×630)</label><input id="mt-img" type="url" placeholder="https://example.com/og.png" /></div>
+    <div class="field"><label for="mt-site">Site name</label><input id="mt-site" type="text" /></div>
+    <label><input type="checkbox" id="mt-noindex" /> Keep this page out of search results (noindex)</label>
+  </div>
+  <div class="field"><label for="mt-out">HTML for your &lt;head&gt;</label><textarea id="mt-out" class="mono" readonly style="min-height:360px"></textarea>
+    <div class="row"><button class="btn" id="mt-copy" type="button">Copy tags</button><p class="status" id="mt-status" role="status"></p></div>
+  </div>
+</div>
+<script>
+  import { buildMetaTags } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const v = (id: string) => ($(id) as HTMLInputElement).value.trim();
+  const lenNote = (n: number, lo: number, hi: number) => `(${n} characters${n === 0 ? '' : n < lo ? ', a bit short' : n > hi ? ', may be cut off' : ', good'})`;
+  const update = () => {
+    $('mt-title-n')!.textContent = lenNote(v('mt-title').length, 30, 60);
+    $('mt-desc-n')!.textContent = lenNote(v('mt-desc').length, 70, 155);
+    ($('mt-out') as HTMLTextAreaElement).value = buildMetaTags({ title: v('mt-title'), description: v('mt-desc'), url: v('mt-url'), image: v('mt-img'), siteName: v('mt-site'), noindex: ($('mt-noindex') as HTMLInputElement).checked });
+  };
+  document.querySelectorAll('.tool input, .tool textarea:not([readonly])').forEach((el) => el.addEventListener('input', update));
+  $('mt-copy')!.addEventListener('click', () => copyText(($('mt-out') as HTMLTextAreaElement).value, $('mt-status')));
+  update();
+</script>

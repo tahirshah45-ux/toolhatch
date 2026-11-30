@@ -1,0 +1,11 @@
+---
+import Prose from '../layouts/Prose.astro';
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL;
+---
+<Prose title="Contact ToolHatch" description="Report a bug, suggest a tool or contact the team behind ToolHatch.">
+  <p>Found a bug, need a tool we do not have, or have a business question? Contact the 911 Makers team.</p>
+  {email
+    ? <p>Email: <a href={`mailto:${email}`}>{email}</a></p>
+    : <p>Use the contact options on <a href="https://911makers.com">911makers.com</a>.</p>}
+  <p>When reporting a bug, include the tool name, your browser and what you expected to happen. Please do not send private files or passwords.</p>
+</Prose>

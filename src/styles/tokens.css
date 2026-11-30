@@ -1,0 +1,35 @@
+/* ToolHatch design tokens. Separate from every other 911 Makers brand. */
+:root {
+  --th-yellow: #FFC23D;
+  --th-yellow-soft: #FFF3D1;
+  --th-cobalt: #2B4FE0;
+  --th-cobalt-dark: #1E3BB3;
+  --th-cobalt-soft: #E7ECFF;
+  --th-ink: #111317;
+  --th-ink-2: #3A3F48;
+  --th-slate: #5B616E;
+  --th-line: #E3E6EB;
+  --th-line-strong: #B8BEC8;
+  --th-paper: #F6F7F9;
+  --th-white: #FFFFFF;
+  --th-danger: #B42318;
+  --th-success: #067647;
+
+  --th-tint-pdf: #FFE1DC;
+  --th-tint-image: #E7ECFF;
+  --th-tint-seo: #DDF4E4;
+  --th-tint-developer: #ECE6FF;
+  --th-tint-text: #FFF3D1;
+  --th-tint-calculators: #E0F2F6;
+  --th-tint-generators: #FFE9F3;
+  --th-tint-converters: #F1EBDD;
+
+  --th-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --th-font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --th-font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --th-radius-sm: 10px;
+  --th-radius: 16px;
+  --th-radius-lg: 20px;
+  --th-max: 1200px;
+}

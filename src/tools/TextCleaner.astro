@@ -1,0 +1,25 @@
+<div class="field"><label for="tc-in">Text to clean</label><textarea id="tc-in"></textarea></div>
+<fieldset style="border:0;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px 22px">
+  <legend class="label" style="margin-bottom:8px">Remove</legend>
+  <label><input type="checkbox" id="tc-spaces" checked /> Extra spaces</label>
+  <label><input type="checkbox" id="tc-join" checked /> Join broken lines</label>
+  <label><input type="checkbox" id="tc-empty" /> Empty lines</label>
+  <label><input type="checkbox" id="tc-all" /> All line breaks</label>
+  <label><input type="checkbox" id="tc-tabs" checked /> Tabs</label>
+  <label><input type="checkbox" id="tc-trim" checked /> Spaces at line start and end</label>
+</fieldset>
+<div class="row"><button class="btn" id="tc-go" type="button">Clean text</button><button class="btn secondary" id="tc-copy" type="button">Copy result</button></div>
+<p class="status" id="tc-status" role="status"></p>
+<div class="field"><label for="tc-out">Result</label><textarea id="tc-out" readonly></textarea></div>
+<script>
+  import { cleanText } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const ck = (id: string) => ($(id) as HTMLInputElement).checked;
+  const out = $('tc-out') as HTMLTextAreaElement, st = $('tc-status')!;
+  $('tc-go')!.addEventListener('click', () => {
+    const src = ($('tc-in') as HTMLTextAreaElement).value;
+    out.value = cleanText(src, { spaces: ck('tc-spaces'), joinLines: ck('tc-join'), emptyLines: ck('tc-empty'), allBreaks: ck('tc-all'), tabs: ck('tc-tabs'), trim: ck('tc-trim') });
+    setStatus(st, `Removed ${src.length - out.value.length} characters.`, 'ok');
+  });
+  $('tc-copy')!.addEventListener('click', () => copyText(out.value, st));
+</script>

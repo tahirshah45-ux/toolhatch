@@ -1,0 +1,27 @@
+<div class="field"><label for="hs-in">Text to hash</label><textarea id="hs-in" spellcheck="false"></textarea></div>
+<div id="hs-out" style="display:grid;gap:10px;margin-top:16px"></div>
+<p class="status" id="hs-status" role="status"></p>
+<script>
+  import { $, setStatus, copyText } from './_ui.js';
+  const algs = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'];
+  const box = $('hs-out')!, st = $('hs-status')!;
+  box.innerHTML = '';
+  const rows = algs.map((a) => {
+    const wrap = document.createElement('div'); wrap.className = 'field';
+    const label = document.createElement('span'); label.className = 'label'; label.textContent = a;
+    const line = document.createElement('div'); line.className = 'row';
+    const code = document.createElement('code'); code.className = 'output mono'; code.style.flex = '1';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn secondary'; btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', `Copy ${a} hash`);
+    btn.addEventListener('click', () => copyText(code.textContent || '', st));
+    line.append(code, btn); wrap.append(label, line); box.append(wrap);
+    return { a, code };
+  });
+  const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const update = async () => {
+    const data = new TextEncoder().encode(($('hs-in') as HTMLTextAreaElement).value);
+    for (const r of rows) r.code.textContent = hex(await crypto.subtle.digest(r.a, data));
+  };
+  $('hs-in')!.addEventListener('input', update);
+  update();
+</script>

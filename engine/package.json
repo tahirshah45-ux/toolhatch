@@ -1,0 +1,11 @@
+{
+  "name": "@toolhatch/engine",
+  "version": "0.1.0",
+  "description": "Browser-side processing functions behind ToolHatch's free online tools.",
+  "type": "module",
+  "main": "src/index.js",
+  "license": "MIT",
+  "author": "Tahir Shah Bukhari <https://911makers.com>",
+  "homepage": "https://toolhatch.app",
+  "sideEffects": false
+}

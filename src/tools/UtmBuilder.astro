@@ -1,0 +1,29 @@
+<div class="grid-2">
+  <div class="field"><label for="ut-url">Website URL *</label><input id="ut-url" type="url" placeholder="https://example.com/offer/" /></div>
+  <div class="field"><label for="ut-source">Campaign source * (utm_source)</label><input id="ut-source" type="text" placeholder="facebook, google, newsletter" /></div>
+  <div class="field"><label for="ut-medium">Campaign medium * (utm_medium)</label><input id="ut-medium" type="text" placeholder="cpc, social, email" /></div>
+  <div class="field"><label for="ut-campaign">Campaign name * (utm_campaign)</label><input id="ut-campaign" type="text" placeholder="black_friday_2026" /></div>
+  <div class="field"><label for="ut-term">Campaign term (utm_term)</label><input id="ut-term" type="text" placeholder="paid keyword" /></div>
+  <div class="field"><label for="ut-content">Campaign content (utm_content)</label><input id="ut-content" type="text" placeholder="blue_banner" /></div>
+</div>
+<label style="display:block;margin:12px 0"><input type="checkbox" id="ut-lower" checked /> Convert values to lowercase</label>
+<div class="row" style="align-items:center"><output id="ut-out" class="output mono" style="flex:1;min-height:46px" aria-live="polite"></output><button class="btn" id="ut-copy" type="button">Copy link</button></div>
+<p class="status" id="ut-status" role="status"></p>
+<script>
+  import { buildUtmUrl } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const v = (id: string) => { const x = ($(id) as HTMLInputElement).value.trim(); return ($('ut-lower') as HTMLInputElement).checked ? x.toLowerCase() : x; };
+  const st = $('ut-status')!;
+  const update = () => {
+    const base = ($('ut-url') as HTMLInputElement).value.trim();
+    if (!base) { $('ut-out')!.textContent = ''; setStatus(st, 'Enter a URL to start.'); return; }
+    try {
+      $('ut-out')!.textContent = buildUtmUrl(base, { utm_source: v('ut-source'), utm_medium: v('ut-medium'), utm_campaign: v('ut-campaign'), utm_term: v('ut-term'), utm_content: v('ut-content') });
+      const missing = ['source', 'medium', 'campaign'].filter((k) => !v('ut-' + k));
+      setStatus(st, missing.length ? `Add ${missing.join(', ')} for complete tracking.` : 'Link ready.', missing.length ? '' : 'ok');
+    } catch (e: any) { $('ut-out')!.textContent = ''; setStatus(st, e.message, 'error'); }
+  };
+  ['ut-url', 'ut-source', 'ut-medium', 'ut-campaign', 'ut-term', 'ut-content', 'ut-lower'].forEach((id) => $(id)!.addEventListener('input', update));
+  $('ut-copy')!.addEventListener('click', () => copyText($('ut-out')!.textContent || '', st));
+  update();
+</script>

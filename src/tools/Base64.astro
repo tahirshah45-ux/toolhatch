@@ -1,0 +1,19 @@
+<div class="field"><label for="b64-in">Input</label><textarea id="b64-in" class="mono" spellcheck="false"></textarea></div>
+<div class="row" style="margin:14px 0">
+  <button class="btn" id="b64-enc" type="button">Encode to Base64</button>
+  <button class="btn secondary" id="b64-dec" type="button">Decode Base64</button>
+  <button class="btn secondary" id="b64-copy" type="button">Copy result</button>
+</div>
+<p class="status" id="b64-status" role="status"></p>
+<div class="field"><label for="b64-out">Result</label><textarea id="b64-out" class="mono" readonly spellcheck="false"></textarea></div>
+<script>
+  import { base64Encode, base64Decode } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const inp = $('b64-in') as HTMLTextAreaElement, out = $('b64-out') as HTMLTextAreaElement, st = $('b64-status')!;
+  const run = (fn: (s: string) => string, label: string) => {
+    try { out.value = fn(inp.value); setStatus(st, label, 'ok'); } catch (e: any) { out.value = ''; setStatus(st, e.message, 'error'); }
+  };
+  $('b64-enc')!.addEventListener('click', () => run(base64Encode, 'Encoded.'));
+  $('b64-dec')!.addEventListener('click', () => run(base64Decode, 'Decoded.'));
+  $('b64-copy')!.addEventListener('click', () => copyText(out.value, st));
+</script>

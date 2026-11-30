@@ -1,0 +1,19 @@
+<div class="field"><label for="url-in">Input</label><textarea id="url-in" class="mono" spellcheck="false"></textarea></div>
+<div class="row" style="margin:14px 0">
+  <button class="btn" id="url-enc" type="button">Encode</button>
+  <button class="btn secondary" id="url-dec" type="button">Decode</button>
+  <button class="btn secondary" id="url-copy" type="button">Copy result</button>
+</div>
+<p class="status" id="url-status" role="status"></p>
+<div class="field"><label for="url-out">Result</label><textarea id="url-out" class="mono" readonly spellcheck="false"></textarea></div>
+<script>
+  import { urlEncode, urlDecode } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const inp = $('url-in') as HTMLTextAreaElement, out = $('url-out') as HTMLTextAreaElement, st = $('url-status')!;
+  const run = (fn: (s: string) => string, label: string) => {
+    try { out.value = fn(inp.value); setStatus(st, label, 'ok'); } catch (e: any) { out.value = ''; setStatus(st, e.message, 'error'); }
+  };
+  $('url-enc')!.addEventListener('click', () => run(urlEncode, 'Encoded.'));
+  $('url-dec')!.addEventListener('click', () => run(urlDecode, 'Decoded.'));
+  $('url-copy')!.addEventListener('click', () => copyText(out.value, st));
+</script>

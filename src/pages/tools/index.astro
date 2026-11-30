@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { activeCategories, toolsIn, tools } from '../../data/tools';
+---
+<Base title="All Free Online Tools" description={`Browse all ${tools.length} ToolHatch tools by category: SEO, developer, text, generators, converters and calculators.`}>
+  <div class="wrap page">
+    <h1>All tools</h1>
+    {activeCategories().map((c) => (
+      <section>
+        <h2><a href={`/category/${c.id}/`}>{c.name} tools</a></h2>
+        <p class="muted">{c.description}</p>
+        <div class="grid">{toolsIn(c.id).map((t) => <ToolCard tool={t} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .page { padding-top: 40px; }
+  h1 { font-size: 44px; }
+  section { margin-top: 36px; }
+  h2 { font-size: 26px; } h2 a { color: var(--th-ink); text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+</style>

@@ -1,0 +1,27 @@
+<div class="field"><label for="kd-in">Page text</label><textarea id="kd-in" style="min-height:220px"></textarea></div>
+<div class="row" style="margin:14px 0">
+  <div class="field" style="width:200px"><label for="kd-n">Show</label><select id="kd-n"><option value="1">Single words</option><option value="2">Two-word phrases</option><option value="3">Three-word phrases</option></select></div>
+  <label style="padding-bottom:10px"><input type="checkbox" id="kd-stop" /> Include stop words</label>
+</div>
+<p class="status" id="kd-status" role="status"></p>
+<div style="overflow-x:auto"><table class="kd"><thead><tr><th scope="col">Term</th><th scope="col">Count</th><th scope="col">Density</th></tr></thead><tbody id="kd-body"></tbody></table></div>
+<style>
+  .kd { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .kd th, .kd td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--th-line); }
+  .kd th { font-size: 13px; color: var(--th-slate); }
+</style>
+<script>
+  import { keywordDensity } from '../../engine/src/index.js';
+  import { $, setStatus } from './_ui.js';
+  const body = $('kd-body')!, st = $('kd-status')!;
+  const update = () => {
+    const r = keywordDensity(($('kd-in') as HTMLTextAreaElement).value, { n: Number(($('kd-n') as HTMLSelectElement).value), includeStopWords: ($('kd-stop') as HTMLInputElement).checked });
+    body.replaceChildren(...r.rows.map((row) => {
+      const tr = document.createElement('tr');
+      [row.term, String(row.count), row.density.toFixed(2) + '%'].forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); });
+      return tr;
+    }));
+    setStatus(st, r.total ? `${r.total.toLocaleString('en-US')} words analysed.` : '');
+  };
+  ['kd-in', 'kd-n', 'kd-stop'].forEach((id) => $(id)!.addEventListener('input', update));
+</script>

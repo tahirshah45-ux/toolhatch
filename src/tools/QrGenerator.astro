@@ -1,0 +1,54 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="qr-type">QR code type</label>
+      <select id="qr-type"><option value="url">Website link</option><option value="text">Plain text</option><option value="email">Email</option><option value="phone">Phone call</option><option value="sms">SMS</option><option value="wifi">Wi-Fi network</option></select>
+    </div>
+    <div class="field" data-for="url"><label for="qr-url">URL</label><input id="qr-url" type="url" value="https://" /></div>
+    <div class="field" data-for="text"><label for="qr-text">Text</label><textarea id="qr-text" style="min-height:100px"></textarea></div>
+    <div class="field" data-for="email"><label for="qr-email">Email address</label><input id="qr-email" type="text" /></div>
+    <div class="field" data-for="email"><label for="qr-subject">Subject (optional)</label><input id="qr-subject" type="text" /></div>
+    <div class="field" data-for="phone sms"><label for="qr-phone">Phone number with country code</label><input id="qr-phone" type="text" placeholder="+1 555 123 4567" /></div>
+    <div class="field" data-for="sms"><label for="qr-sms">Message</label><input id="qr-sms" type="text" /></div>
+    <div class="field" data-for="wifi"><label for="qr-ssid">Network name (SSID)</label><input id="qr-ssid" type="text" /></div>
+    <div class="field" data-for="wifi"><label for="qr-pass">Password</label><input id="qr-pass" type="text" /></div>
+    <div class="field" data-for="wifi"><label for="qr-sec">Security</label><select id="qr-sec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option></select></div>
+    <div class="row">
+      <div class="field" style="width:110px"><label for="qr-fg">Color</label><input id="qr-fg" type="color" value="#111317" style="height:44px;width:100%" /></div>
+      <div class="field" style="width:110px"><label for="qr-bg">Background</label><input id="qr-bg" type="color" value="#ffffff" style="height:44px;width:100%" /></div>
+      <div class="field" style="width:140px"><label for="qr-size">PNG size</label><select id="qr-size"><option>512</option><option selected>1024</option><option>2048</option></select></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+    <canvas id="qr-canvas" width="280" height="280" role="img" aria-label="QR code preview" style="width:280px;height:280px;border:1px solid var(--th-line);border-radius:12px"></canvas>
+    <div class="row"><button class="btn" id="qr-png" type="button">Download PNG</button><button class="btn secondary" id="qr-svg" type="button">Download SVG</button></div>
+    <p class="status" id="qr-status" role="status"></p>
+  </div>
+</div>
+<script>
+  import QRCode from 'qrcode';
+  import { buildQrPayload } from '../../engine/src/index.js';
+  import { $, setStatus, downloadText } from './_ui.js';
+  const v = (id: string) => ($(id) as HTMLInputElement).value;
+  const st = $('qr-status')!, canvas = $('qr-canvas') as HTMLCanvasElement;
+  const payload = () => buildQrPayload(v('qr-type'), { url: v('qr-url'), text: v('qr-type') === 'sms' ? v('qr-sms') : v('qr-text'), email: v('qr-email'), subject: v('qr-subject'), phone: v('qr-phone'), ssid: v('qr-ssid'), password: v('qr-pass'), security: v('qr-sec') });
+  const opts = () => ({ errorCorrectionLevel: 'M' as const, margin: 2, color: { dark: v('qr-fg'), light: v('qr-bg') } });
+  const showFields = () => document.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = !el.dataset.for!.split(' ').includes(v('qr-type')); });
+  const render = async () => {
+    showFields();
+    const data = payload();
+    if (!data || data === 'https://' || data === 'tel:' || data === 'mailto:') { canvas.getContext('2d')!.clearRect(0, 0, 280, 280); setStatus(st, 'Enter your details to create the code.'); return; }
+    try { await QRCode.toCanvas(canvas, data, { ...opts(), width: 280 }); setStatus(st, 'Scan it with your phone camera to test before printing.', 'ok'); }
+    catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  document.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener('input', render));
+  $('qr-png')!.addEventListener('click', async () => {
+    const data = payload(); if (!data) return;
+    const url = await QRCode.toDataURL(data, { ...opts(), width: Number(v('qr-size')) });
+    const a = document.createElement('a'); a.href = url; a.download = 'qr-code.png'; a.click();
+  });
+  $('qr-svg')!.addEventListener('click', async () => {
+    const data = payload(); if (!data) return;
+    downloadText('qr-code.svg', await QRCode.toString(data, { ...opts(), type: 'svg' }), 'image/svg+xml');
+  });
+  render();
+</script>

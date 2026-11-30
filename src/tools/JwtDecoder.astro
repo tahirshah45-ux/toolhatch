@@ -1,0 +1,24 @@
+<div class="field"><label for="jw-in">JSON Web Token</label><textarea id="jw-in" class="mono" spellcheck="false" placeholder="eyJhbGciOi..."></textarea></div>
+<p class="status" id="jw-status" role="status" style="margin-top:12px"></p>
+<div class="grid-2">
+  <div class="field"><span class="label">Header</span><pre class="output mono" id="jw-h"></pre></div>
+  <div class="field"><span class="label">Payload</span><pre class="output mono" id="jw-p"></pre></div>
+</div>
+<div class="field" style="margin-top:12px"><span class="label">Times (your local time)</span><pre class="output" id="jw-t"></pre></div>
+<script>
+  import { decodeJwt } from '../../engine/src/index.js';
+  import { $, setStatus } from './_ui.js';
+  const st = $('jw-status')!;
+  const fmt = (s: any) => (typeof s === 'number' ? new Date(s * 1000).toLocaleString() : 'not set');
+  $('jw-in')!.addEventListener('input', () => {
+    const v = ($('jw-in') as HTMLTextAreaElement).value.trim();
+    if (!v) { ['jw-h', 'jw-p', 'jw-t'].forEach((id) => ($(id)!.textContent = '')); setStatus(st, ''); return; }
+    try {
+      const r = decodeJwt(v);
+      $('jw-h')!.textContent = JSON.stringify(r.header, null, 2);
+      $('jw-p')!.textContent = JSON.stringify(r.payload, null, 2);
+      $('jw-t')!.textContent = `Issued at (iat): ${fmt(r.payload.iat)}\nNot before (nbf): ${fmt(r.payload.nbf)}\nExpires (exp): ${fmt(r.payload.exp)}`;
+      setStatus(st, `${r.status}. Signature ${r.hasSignature ? 'present, not verified' : 'missing'}.`, r.status === 'Expired' ? 'error' : 'ok');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  });
+</script>

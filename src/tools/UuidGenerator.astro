@@ -1,0 +1,22 @@
+<div class="row">
+  <div class="field" style="width:160px"><label for="uu-n">How many</label><input id="uu-n" type="number" min="1" max="1000" value="5" /></div>
+  <div class="field" style="width:180px"><label for="uu-case">Letter case</label><select id="uu-case"><option value="lower">lowercase</option><option value="upper">UPPERCASE</option></select></div>
+  <button class="btn" id="uu-go" type="button">Generate</button>
+  <button class="btn secondary" id="uu-copy" type="button">Copy all</button>
+</div>
+<p class="status" id="uu-status" role="status"></p>
+<div class="field"><label for="uu-out">UUIDs</label><textarea id="uu-out" class="mono" readonly></textarea></div>
+<script>
+  import { $, setStatus, copyText } from './_ui.js';
+  const out = $('uu-out') as HTMLTextAreaElement, st = $('uu-status')!;
+  const gen = () => {
+    const n = Math.min(1000, Math.max(1, Math.floor(Number(($('uu-n') as HTMLInputElement).value) || 1)));
+    const upper = ($('uu-case') as HTMLSelectElement).value === 'upper';
+    const list = Array.from({ length: n }, () => crypto.randomUUID());
+    out.value = (upper ? list.map((u) => u.toUpperCase()) : list).join('\n');
+    setStatus(st, `Generated ${n} UUID${n > 1 ? 's' : ''}.`, 'ok');
+  };
+  $('uu-go')!.addEventListener('click', gen);
+  $('uu-copy')!.addEventListener('click', () => copyText(out.value, st));
+  gen();
+</script>

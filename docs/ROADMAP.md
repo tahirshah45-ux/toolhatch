@@ -1,0 +1,23 @@
+# ToolHatch roadmap
+
+Source plans: 911 Makers project docs 33 (free tools site plan) and 34 (domains, ads, Founder Office).
+
+## Phase 1 (weeks 1–3): 45 tools
+- [x] Batch 1: 22 tools (developer, text, generators, SEO, converters, calculators). Engine tests and browser QA pass.
+- [ ] Batch 2: PDF tools ported from the iLovePDF clone engine (pdf-lib, PDF.js): merge, split, rotate, reorder, JPG/PNG to PDF, PDF to JPG, watermark, page numbers, crop, compress (re-save).
+- [ ] Batch 3: image compress, resize, crop, HEIC to JPG, WebP/PNG/JPG convert, image to text (OCR, tesseract.js).
+- [ ] Domain bought and connected (Founder approval), Search Console and Bing Webmaster verified, sitemap submitted.
+
+## Phase 2 (weeks 4–7): +40 tools
+Long-tail converters and calculators from doc 33 section 5.2, color palette tools, contrast checker, signature generator.
+
+## Phase 3 (weeks 8–12): +35 tools
+Server SEO tools (meta analyzer, header checker, redirect checker, broken links) behind SSRF-safe Vercel functions, US tax and small-business calculators, Founder's niche list.
+
+## Ads
+1. Launch with ads off. Add Adsterra banner/native only after the domain is live (no popunder, social bar or push).
+2. At 30+ tools with all policy pages: remove Adsterra, add AdSense code site-wide, `ads.txt`, consent message, request review.
+3. After approval: rewarded ads (opt-in) for premium actions only.
+
+## Founder Office
+Tool Sites module on 911 HQ Founder Office (911makers.com/founder): sites, repos, deploy status, AdSense + Adsterra earnings, Search Console. Keys in Vercel env only.

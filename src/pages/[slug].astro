@@ -1,0 +1,45 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { tools } from '../data/tools';
+import JsonFormatter from '../tools/JsonFormatter.astro';
+import Base64 from '../tools/Base64.astro';
+import UrlCodec from '../tools/UrlCodec.astro';
+import YamlJson from '../tools/YamlJson.astro';
+import UuidGenerator from '../tools/UuidGenerator.astro';
+import HashGenerator from '../tools/HashGenerator.astro';
+import JwtDecoder from '../tools/JwtDecoder.astro';
+import WordCounter from '../tools/WordCounter.astro';
+import CaseConverter from '../tools/CaseConverter.astro';
+import TextCleaner from '../tools/TextCleaner.astro';
+import PasswordGenerator from '../tools/PasswordGenerator.astro';
+import QrGenerator from '../tools/QrGenerator.astro';
+import MetaTagGenerator from '../tools/MetaTagGenerator.astro';
+import RobotsTxtGenerator from '../tools/RobotsTxtGenerator.astro';
+import SlugGenerator from '../tools/SlugGenerator.astro';
+import SerpPreview from '../tools/SerpPreview.astro';
+import UtmBuilder from '../tools/UtmBuilder.astro';
+import KeywordDensity from '../tools/KeywordDensity.astro';
+import TemperatureConverter from '../tools/TemperatureConverter.astro';
+import PercentageCalculator from '../tools/PercentageCalculator.astro';
+import MarginCalculator from '../tools/MarginCalculator.astro';
+import SalaryHourly from '../tools/SalaryHourly.astro';
+
+const ui: Record<string, any> = {
+  'json-formatter': JsonFormatter, 'base64-encode-decode': Base64, 'url-encode-decode': UrlCodec,
+  'yaml-to-json': YamlJson, 'uuid-generator': UuidGenerator, 'hash-generator': HashGenerator, 'jwt-decoder': JwtDecoder,
+  'word-counter': WordCounter, 'case-converter': CaseConverter, 'text-cleaner': TextCleaner,
+  'password-generator': PasswordGenerator, 'qr-code-generator': QrGenerator,
+  'meta-tag-generator': MetaTagGenerator, 'robots-txt-generator': RobotsTxtGenerator, 'slug-generator': SlugGenerator,
+  'serp-snippet-preview': SerpPreview, 'utm-builder': UtmBuilder, 'keyword-density-checker': KeywordDensity,
+  'celsius-to-fahrenheit': TemperatureConverter, 'percentage-calculator': PercentageCalculator,
+  'margin-calculator': MarginCalculator, 'salary-to-hourly-calculator': SalaryHourly,
+};
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const UI = ui[tool.slug];
+if (!UI) throw new Error(`No UI component registered for tool "${tool.slug}"`);
+---
+<ToolLayout tool={tool}><UI /></ToolLayout>

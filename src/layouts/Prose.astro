@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; updated?: string }
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <article class="wrap prose">
+    <h1>{title}</h1>
+    {updated && <p class="muted">Last updated: {updated}</p>}
+    <slot />
+  </article>
+</Base>
+<style>
+  .prose { max-width: 760px; padding-top: 40px; font-size: 17px; color: var(--th-ink-2); }
+  .prose h1 { font-size: 42px; color: var(--th-ink); margin-bottom: 8px; }
+  .prose :global(h2) { font-size: 24px; color: var(--th-ink); margin: 32px 0 8px; }
+  .prose :global(li) { margin-bottom: 6px; }
+</style>

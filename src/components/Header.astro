@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { activeCategories } from '../data/tools';
+const cats = activeCategories();
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand"><Logo size={34} /><span>ToolHatch</span></a>
+    <nav aria-label="Main">
+      {cats.map((c) => <a href={`/category/${c.id}/`}>{c.name}</a>)}
+      <a href="/tools/" class="all">All tools</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { background: var(--th-white); border-bottom: 1px solid var(--th-line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--th-ink); font-family: var(--th-font-display); font-weight: 800; font-size: 23px; letter-spacing: -0.03em; }
+  nav { display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--th-ink-2); font-size: 15px; font-weight: 500; }
+  nav a:hover { background: var(--th-paper); color: var(--th-ink); }
+  nav a.all { background: var(--th-yellow); color: var(--th-ink); font-weight: 600; }
+</style>

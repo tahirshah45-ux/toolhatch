@@ -1,0 +1,17 @@
+<div class="field"><label for="sg-in">Title or text</label><input id="sg-in" type="text" placeholder="10 Best Free PDF Tools for Small Businesses in 2026" /></div>
+<div class="row" style="margin:14px 0">
+  <div class="field" style="width:170px"><label for="sg-sep">Separator</label><select id="sg-sep"><option value="-">Hyphen (-)</option><option value="_">Underscore (_)</option></select></div>
+  <div class="field" style="width:170px"><label for="sg-max">Max length (0 = none)</label><input id="sg-max" type="number" min="0" max="200" value="0" /></div>
+  <label style="padding-bottom:10px"><input type="checkbox" id="sg-stop" /> Remove stop words</label>
+</div>
+<div class="row" style="align-items:center"><output id="sg-out" class="output mono" style="flex:1;min-height:46px" aria-live="polite"></output><button class="btn" id="sg-copy" type="button">Copy</button></div>
+<p class="status" id="sg-status" role="status"></p>
+<script>
+  import { slugify } from '../../engine/src/index.js';
+  import { $, copyText } from './_ui.js';
+  const update = () => {
+    $('sg-out')!.textContent = slugify(($('sg-in') as HTMLInputElement).value, { separator: ($('sg-sep') as HTMLSelectElement).value, removeStopWords: ($('sg-stop') as HTMLInputElement).checked, maxLength: Number(($('sg-max') as HTMLInputElement).value) || 0 });
+  };
+  ['sg-in', 'sg-sep', 'sg-max', 'sg-stop'].forEach((id) => $(id)!.addEventListener('input', update));
+  $('sg-copy')!.addEventListener('click', () => copyText($('sg-out')!.textContent || '', $('sg-status')));
+</script>

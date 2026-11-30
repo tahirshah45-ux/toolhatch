@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { activeCategories, toolsIn, type Category } from '../../data/tools';
+export function getStaticPaths() {
+  return activeCategories().map((c) => ({ params: { cat: c.id }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const list = toolsIn(c.id);
+---
+<Base title={`Free ${c.name} Tools Online`} description={`${list.length} free ${c.name.toLowerCase()} tools. ${c.description} No sign-up, nothing uploaded.`}>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{c.name}</span></nav>
+    <h1>Free {c.name.toLowerCase()} tools</h1>
+    <p class="lead">{c.description}</p>
+    <div class="grid">{list.map((t) => <ToolCard tool={t} />)}</div>
+  </div>
+</Base>
+<style>
+  .page { padding-top: 24px; }
+  .crumbs { font-size: 14px; color: var(--th-slate); } .crumbs a { color: var(--th-slate); }
+  h1 { font-size: clamp(32px, 5vw, 46px); margin-top: 18px; }
+  .lead { font-size: 18px; color: var(--th-ink-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 20px; }
+</style>

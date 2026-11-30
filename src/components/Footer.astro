@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <a href="/" class="brand"><Logo size={30} reverse /><span>ToolHatch</span></a>
+    <nav aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/tools/">All tools</a>
+    </nav>
+    <p class="legal">© {year} 911 Makers. All rights reserved. The ToolHatch name, logo, design and written content are owned by 911 Makers. The tool engine is released under the MIT License. <a href="https://911makers.com" rel="noopener">Website by 911 Makers</a></p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--th-ink); color: #C9CDD4; margin-top: 64px; }
+  .inner { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-family: var(--th-font-display); font-weight: 800; font-size: 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  nav a { color: #C9CDD4; font-size: 14px; }
+  nav a:hover { color: #fff; }
+  .legal { margin: 0; width: 100%; font-size: 13px; color: #A9AFBA; }
+  .legal a { color: var(--th-yellow); }
+</style>

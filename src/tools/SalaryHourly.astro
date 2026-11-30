@@ -1,0 +1,35 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="row">
+      <div class="field" style="flex:1;min-width:150px"><label for="sh-amt">Pay amount ($)</label><input id="sh-amt" type="number" step="any" min="0" value="60000" /></div>
+      <div class="field" style="width:160px"><label for="sh-per">Per</label><select id="sh-per"><option value="year">Year</option><option value="month">Month</option><option value="biweek">2 weeks</option><option value="week">Week</option><option value="day">Day</option><option value="hour">Hour</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field" style="width:150px"><label for="sh-hpw">Hours per week</label><input id="sh-hpw" type="number" step="any" min="1" max="168" value="40" /></div>
+      <div class="field" style="width:150px"><label for="sh-wpy">Weeks per year</label><input id="sh-wpy" type="number" step="any" min="1" max="52" value="52" /></div>
+      <div class="field" style="width:150px"><label for="sh-dpw">Days per week</label><input id="sh-dpw" type="number" step="any" min="1" max="7" value="5" /></div>
+    </div>
+  </div>
+  <div style="overflow-x:auto"><table class="sh"><tbody id="sh-body"></tbody></table></div>
+</div>
+<p class="status muted" style="margin-top:12px">Gross pay before taxes and deductions.</p>
+<style>
+  .sh { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .sh th, .sh td { padding: 10px 12px; border-bottom: 1px solid var(--th-line); text-align: left; }
+  .sh td { font-weight: 600; text-align: right; }
+</style>
+<script>
+  import { convertPay } from '../../engine/src/index.js';
+  import { $, fmtMoney } from './_ui.js';
+  const n = (id: string) => parseFloat(($(id) as HTMLInputElement).value);
+  const labels: [string, string][] = [['hour', 'Hourly'], ['day', 'Daily'], ['week', 'Weekly'], ['biweek', 'Every 2 weeks'], ['month', 'Monthly'], ['year', 'Yearly']];
+  const update = () => {
+    const r: any = convertPay(n('sh-amt') || 0, ($('sh-per') as HTMLSelectElement).value, n('sh-hpw') || 40, n('sh-wpy') || 52, n('sh-dpw') || 5);
+    $('sh-body')!.replaceChildren(...labels.map(([k, l]) => {
+      const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+      th.scope = 'row'; th.textContent = l; td.textContent = fmtMoney(r[k]); tr.append(th, td); return tr;
+    }));
+  };
+  ['sh-amt', 'sh-per', 'sh-hpw', 'sh-wpy', 'sh-dpw'].forEach((id) => $(id)!.addEventListener('input', update));
+  update();
+</script>

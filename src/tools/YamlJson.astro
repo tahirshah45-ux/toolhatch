@@ -1,0 +1,28 @@
+<div class="field"><label for="yj-in">Input</label><textarea id="yj-in" class="mono" spellcheck="false" placeholder="name: ToolHatch&#10;free: true&#10;tools:&#10;  - json-formatter&#10;  - yaml-to-json"></textarea></div>
+<div class="row" style="margin:14px 0">
+  <button class="btn" id="yj-to-json" type="button">YAML to JSON</button>
+  <button class="btn secondary" id="yj-to-yaml" type="button">JSON to YAML</button>
+  <button class="btn secondary" id="yj-copy" type="button">Copy result</button>
+  <button class="btn secondary" id="yj-dl" type="button">Download</button>
+</div>
+<p class="status" id="yj-status" role="status"></p>
+<div class="field"><label for="yj-out">Result</label><textarea id="yj-out" class="mono" readonly spellcheck="false"></textarea></div>
+<script>
+  import { loadAll, dump } from 'js-yaml';
+  import { $, setStatus, copyText, downloadText } from './_ui.js';
+  const inp = $('yj-in') as HTMLTextAreaElement, out = $('yj-out') as HTMLTextAreaElement, st = $('yj-status')!;
+  let ext = 'json';
+  $('yj-to-json')!.addEventListener('click', () => {
+    try {
+      const docs = loadAll(inp.value);
+      out.value = JSON.stringify(docs.length === 1 ? docs[0] : docs, null, 2); ext = 'json';
+      setStatus(st, docs.length > 1 ? `Converted ${docs.length} YAML documents into a JSON array.` : 'Converted.', 'ok');
+    } catch (e: any) { out.value = ''; setStatus(st, 'YAML error: ' + (e.reason || e.message) + (e.mark ? ` (line ${e.mark.line + 1}, column ${e.mark.column + 1})` : ''), 'error'); }
+  });
+  $('yj-to-yaml')!.addEventListener('click', () => {
+    try { out.value = dump(JSON.parse(inp.value), { lineWidth: -1 }); ext = 'yaml'; setStatus(st, 'Converted.', 'ok'); }
+    catch (e: any) { out.value = ''; setStatus(st, 'JSON error: ' + e.message, 'error'); }
+  });
+  $('yj-copy')!.addEventListener('click', () => copyText(out.value, st));
+  $('yj-dl')!.addEventListener('click', () => out.value && downloadText(`converted.${ext}`, out.value, ext === 'json' ? 'application/json' : 'application/yaml'));
+</script>

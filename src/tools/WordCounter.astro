@@ -1,0 +1,22 @@
+<div class="stats" aria-live="polite">
+  <div class="stat"><strong id="wc-words">0</strong><span>Words</span></div>
+  <div class="stat"><strong id="wc-chars">0</strong><span>Characters</span></div>
+  <div class="stat"><strong id="wc-nospace">0</strong><span>Without spaces</span></div>
+  <div class="stat"><strong id="wc-sent">0</strong><span>Sentences</span></div>
+  <div class="stat"><strong id="wc-para">0</strong><span>Paragraphs</span></div>
+  <div class="stat"><strong id="wc-read">0 sec</strong><span>Reading time</span></div>
+  <div class="stat"><strong id="wc-speak">0 sec</strong><span>Speaking time</span></div>
+</div>
+<div class="field" style="margin-top:16px"><label for="wc-in">Your text</label><textarea id="wc-in" style="min-height:260px"></textarea></div>
+<script>
+  import { countText, formatMinutes } from '../../engine/src/index.js';
+  import { $ } from './_ui.js';
+  const n = (x: number) => x.toLocaleString('en-US');
+  $('wc-in')!.addEventListener('input', (e) => {
+    const r = countText((e.target as HTMLTextAreaElement).value);
+    $('wc-words')!.textContent = n(r.words); $('wc-chars')!.textContent = n(r.characters);
+    $('wc-nospace')!.textContent = n(r.charactersNoSpaces); $('wc-sent')!.textContent = n(r.sentences);
+    $('wc-para')!.textContent = n(r.paragraphs); $('wc-read')!.textContent = formatMinutes(r.readingMinutes);
+    $('wc-speak')!.textContent = formatMinutes(r.speakingMinutes);
+  });
+</script>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolCard from '../components/ToolCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { tools, activeCategories } from '../data/tools';
+const cats = activeCategories();
+const site = Astro.site!.toString();
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ToolHatch', url: site,
+    publisher: { '@type': 'Organization', name: '911 Makers', url: 'https://911makers.com' } },
+];
+---
+<Base title="ToolHatch: Free Online Tools That Run in Your Browser" description={`${tools.length} free online tools for text, SEO, developers, conversions and calculations. No sign-up. Your data stays in your browser.`} schema={schema}>
+  <section class="hero wrap">
+    <span class="pill">{tools.length} free tools · no sign-up · nothing uploaded</span>
+    <h1>Free online tools that run in your browser</h1>
+    <p>Text, SEO, developer, converter and calculator tools. Open a tool, enter your data, copy the result. Nothing is sent to a server.</p>
+    <label for="home-q" class="sr-only">Search tools</label>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B616E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="home-q" type="search" placeholder="Search tools, e.g. JSON, QR code, margin" autocomplete="off" />
+    </div>
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button type="button" class="chip on" data-cat="all" aria-pressed="true">All</button>
+      {cats.map((c) => <button type="button" class="chip" data-cat={c.id} aria-pressed="false">{c.name}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="tools-h">
+    <div class="list-head"><h2 id="tools-h">All tools</h2><span class="muted" id="home-count" aria-live="polite">{tools.length} tools</span></div>
+    <div class="grid">{tools.map((t) => <ToolCard tool={t} />)}</div>
+    <p class="muted" id="home-empty" hidden>No tool matches that search yet. Try another word.</p>
+  </section>
+
+  <div class="wrap"><AdSlot slot="home-below-grid" /></div>
+
+  <section class="wrap trust">
+    <div class="t dark"><h3>Your data stays on your device</h3><p>Tools run inside your browser. We do not receive or store what you type or open.</p></div>
+    <div class="t"><h3>No account needed</h3><p>Every tool works without sign-up. Basic use has no daily limits.</p></div>
+    <div class="t"><h3>Open-source engine</h3><p>The processing code is MIT licensed, so anyone can check how data is handled.</p></div>
+  </section>
+</Base>
+<style>
+  .hero { padding-top: 64px; padding-bottom: 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+  .pill { font-size: 13px; font-weight: 600; background: var(--th-white); border: 1px solid var(--th-line); border-radius: 999px; padding: 6px 14px; color: var(--th-ink-2); }
+  .hero h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.04; letter-spacing: -0.03em; max-width: 860px; }
+  .hero p { margin: 0; font-size: 18px; color: var(--th-ink-2); max-width: 640px; }
+  .search { width: 100%; max-width: 640px; display: flex; align-items: center; gap: 10px; background: var(--th-white); border: 2px solid var(--th-ink); border-radius: 16px; padding: 4px 16px; }
+  .search input { border: 0; min-height: 52px; font-size: 17px; padding: 0; }
+  .search input:focus-visible { outline: none; }
+  .search:focus-within { outline: 3px solid var(--th-cobalt); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid #D5D9E0; background: var(--th-white); color: var(--th-ink-2); cursor: pointer; }
+  .chip.on { background: var(--th-ink); border-color: var(--th-ink); color: #fff; }
+  .list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 16px 0; }
+  .list-head h2 { font-size: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 40px; }
+  .t { background: var(--th-white); border: 1px solid var(--th-line); border-radius: 20px; padding: 26px; }
+  .t h3 { font-family: var(--th-font-body); font-weight: 600; font-size: 19px; letter-spacing: 0; }
+  .t p { margin: 8px 0 0; color: var(--th-slate); }
+  .t.dark { background: var(--th-ink); border-color: var(--th-ink); color: #fff; }
+  .t.dark p { color: #C9CDD4; }
+</style>
+<script>
+  const q = document.getElementById('home-q') as HTMLInputElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('.grid .card')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  let cat = 'all';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.name!.includes(term));
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById('home-count')!.textContent = `${shown} tool${shown === 1 ? '' : 's'}`;
+    document.getElementById('home-empty')!.hidden = shown > 0;
+  };
+  q.addEventListener('input', apply);
+  chips.forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.cat!;
+    chips.forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    apply();
+  }));
+</script>

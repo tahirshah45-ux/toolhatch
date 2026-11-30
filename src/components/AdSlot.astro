@@ -1,0 +1,16 @@
+---
+// Renders only when ads are switched on for the deployment (PUBLIC_ADS_ENABLED=true).
+// Ad network code is added in one place later (AdSense or Adsterra), never inside tool UIs.
+interface Props { slot: string; label?: string }
+const { slot, label = 'Advertisement' } = Astro.props;
+const enabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+---
+{enabled && (
+  <aside class="ad" data-ad-slot={slot} aria-label={label}>
+    <span>{label}</span>
+  </aside>
+)}
+<style>
+  .ad { min-height: 100px; margin: 24px 0; display: flex; align-items: flex-start; justify-content: center; }
+  .ad span { font-size: 11px; color: var(--th-slate); text-transform: uppercase; letter-spacing: .08em; }
+</style>

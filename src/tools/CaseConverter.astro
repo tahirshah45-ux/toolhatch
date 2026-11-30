@@ -1,0 +1,21 @@
+<div class="field"><label for="cc-in">Your text</label><textarea id="cc-in"></textarea></div>
+<div class="row" style="margin:14px 0" role="group" aria-label="Convert to">
+  <button class="btn" type="button" data-mode="sentence">Sentence case</button>
+  <button class="btn secondary" type="button" data-mode="title">Title Case</button>
+  <button class="btn secondary" type="button" data-mode="upper">UPPERCASE</button>
+  <button class="btn secondary" type="button" data-mode="lower">lowercase</button>
+  <button class="btn secondary" type="button" data-mode="camel">camelCase</button>
+  <button class="btn secondary" type="button" data-mode="pascal">PascalCase</button>
+  <button class="btn secondary" type="button" data-mode="snake">snake_case</button>
+  <button class="btn secondary" type="button" data-mode="kebab">kebab-case</button>
+  <button class="btn secondary" type="button" data-mode="constant">CONSTANT_CASE</button>
+</div>
+<div class="row"><button class="btn accent" id="cc-copy" type="button">Copy text</button><p class="status" id="cc-status" role="status"></p></div>
+<script>
+  import { convertCase } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const ta = $('cc-in') as HTMLTextAreaElement, st = $('cc-status')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => { ta.value = convertCase(ta.value, b.dataset.mode); setStatus(st, `Converted to ${b.textContent}.`, 'ok'); }));
+  $('cc-copy')!.addEventListener('click', () => copyText(ta.value, st));
+</script>

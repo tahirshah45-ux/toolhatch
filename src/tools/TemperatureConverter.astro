@@ -1,0 +1,25 @@
+---
+import { cToF, round } from '../../engine/src/index.js';
+const table = [-40, -20, -10, 0, 10, 20, 25, 30, 37, 40, 50, 100, 180, 200];
+---
+<div class="grid-2">
+  <div class="field"><label for="tp-c">Celsius (°C)</label><input id="tp-c" type="number" step="any" value="25" inputmode="decimal" /></div>
+  <div class="field"><label for="tp-f">Fahrenheit (°F)</label><input id="tp-f" type="number" step="any" value="77" inputmode="decimal" /></div>
+</div>
+<p class="status" id="tp-status" role="status" style="margin-top:12px"></p>
+<h2 style="font-size:20px;margin:20px 0 10px">Common temperatures</h2>
+<div style="overflow-x:auto"><table class="tp"><thead><tr><th scope="col">°C</th><th scope="col">°F</th></tr></thead>
+<tbody>{table.map((c) => <tr><td>{c}</td><td>{round(cToF(c), 1)}</td></tr>)}</tbody></table></div>
+<style>
+  .tp { border-collapse: collapse; min-width: 240px; font-size: 15px; }
+  .tp th, .tp td { padding: 8px 16px; border-bottom: 1px solid var(--th-line); text-align: left; }
+</style>
+<script>
+  import { cToF, fToC, cToK, round } from '../../engine/src/index.js';
+  import { $, setStatus } from './_ui.js';
+  const c = $('tp-c') as HTMLInputElement, f = $('tp-f') as HTMLInputElement, st = $('tp-status')!;
+  const note = (cv: number) => setStatus(st, `${round(cv, 2)} °C = ${round(cToF(cv), 2)} °F = ${round(cToK(cv), 2)} K`);
+  c.addEventListener('input', () => { const x = parseFloat(c.value); if (Number.isFinite(x)) { f.value = String(round(cToF(x), 2)); note(x); } });
+  f.addEventListener('input', () => { const x = parseFloat(f.value); if (Number.isFinite(x)) { const cv = fToC(x); c.value = String(round(cv, 2)); note(cv); } });
+  note(25);
+</script>

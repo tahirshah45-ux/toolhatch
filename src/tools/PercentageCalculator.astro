@@ -1,0 +1,22 @@
+<div style="display:grid;gap:18px">
+  <div class="calc"><span>What is</span><input id="pc-a1" type="number" step="any" value="20" aria-label="Percent" /><span>% of</span><input id="pc-a2" type="number" step="any" value="150" aria-label="Number" /><span>?</span><output id="pc-a" class="res"></output></div>
+  <div class="calc"><input id="pc-b1" type="number" step="any" value="30" aria-label="Part" /><span>is what % of</span><input id="pc-b2" type="number" step="any" value="150" aria-label="Whole" /><span>?</span><output id="pc-b" class="res"></output></div>
+  <div class="calc"><span>% change from</span><input id="pc-c1" type="number" step="any" value="50" aria-label="From" /><span>to</span><input id="pc-c2" type="number" step="any" value="75" aria-label="To" /><output id="pc-c" class="res"></output></div>
+</div>
+<style>
+  .calc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px; background: var(--th-paper); border-radius: 14px; }
+  .calc input { width: 130px; }
+  .res { font-family: var(--th-font-display); font-size: 24px; font-weight: 800; margin-left: auto; }
+</style>
+<script>
+  import { percentOf, whatPercent, percentChange } from '../../engine/src/index.js';
+  import { $, fmtNum } from './_ui.js';
+  const n = (id: string) => parseFloat(($(id) as HTMLInputElement).value);
+  const update = () => {
+    $('pc-a')!.textContent = fmtNum(percentOf(n('pc-a1'), n('pc-a2')), 4);
+    const b = whatPercent(n('pc-b1'), n('pc-b2')); $('pc-b')!.textContent = Number.isFinite(b) ? fmtNum(b, 4) + '%' : '—';
+    const c = percentChange(n('pc-c1'), n('pc-c2')); $('pc-c')!.textContent = Number.isFinite(c) ? (c > 0 ? '+' : '') + fmtNum(c, 4) + '%' : '—';
+  };
+  document.querySelectorAll('.calc input').forEach((el) => el.addEventListener('input', update));
+  update();
+</script>

@@ -1,0 +1,28 @@
+<div class="field">
+  <label for="jf-in">JSON input</label>
+  <textarea id="jf-in" class="mono" spellcheck="false" placeholder='{"name":"ToolHatch","free":true}'></textarea>
+</div>
+<div class="row" style="margin:14px 0">
+  <div class="field" style="width:160px"><label for="jf-indent">Indent</label>
+    <select id="jf-indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
+  </div>
+  <button class="btn" id="jf-format" type="button">Format</button>
+  <button class="btn secondary" id="jf-min" type="button">Minify</button>
+  <button class="btn secondary" id="jf-copy" type="button">Copy result</button>
+</div>
+<p class="status" id="jf-status" role="status"></p>
+<div class="field"><label for="jf-out">Result</label><textarea id="jf-out" class="mono" readonly spellcheck="false"></textarea></div>
+<script>
+  import { formatJson } from '../../engine/src/index.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const run = (minify: boolean) => {
+    const v = ($('jf-indent') as HTMLSelectElement).value;
+    const indent: any = minify ? 0 : v === 'tab' ? '\t' : Number(v);
+    const r = formatJson(($('jf-in') as HTMLTextAreaElement).value, indent);
+    if (r.ok) { ($('jf-out') as HTMLTextAreaElement).value = r.output!; setStatus($('jf-status')!, 'Valid JSON.', 'ok'); }
+    else { ($('jf-out') as HTMLTextAreaElement).value = ''; setStatus($('jf-status')!, r.error!, 'error'); }
+  };
+  $('jf-format')!.addEventListener('click', () => run(false));
+  $('jf-min')!.addEventListener('click', () => run(true));
+  $('jf-copy')!.addEventListener('click', () => copyText(($('jf-out') as HTMLTextAreaElement).value, $('jf-status')));
+</script>

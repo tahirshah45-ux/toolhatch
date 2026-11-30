@@ -1,0 +1,314 @@
+// Tool registry. One entry = one indexable page at /<slug>/.
+// Only tools that work end to end are listed. No "coming soon" entries.
+
+export type CategoryId =
+  | 'developer' | 'text' | 'seo' | 'generators' | 'converters' | 'calculators' | 'pdf' | 'image';
+
+export interface Category { id: CategoryId; name: string; description: string; }
+
+export interface Tool {
+  slug: string;
+  name: string;
+  category: CategoryId;
+  short: string;
+  title: string;        // <title>, max ~60 chars
+  description: string;  // meta description, max ~155 chars
+  intro: string;
+  steps: [string, string, string];
+  faq: { q: string; a: string }[];
+  related: string[];
+}
+
+export const categories: Category[] = [
+  { id: 'pdf', name: 'PDF', description: 'Merge, split, rotate and convert PDF files in your browser.' },
+  { id: 'image', name: 'Image', description: 'Compress, resize and convert images without uploading them.' },
+  { id: 'seo', name: 'SEO', description: 'Meta tags, robots.txt, UTM links and on-page checks for your site.' },
+  { id: 'developer', name: 'Developer', description: 'Format, encode, decode and convert data for code and APIs.' },
+  { id: 'text', name: 'Text', description: 'Count, clean and convert text.' },
+  { id: 'generators', name: 'Generators', description: 'Passwords, QR codes and other generated output.' },
+  { id: 'converters', name: 'Converters', description: 'Convert units and values.' },
+  { id: 'calculators', name: 'Calculators', description: 'Percentages, margins, pay and other everyday math.' },
+];
+
+export const tools: Tool[] = [
+  // Developer
+  {
+    slug: 'json-formatter', name: 'JSON Formatter', category: 'developer', short: '{ }',
+    title: 'JSON Formatter & Validator, Free Online',
+    description: 'Format, validate and minify JSON in your browser. Shows the line and column of syntax errors. Free, no sign-up, nothing uploaded.',
+    intro: 'Paste JSON to pretty-print it with 2 or 4 spaces, minify it, or find the exact place a syntax error starts.',
+    steps: ['Paste your JSON into the input box.', 'Choose Format or Minify.', 'Copy the result or fix the error shown under the box.'],
+    faq: [
+      { q: 'Is my JSON sent to a server?', a: 'No. Parsing and formatting run in your browser with the built-in JSON parser.' },
+      { q: 'Why does it say my JSON is invalid?', a: 'Common causes are trailing commas, single quotes around keys or strings, and comments. Standard JSON allows none of these.' },
+    ],
+    related: ['yaml-to-json', 'base64-encode-decode', 'jwt-decoder'],
+  },
+  {
+    slug: 'base64-encode-decode', name: 'Base64 Encode & Decode', category: 'developer', short: '64',
+    title: 'Base64 Encode and Decode Online, Free',
+    description: 'Encode text to Base64 or decode Base64 back to text. Full UTF-8 support, including emoji and non-Latin scripts. Runs in your browser.',
+    intro: 'Convert text to Base64 and back. Unicode text is encoded as UTF-8 first, so Urdu, Arabic and emoji decode correctly.',
+    steps: ['Type or paste text or a Base64 string.', 'Click Encode or Decode.', 'Copy the output.'],
+    faq: [
+      { q: 'Is Base64 encryption?', a: 'No. Base64 is an encoding. Anyone can decode it, so do not use it to hide passwords or keys.' },
+      { q: 'Does it support URL-safe Base64?', a: 'Yes. Decoding accepts both standard and URL-safe characters (- and _), with or without padding.' },
+    ],
+    related: ['url-encode-decode', 'jwt-decoder', 'hash-generator'],
+  },
+  {
+    slug: 'url-encode-decode', name: 'URL Encode & Decode', category: 'developer', short: '%20',
+    title: 'URL Encode and Decode Online, Free',
+    description: 'Percent-encode text for URLs and query strings, or decode encoded URLs back to readable text. Free and private.',
+    intro: 'Encode special characters so they are safe in a URL or query parameter, or decode a percent-encoded link to read it.',
+    steps: ['Paste text or an encoded URL.', 'Click Encode or Decode.', 'Copy the result.'],
+    faq: [
+      { q: 'Which encoding does this use?', a: 'It uses encodeURIComponent, which encodes everything except letters, digits and - _ . ! ~ * \' ( ).' },
+      { q: 'Why does decoding fail?', a: 'Decoding fails when a % sign is not followed by two hex digits, for example "100%" in plain text.' },
+    ],
+    related: ['base64-encode-decode', 'utm-builder', 'slug-generator'],
+  },
+  {
+    slug: 'yaml-to-json', name: 'YAML to JSON Converter', category: 'developer', short: 'YML',
+    title: 'YAML to JSON Converter (and JSON to YAML)',
+    description: 'Convert YAML to JSON or JSON to YAML in your browser. Shows clear errors for bad indentation. Free, no sign-up.',
+    intro: 'Convert config files between YAML and JSON. Useful for Kubernetes manifests, GitHub Actions and API specs.',
+    steps: ['Paste YAML or JSON.', 'Choose the direction.', 'Copy or download the converted file.'],
+    faq: [
+      { q: 'Are comments kept?', a: 'No. JSON has no comments, so YAML comments are dropped when converting to JSON.' },
+      { q: 'Does it support multiple YAML documents?', a: 'Files with several documents separated by --- are converted to a JSON array.' },
+    ],
+    related: ['json-formatter', 'base64-encode-decode', 'url-encode-decode'],
+  },
+  {
+    slug: 'uuid-generator', name: 'UUID Generator', category: 'developer', short: 'ID',
+    title: 'UUID Generator (v4), Bulk and Free',
+    description: 'Generate random version 4 UUIDs, one or up to 1,000 at a time, using your browser\'s secure random generator.',
+    intro: 'Create random v4 UUIDs for database keys, test data and API requests.',
+    steps: ['Choose how many UUIDs you need.', 'Pick lowercase or uppercase.', 'Click Generate and copy the list.'],
+    faq: [
+      { q: 'Are these UUIDs unique?', a: 'Version 4 UUIDs have 122 random bits. The chance of a duplicate is negligible for any practical number.' },
+      { q: 'Which random source is used?', a: 'crypto.randomUUID from the Web Crypto API.' },
+    ],
+    related: ['password-generator', 'hash-generator', 'json-formatter'],
+  },
+  {
+    slug: 'hash-generator', name: 'Hash Generator (SHA-256)', category: 'developer', short: '#',
+    title: 'SHA-256, SHA-1, SHA-384, SHA-512 Hash Generator',
+    description: 'Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text with the Web Crypto API. Runs in your browser.',
+    intro: 'Hash text to compare values or check integrity. All four SHA hashes are shown at once in hex.',
+    steps: ['Type or paste text.', 'Hashes update as you type.', 'Copy the hash you need.'],
+    faq: [
+      { q: 'Why is MD5 not included?', a: 'The Web Crypto API does not offer MD5 because it is broken for security use. Use SHA-256 instead.' },
+      { q: 'Should I hash passwords with this?', a: 'No. Passwords need a slow, salted algorithm such as Argon2 or bcrypt on the server.' },
+    ],
+    related: ['uuid-generator', 'base64-encode-decode', 'password-generator'],
+  },
+  {
+    slug: 'jwt-decoder', name: 'JWT Decoder', category: 'developer', short: 'JWT',
+    title: 'JWT Decoder, Read Token Header and Payload',
+    description: 'Decode a JSON Web Token to read its header, payload and expiry time. The token never leaves your browser.',
+    intro: 'Paste a JWT to see its header and claims, plus the issued-at and expiry times in your local time.',
+    steps: ['Paste the token.', 'Read the decoded header and payload.', 'Check the expiry status.'],
+    faq: [
+      { q: 'Does this verify the signature?', a: 'No. It only decodes. Verification needs the secret or public key and should be done on your server.' },
+      { q: 'Is it safe to paste a real token?', a: 'Decoding runs locally and nothing is sent anywhere. Still, treat live tokens like passwords.' },
+    ],
+    related: ['base64-encode-decode', 'json-formatter', 'hash-generator'],
+  },
+
+  // Text
+  {
+    slug: 'word-counter', name: 'Word Counter', category: 'text', short: 'Aa',
+    title: 'Word Counter: Words, Characters, Reading Time',
+    description: 'Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Free and private.',
+    intro: 'Check length for essays, posts and meta descriptions. Counts update live as you type.',
+    steps: ['Type or paste your text.', 'Read the counts above the box.', 'Edit until you hit your target length.'],
+    faq: [
+      { q: 'How is reading time calculated?', a: 'Reading time uses 238 words per minute and speaking time uses 140 words per minute.' },
+      { q: 'Are numbers counted as words?', a: 'Yes. Any run of letters or digits separated by spaces counts as one word.' },
+    ],
+    related: ['case-converter', 'text-cleaner', 'keyword-density-checker'],
+  },
+  {
+    slug: 'case-converter', name: 'Case Converter', category: 'text', short: 'aA',
+    title: 'Case Converter: UPPER, lower, Title, Sentence',
+    description: 'Change text to uppercase, lowercase, title case, sentence case, camelCase, snake_case or kebab-case in one click.',
+    intro: 'Fix text typed with caps lock, format headings, or convert names for code.',
+    steps: ['Paste your text.', 'Click the case you want.', 'Copy the result.'],
+    faq: [
+      { q: 'What is the difference between title case and sentence case?', a: 'Title case capitalizes each major word. Sentence case capitalizes only the first word of each sentence.' },
+      { q: 'Which small words stay lowercase in title case?', a: 'Articles, short conjunctions and short prepositions such as a, an, the, and, of, in, to, unless they start the title.' },
+    ],
+    related: ['word-counter', 'text-cleaner', 'slug-generator'],
+  },
+  {
+    slug: 'text-cleaner', name: 'Remove Extra Spaces & Line Breaks', category: 'text', short: '¶',
+    title: 'Remove Extra Spaces and Line Breaks from Text',
+    description: 'Clean pasted text: remove extra spaces, line breaks, empty lines and tabs. Useful for PDF and email copy. Free.',
+    intro: 'Text copied from PDFs and emails often has broken lines and double spaces. Pick what to remove and clean it in one step.',
+    steps: ['Paste the text.', 'Tick the clean-up options.', 'Click Clean and copy the result.'],
+    faq: [
+      { q: 'Will it join lines broken in the middle of a sentence?', a: 'Yes, with "Join broken lines" on. Paragraph breaks (blank lines) are kept unless you also remove empty lines.' },
+      { q: 'Is my text stored?', a: 'No. Everything runs in your browser.' },
+    ],
+    related: ['word-counter', 'case-converter', 'slug-generator'],
+  },
+
+  // Generators
+  {
+    slug: 'password-generator', name: 'Password Generator', category: 'generators', short: 'PW',
+    title: 'Strong Password Generator, Random and Free',
+    description: 'Create strong random passwords with your choice of length, numbers and symbols. Uses secure browser randomness. Nothing is stored.',
+    intro: 'Generate passwords from 8 to 128 characters. The strength estimate shows the entropy in bits.',
+    steps: ['Set the length and character types.', 'Click Generate.', 'Copy the password into your password manager.'],
+    faq: [
+      { q: 'How random are these passwords?', a: 'They use crypto.getRandomValues with rejection sampling, so every character is equally likely.' },
+      { q: 'How long should a password be?', a: 'Use at least 16 characters for accounts that matter, and a different password for every site.' },
+    ],
+    related: ['uuid-generator', 'hash-generator', 'qr-code-generator'],
+  },
+  {
+    slug: 'qr-code-generator', name: 'QR Code Generator', category: 'generators', short: 'QR',
+    title: 'Free QR Code Generator, PNG and SVG Download',
+    description: 'Make a QR code for a link, text, email, phone number or Wi-Fi network. Choose colors and download PNG or SVG. No sign-up, no expiry.',
+    intro: 'Static QR codes that never expire. The code holds your data directly, so it keeps working even if this site goes offline.',
+    steps: ['Choose the type and enter your details.', 'Adjust size and colors.', 'Download PNG or SVG and test it with your phone.'],
+    faq: [
+      { q: 'Do these QR codes expire?', a: 'No. They are static codes with your data inside, not a redirect link.' },
+      { q: 'Can I use them commercially?', a: 'Yes. You can print them on menus, flyers and packaging at no cost.' },
+    ],
+    related: ['url-encode-decode', 'utm-builder', 'password-generator'],
+  },
+
+  // SEO
+  {
+    slug: 'meta-tag-generator', name: 'Meta Tag Generator', category: 'seo', short: 'META',
+    title: 'Meta Tag Generator: Title, Description, Open Graph',
+    description: 'Generate title, meta description, canonical, Open Graph and Twitter card tags with length checks. Copy the HTML for your page head.',
+    intro: 'Fill in your page details and copy ready-to-paste HTML for the <head> of your page.',
+    steps: ['Enter the page title, description and URL.', 'Add an image URL for social previews.', 'Copy the generated tags into your page head.'],
+    faq: [
+      { q: 'How long should a title and description be?', a: 'Aim for about 50 to 60 characters for the title and 120 to 155 for the description. Google may still rewrite them.' },
+      { q: 'Does Google use the keywords meta tag?', a: 'No. Google ignores it, so this tool does not generate it.' },
+    ],
+    related: ['serp-snippet-preview', 'robots-txt-generator', 'slug-generator'],
+  },
+  {
+    slug: 'robots-txt-generator', name: 'Robots.txt Generator', category: 'seo', short: 'BOT',
+    title: 'Robots.txt Generator with AI Crawler Rules',
+    description: 'Build a robots.txt file with allow and disallow rules, sitemap link and optional rules for AI crawlers like GPTBot and ClaudeBot.',
+    intro: 'Create a valid robots.txt for your site root, including whether AI crawlers may read your pages.',
+    steps: ['Set the default rule and the paths to block.', 'Choose how to treat AI crawlers.', 'Download robots.txt and place it at your domain root.'],
+    faq: [
+      { q: 'Does robots.txt remove pages from Google?', a: 'No. It controls crawling, not indexing. Use a noindex tag to keep a page out of search results.' },
+      { q: 'Where do I put the file?', a: 'At the root of your domain, for example https://example.com/robots.txt.' },
+    ],
+    related: ['meta-tag-generator', 'slug-generator', 'utm-builder'],
+  },
+  {
+    slug: 'slug-generator', name: 'URL Slug Generator', category: 'seo', short: '/a-b',
+    title: 'URL Slug Generator: SEO-Friendly Permalinks',
+    description: 'Turn a title into a clean, lowercase URL slug. Removes accents, symbols and stop words. Free and instant.',
+    intro: 'Create short, readable URLs from page titles and product names.',
+    steps: ['Type or paste a title.', 'Choose the separator and stop-word option.', 'Copy the slug.'],
+    faq: [
+      { q: 'Should I remove stop words from slugs?', a: 'Shorter slugs are easier to read, so removing words like "the" and "and" usually helps. Keep them if the meaning changes.' },
+      { q: 'Hyphens or underscores?', a: 'Use hyphens. Google treats hyphens as word separators.' },
+    ],
+    related: ['meta-tag-generator', 'case-converter', 'url-encode-decode'],
+  },
+  {
+    slug: 'serp-snippet-preview', name: 'SERP Snippet Preview', category: 'seo', short: 'G',
+    title: 'Google SERP Snippet Preview Tool',
+    description: 'Preview how your title and meta description may look in Google results on desktop and mobile, with pixel-width checks.',
+    intro: 'See an approximate search result for your page and catch titles and descriptions that will be cut off.',
+    steps: ['Enter the URL, title and description.', 'Check the preview and the width bars.', 'Shorten text that runs over the limit.'],
+    faq: [
+      { q: 'Is the preview exact?', a: 'It is an estimate. Google truncates by pixel width, not characters, and may rewrite your snippet.' },
+      { q: 'What width limits are used?', a: 'About 580 px for titles and 920 px for descriptions on desktop, measured with a similar font.' },
+    ],
+    related: ['meta-tag-generator', 'word-counter', 'slug-generator'],
+  },
+  {
+    slug: 'utm-builder', name: 'UTM Link Builder', category: 'seo', short: 'UTM',
+    title: 'UTM Builder: Campaign URL Generator for GA4',
+    description: 'Add utm_source, utm_medium, utm_campaign, utm_term and utm_content to any URL for tracking in Google Analytics 4.',
+    intro: 'Build tagged links for ads, emails and social posts so each visit shows its source in Analytics.',
+    steps: ['Enter your page URL.', 'Fill in source, medium and campaign.', 'Copy the tagged link.'],
+    faq: [
+      { q: 'Which UTM fields are required?', a: 'Source, medium and campaign are the three you should always set. Term and content are optional.' },
+      { q: 'Should I use capital letters?', a: 'Use lowercase. Analytics treats "Facebook" and "facebook" as different sources.' },
+    ],
+    related: ['url-encode-decode', 'qr-code-generator', 'meta-tag-generator'],
+  },
+  {
+    slug: 'keyword-density-checker', name: 'Keyword Density Checker', category: 'seo', short: 'KW',
+    title: 'Keyword Density Checker: Top Words and Phrases',
+    description: 'Find the most used words and two- and three-word phrases in your text, with counts and density percentages.',
+    intro: 'Check whether a page repeats a phrase too often or barely mentions its main topic.',
+    steps: ['Paste your page text.', 'Choose single words or phrases.', 'Review the top terms and their density.'],
+    faq: [
+      { q: 'What is a good keyword density?', a: 'There is no target number. Write for readers and make sure the main topic is clear. Repeating a phrase unnaturally can hurt.' },
+      { q: 'Are stop words counted?', a: 'They are excluded from single-word results by default. You can include them.' },
+    ],
+    related: ['word-counter', 'serp-snippet-preview', 'meta-tag-generator'],
+  },
+
+  // Converters
+  {
+    slug: 'celsius-to-fahrenheit', name: 'Celsius to Fahrenheit Converter', category: 'converters', short: '°F',
+    title: 'Celsius to Fahrenheit (°C to °F) Converter',
+    description: 'Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly, with the formula and a quick reference table.',
+    intro: 'Type a temperature in either box and the other updates. Kelvin is shown too.',
+    steps: ['Enter a value in °C or °F.', 'Read the converted value.', 'Use the table for common temperatures.'],
+    faq: [
+      { q: 'What is the formula?', a: '°F = °C × 9/5 + 32, and °C = (°F − 32) × 5/9.' },
+      { q: 'What is normal body temperature in Fahrenheit?', a: 'About 37 °C, which is 98.6 °F.' },
+    ],
+    related: ['percentage-calculator', 'salary-to-hourly-calculator', 'margin-calculator'],
+  },
+
+  // Calculators
+  {
+    slug: 'percentage-calculator', name: 'Percentage Calculator', category: 'calculators', short: '%',
+    title: 'Percentage Calculator: % of, % Change, % Ratio',
+    description: 'Work out X% of a number, what percent one number is of another, and percentage increase or decrease. Free.',
+    intro: 'Three common percentage questions in one place, each with the formula shown.',
+    steps: ['Pick the calculation.', 'Enter the two numbers.', 'Read the answer and the formula.'],
+    faq: [
+      { q: 'How do I calculate percentage change?', a: 'Subtract the old value from the new value, divide by the old value, then multiply by 100.' },
+      { q: 'Why is a 50% drop not undone by a 50% rise?', a: 'The base changes. 100 down 50% is 50, and 50 up 50% is only 75.' },
+    ],
+    related: ['margin-calculator', 'salary-to-hourly-calculator', 'celsius-to-fahrenheit'],
+  },
+  {
+    slug: 'margin-calculator', name: 'Margin Calculator', category: 'calculators', short: '$%',
+    title: 'Profit Margin Calculator: Margin, Markup, Price',
+    description: 'Calculate profit margin, markup and selling price from cost and price, or find the price for a target margin.',
+    intro: 'Enter your cost and selling price to see profit, margin and markup, or set a target margin to get the price.',
+    steps: ['Enter the cost.', 'Enter the price or a target margin.', 'Read profit, margin and markup.'],
+    faq: [
+      { q: 'What is the difference between margin and markup?', a: 'Margin is profit divided by price. Markup is profit divided by cost. A $50 cost sold at $100 is a 50% margin and a 100% markup.' },
+      { q: 'Can margin be over 100%?', a: 'No. Margin can approach 100% but not exceed it. Markup has no upper limit.' },
+    ],
+    related: ['percentage-calculator', 'salary-to-hourly-calculator', 'celsius-to-fahrenheit'],
+  },
+  {
+    slug: 'salary-to-hourly-calculator', name: 'Salary to Hourly Calculator', category: 'calculators', short: '/hr',
+    title: 'Salary to Hourly Calculator (and Hourly to Salary)',
+    description: 'Convert annual salary to hourly, daily, weekly and monthly pay, or hourly wage to yearly salary, using your own hours and weeks.',
+    intro: 'Convert pay between yearly, monthly, weekly, daily and hourly figures. Results are before tax.',
+    steps: ['Enter the pay amount and its period.', 'Set hours per week and weeks per year.', 'Read the converted pay table.'],
+    faq: [
+      { q: 'How many work hours are in a year?', a: 'A full-time schedule of 40 hours for 52 weeks is 2,080 hours.' },
+      { q: 'Does this include taxes?', a: 'No. All figures are gross pay before taxes and deductions.' },
+    ],
+    related: ['percentage-calculator', 'margin-calculator', 'word-counter'],
+  },
+];
+
+export const toolBySlug = new Map(tools.map((t) => [t.slug, t]));
+export const categoryById = new Map(categories.map((c) => [c.id, c]));
+export const toolsIn = (id: CategoryId) => tools.filter((t) => t.category === id);
+export const activeCategories = () => categories.filter((c) => toolsIn(c.id).length > 0);

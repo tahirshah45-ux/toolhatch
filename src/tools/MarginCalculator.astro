@@ -1,0 +1,36 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="mc-cost">Cost ($)</label><input id="mc-cost" type="number" step="any" min="0" value="50" /></div>
+    <div class="field"><label for="mc-mode">I know the</label><select id="mc-mode"><option value="price">Selling price</option><option value="margin">Target margin (%)</option></select></div>
+    <div class="field" id="mc-price-f"><label for="mc-price">Selling price ($)</label><input id="mc-price" type="number" step="any" min="0" value="80" /></div>
+    <div class="field" id="mc-target-f" hidden><label for="mc-target">Target margin (%)</label><input id="mc-target" type="number" step="any" min="0" max="99.99" value="40" /></div>
+  </div>
+  <div class="stats" style="align-content:start" aria-live="polite">
+    <div class="stat"><strong id="mc-o-price">—</strong><span>Selling price</span></div>
+    <div class="stat"><strong id="mc-o-profit">—</strong><span>Profit</span></div>
+    <div class="stat"><strong id="mc-o-margin">—</strong><span>Margin</span></div>
+    <div class="stat"><strong id="mc-o-markup">—</strong><span>Markup</span></div>
+  </div>
+</div>
+<p class="status" id="mc-status" role="status" style="margin-top:12px"></p>
+<script>
+  import { marginFromCostPrice, priceForMargin } from '../../engine/src/index.js';
+  import { $, setStatus, fmtNum, fmtMoney } from './_ui.js';
+  const n = (id: string) => parseFloat(($(id) as HTMLInputElement).value);
+  const st = $('mc-status')!;
+  const update = () => {
+    const mode = ($('mc-mode') as HTMLSelectElement).value;
+    $('mc-price-f')!.hidden = mode !== 'price'; $('mc-target-f')!.hidden = mode !== 'margin';
+    try {
+      const cost = n('mc-cost');
+      const price = mode === 'price' ? n('mc-price') : priceForMargin(cost, n('mc-target'));
+      const r = marginFromCostPrice(cost, price);
+      $('mc-o-price')!.textContent = fmtMoney(price); $('mc-o-profit')!.textContent = fmtMoney(r.profit);
+      $('mc-o-margin')!.textContent = Number.isFinite(r.margin) ? fmtNum(r.margin) + '%' : '—';
+      $('mc-o-markup')!.textContent = Number.isFinite(r.markup) ? fmtNum(r.markup) + '%' : '—';
+      setStatus(st, r.profit < 0 ? 'The price is below cost, so you lose money on each sale.' : 'Margin = profit ÷ price. Markup = profit ÷ cost.', r.profit < 0 ? 'error' : '');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  ['mc-cost', 'mc-mode', 'mc-price', 'mc-target'].forEach((id) => $(id)!.addEventListener('input', update));
+  update();
+</script>
