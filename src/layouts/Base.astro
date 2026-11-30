@@ -8,6 +8,8 @@ const { title, description, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ToolHatch`;
 const ogImage = new URL('/og-default.png', Astro.site).toString();
+const gsc = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bing = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 <!doctype html>
 <html lang="en">
@@ -28,6 +30,8 @@ const ogImage = new URL('/og-default.png', Astro.site).toString();
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
+  {gsc && <meta name="google-site-verification" content={gsc} />}
+  {bing && <meta name="msvalidate.01" content={bing} />}
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
