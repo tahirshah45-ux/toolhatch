@@ -11,6 +11,12 @@ import OrganizePdf from '../tools/OrganizePdf.astro';
 import PdfPageNumbers from '../tools/PdfPageNumbers.astro';
 import WatermarkPdf from '../tools/WatermarkPdf.astro';
 import PdfMetadata from '../tools/PdfMetadata.astro';
+import ImageConvert from '../tools/ImageConvert.astro';
+import CompressImage from '../tools/CompressImage.astro';
+import ResizeImage from '../tools/ResizeImage.astro';
+import CropImage from '../tools/CropImage.astro';
+import HeicToJpg from '../tools/HeicToJpg.astro';
+import ImageToText from '../tools/ImageToText.astro';
 import JsonFormatter from '../tools/JsonFormatter.astro';
 import Base64 from '../tools/Base64.astro';
 import UrlCodec from '../tools/UrlCodec.astro';
@@ -35,6 +41,10 @@ import MarginCalculator from '../tools/MarginCalculator.astro';
 import SalaryHourly from '../tools/SalaryHourly.astro';
 
 const ui: Record<string, any> = {
+  'compress-image': CompressImage, 'resize-image': ResizeImage, 'crop-image': CropImage, 'heic-to-jpg': HeicToJpg, 'image-to-text': ImageToText,
+  'png-to-jpg': [ImageConvert, { to: 'jpg', from: 'PNG' }], 'jpg-to-png': [ImageConvert, { to: 'png', from: 'JPG' }],
+  'webp-to-jpg': [ImageConvert, { to: 'jpg', from: 'WebP' }], 'webp-to-png': [ImageConvert, { to: 'png', from: 'WebP' }],
+  'png-to-webp': [ImageConvert, { to: 'webp', from: 'PNG' }], 'jpg-to-webp': [ImageConvert, { to: 'webp', from: 'JPG' }],
   'merge-pdf': MergePdf, 'split-pdf': SplitPdf, 'compress-pdf': CompressPdf, 'jpg-to-pdf': JpgToPdf, 'pdf-to-jpg': PdfToJpg,
   'rotate-pdf': RotatePdf, 'organize-pdf': OrganizePdf, 'add-page-numbers-to-pdf': PdfPageNumbers, 'watermark-pdf': WatermarkPdf,
   'pdf-metadata-editor': PdfMetadata,
@@ -52,7 +62,8 @@ export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
 }
 const { tool } = Astro.props;
-const UI = ui[tool.slug];
-if (!UI) throw new Error(`No UI component registered for tool "${tool.slug}"`);
+const entry = ui[tool.slug];
+if (!entry) throw new Error(`No UI component registered for tool "${tool.slug}"`);
+const [UI, uiProps] = Array.isArray(entry) ? entry : [entry, {}];
 ---
-<ToolLayout tool={tool}><UI /></ToolLayout>
+<ToolLayout tool={tool}><UI {...uiProps} /></ToolLayout>

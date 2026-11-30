@@ -1,0 +1,32 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+import { FORMATS } from '../../engine/src/image.js';
+interface Props { to: 'jpg' | 'png' | 'webp'; from: string }
+const { to, from } = Astro.props;
+const f = FORMATS[to];
+---
+<FileDrop accept="image/*,.heic,.heif" multiple runLabel={`Convert to ${f.label}`} hint={`${from} and other images, max 100 MB each`}>
+  <div class="row" data-to={to} id="ic-opts">
+    {f.lossy && (
+      <div class="field" style="width:240px"><label for="ic-q">Quality: <span id="ic-q-v">90</span>%</label><input id="ic-q" type="range" min="40" max="100" value="90" /></div>
+    )}
+    {!f.alpha && (
+      <div class="field" style="width:200px"><label for="ic-bg">Fill transparent areas with</label><input id="ic-bg" type="color" value="#ffffff" style="height:44px;width:100%" /></div>
+    )}
+  </div>
+  <p class="muted" style="margin:0">{f.alpha ? 'Transparency is kept.' : `${f.label} has no transparency, so transparent areas are filled with the color above.`} Image size stays the same.</p>
+</FileDrop>
+<script>
+  import { setupFileTool } from './_files.js';
+  import { isImage, processImages, encodeImage, renameExt } from './_image.js';
+  const to = document.getElementById('ic-opts')!.dataset.to as 'jpg' | 'png' | 'webp';
+  const q = document.getElementById('ic-q') as HTMLInputElement | null;
+  q?.addEventListener('input', () => { document.getElementById('ic-q-v')!.textContent = q.value; });
+  setupFileTool({
+    accept: isImage, acceptLabel: 'image files', multiple: true,
+    process: (files) => processImages(files, async (file, bmp) => ({
+      blob: await encodeImage(bmp, { format: to, quality: q ? Number(q.value) / 100 : 0.9, background: (document.getElementById('ic-bg') as HTMLInputElement | null)?.value }),
+      name: renameExt(file.name, to === 'jpg' ? 'jpg' : to),
+    }), { zipName: `converted-${to}.zip` }),
+  });
+</script>

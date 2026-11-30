@@ -5,7 +5,8 @@ Source plans: 911 Makers project docs 33 (free tools site plan) and 34 (domains,
 ## Phase 1 (weeks 1–3): 45 tools
 - [x] Batch 1: 22 tools (developer, text, generators, SEO, converters, calculators). Engine tests and browser QA pass.
 - [x] Batch 2: 10 PDF tools (pdf-lib, PDF.js): merge, split, compress (basic and strong), JPG to PDF, PDF to JPG, rotate, organize (reorder and delete), page numbers, watermark, metadata editor. Engine tests and browser QA with real files pass.
-- [ ] Batch 3: image compress, resize, crop, HEIC to JPG, WebP/PNG/JPG convert, image to text (OCR, tesseract.js).
+- [x] Batch 3: 11 image tools: compress, resize, crop, HEIC to JPG, image to text (OCR), PNG/JPG/WebP converters (6 pages). Browser QA with real files pass.
+- [x] Mobile side menu (native popover, no JavaScript) and canonical URLs fixed to the live domain.
 - [ ] Domain bought and connected (Founder approval), Search Console and Bing Webmaster verified, sitemap submitted.
 
 ## Phase 2 (weeks 4–7): +40 tools

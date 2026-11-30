@@ -1,0 +1,24 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept=".heic,.heif,image/heic,image/heif" multiple runLabel="Convert HEIC" hint="iPhone HEIC or HEIF photos, max 100 MB each">
+  <div class="row">
+    <div class="field" style="width:200px"><label for="hj-fmt">Convert to</label><select id="hj-fmt"><option value="jpg">JPG</option><option value="png">PNG</option></select></div>
+    <div class="field" style="width:240px" id="hj-q-f"><label for="hj-q">Quality: <span id="hj-q-v">92</span>%</label><input id="hj-q" type="range" min="50" max="100" value="92" /></div>
+  </div>
+  <p class="muted" style="margin:0">The HEIC decoder (about 1 MB) loads the first time you convert.</p>
+</FileDrop>
+<script>
+  import { setupFileTool } from './_files.js';
+  import { isHeic, processImages, encodeImage, renameExt } from './_image.js';
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  el('hj-q').addEventListener('input', () => { el('hj-q-v').textContent = el('hj-q').value; });
+  el('hj-fmt').addEventListener('input', () => { el('hj-q-f').hidden = el('hj-fmt').value !== 'jpg'; });
+  setupFileTool({
+    accept: isHeic, acceptLabel: 'HEIC or HEIF photos', multiple: true,
+    process: (files) => processImages(files, async (file, bmp) => {
+      const fmt = el('hj-fmt').value as 'jpg' | 'png';
+      return { blob: await encodeImage(bmp, { format: fmt, quality: Number(el('hj-q').value) / 100 }), name: renameExt(file.name, fmt) };
+    }, { zipName: 'converted-photos.zip' }),
+  });
+</script>

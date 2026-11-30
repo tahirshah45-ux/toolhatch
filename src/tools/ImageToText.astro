@@ -1,0 +1,41 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="image/*,.heic,.heif" runLabel="Extract text" hint="Photo, scan or screenshot, max 100 MB">
+  <p class="muted" style="margin:0">English text. The OCR engine (about 6 MB) loads the first time and stays cached.</p>
+</FileDrop>
+<div class="field" id="ot-out-f" style="margin-top:16px" hidden>
+  <label for="ot-out">Extracted text <span class="muted" id="ot-conf"></span></label>
+  <textarea id="ot-out" style="min-height:240px"></textarea>
+  <div class="row"><button class="btn" type="button" id="ot-copy">Copy text</button><p class="status" id="ot-status" role="status"></p></div>
+</div>
+<script>
+  import { setupFileTool } from './_files.js';
+  import { isImage, decodeImage, encodeImage, renameExt } from './_image.js';
+  import { copyText } from './_ui.js';
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  let worker: any = null;
+  const tool = setupFileTool({
+    accept: isImage, acceptLabel: 'image files',
+    onFiles: () => { el('ot-out-f').hidden = true; },
+    process: async ([file]) => {
+      const { createWorker } = await import('tesseract.js');
+      if (!worker) {
+        tool.setStatus('Loading the OCR engine…');
+        worker = await createWorker('eng', 1, {
+          workerPath: '/tesseract/worker.min.js', corePath: '/tesseract/core', langPath: '/tesseract/lang', workerBlobURL: false,
+          logger: (m: any) => { if (m.status === 'recognizing text') tool.setStatus(`Reading text… ${Math.round(m.progress * 100)}%`); },
+        });
+      }
+      const bmp = await decodeImage(file);
+      const png = await encodeImage(bmp, { format: 'png' }); bmp.close?.();
+      const { data } = await worker.recognize(png);
+      const text = (data.text || '').trim();
+      if (!text) throw new Error('No readable text was found. Try a sharper image with dark text on a light background.');
+      el('ot-out').value = text; el('ot-out-f').hidden = false;
+      el('ot-conf').textContent = `(confidence ${Math.round(data.confidence)}%)`;
+      return { blob: new Blob([text], { type: 'text/plain;charset=utf-8' }), name: renameExt(file.name, 'txt'), note: `${text.split(/\s+/).length} words` };
+    },
+  });
+  el('ot-copy').addEventListener('click', () => copyText(el('ot-out').value, el('ot-status')));
+</script>

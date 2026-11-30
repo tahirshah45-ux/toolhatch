@@ -4,6 +4,7 @@ The processing code behind [ToolHatch](https://toolhatch.app) tools. Pure JavaSc
 
 - `src/index.js`: text, encoding, SEO, generators and math. **No dependencies.**
 - `src/pdf.js`: PDF functions. Depends on [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT).
+- `src/image.js`: image sizing, cropping and naming math. **No dependencies.**
 
 Developed by Tahir Shah Bukhari at [911 Makers](https://911makers.com). MIT licensed.
 
@@ -17,6 +18,7 @@ Developed by Tahir Shah Bukhari at [911 Makers](https://911makers.com). MIT lice
 | SEO | `slugify`, `buildMetaTags`, `buildRobotsTxt`, `buildUtmUrl`, `keywordDensity`, `AI_CRAWLERS` |
 | Generators | `generatePassword`, `strengthLabel`, `secureRandomInt`, `buildQrPayload` |
 | PDF (`src/pdf.js`) | `mergePdfs`, `splitPdf`, `parsePageRanges`, `rotatePdf`, `reorderPdf`, `imagesToPdf`, `addPageNumbers`, `watermarkPdf`, `resavePdf`, `getPdfInfo`, `setPdfMetadata`, `formatBytes` |
+| Image (`src/image.js`) | `targetSize`, `cropRect`, `formatFromFile`, `renameExt`, `clampQuality`, `savings`, `FORMATS`, `ASPECTS` |
 | Math | `cToF`, `fToC`, `cToK`, `round`, `percentOf`, `whatPercent`, `percentChange`, `marginFromCostPrice`, `priceForMargin`, `convertPay` |
 
 ## Example

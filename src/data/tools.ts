@@ -153,6 +153,141 @@ export const tools: Tool[] = [
     ],
     related: ['watermark-pdf', 'compress-pdf', 'merge-pdf'],
   },
+
+  // Image
+  {
+    slug: 'compress-image', name: 'Compress Image', category: 'image', short: 'IMG',
+    title: 'Compress Image: Reduce JPG, PNG and WebP Size',
+    description: 'Shrink JPG, PNG and WebP images in your browser. Set quality and max size, compress many files at once. No upload, no sign-up.',
+    intro: 'Make photos and graphics smaller for websites, email and forms. You see the size before and after for every batch.',
+    steps: ['Choose or drop your images.', 'Set quality, format and maximum size.', 'Download the compressed image or a ZIP.'],
+    faq: [
+      { q: 'How much smaller will my images get?', a: 'Large phone photos often shrink by 60 to 90 percent at 75% quality and 1920 px. Images that are already optimized change less.' },
+      { q: 'Why does PNG turn into WebP?', a: 'PNG is lossless, so re-saving it rarely saves space. WebP keeps transparency and is much smaller. Choose JPG if you need wider compatibility.' },
+    ],
+    related: ['resize-image', 'png-to-webp', 'jpg-to-pdf'],
+  },
+  {
+    slug: 'resize-image', name: 'Resize Image', category: 'image', short: 'IMG',
+    title: 'Resize Image Online: Change Size in Pixels or %',
+    description: 'Resize JPG, PNG, WebP and HEIC images to exact pixels or a percentage, keep proportions, and batch many files. Free and private.',
+    intro: 'Change image dimensions for social posts, websites and upload forms that require an exact size.',
+    steps: ['Choose or drop your images.', 'Enter a width, height or percentage.', 'Download the resized image or a ZIP.'],
+    faq: [
+      { q: 'Will resizing make my image blurry?', a: 'Making an image smaller keeps it sharp. Making it larger than the original cannot add detail, so it may look soft.' },
+      { q: 'What if I enter both width and height?', a: 'With Keep proportions on, the image fits inside that box without stretching. Turn it off to force the exact size.' },
+    ],
+    related: ['crop-image', 'compress-image', 'heic-to-jpg'],
+  },
+  {
+    slug: 'crop-image', name: 'Crop Image', category: 'image', short: 'CROP',
+    title: 'Crop Image to Square, 16:9, 4:5 or 9:16 Online',
+    description: 'Crop photos to common aspect ratios for Instagram, Stories, YouTube and profile pictures, with a live preview. In your browser.',
+    intro: 'Cut an image to the shape a platform expects, and choose which part of the photo to keep.',
+    steps: ['Choose an image.', 'Pick the aspect ratio, the part to keep and the crop size.', 'Check the preview and download.'],
+    faq: [
+      { q: 'Which ratio should I use for Instagram?', a: 'Use 1:1 for square posts, 4:5 for portrait posts, and 9:16 for Stories and Reels.' },
+      { q: 'Does cropping lower the quality?', a: 'No. Cropping removes the edges and keeps the remaining pixels at full resolution.' },
+    ],
+    related: ['resize-image', 'compress-image', 'jpg-to-png'],
+  },
+  {
+    slug: 'heic-to-jpg', name: 'HEIC to JPG', category: 'image', short: 'HEIC',
+    title: 'HEIC to JPG Converter: iPhone Photos to JPG, Free',
+    description: 'Convert iPhone HEIC and HEIF photos to JPG or PNG in your browser. Batch convert many photos at once. No upload, no sign-up.',
+    intro: 'iPhones save photos as HEIC, which many websites and Windows apps cannot open. Convert them to JPG in seconds.',
+    steps: ['Choose or drop your HEIC photos.', 'Pick JPG or PNG and the quality.', 'Download the photo or a ZIP of all photos.'],
+    faq: [
+      { q: 'Why are my iPhone photos HEIC?', a: 'HEIC files are about half the size of JPG at similar quality, so iPhones use them by default. You can switch to JPG in Settings > Camera > Formats > Most Compatible.' },
+      { q: 'Is photo quality kept?', a: 'At the default 92% quality the difference is hard to see. Choose PNG for a lossless result, which makes larger files.' },
+    ],
+    related: ['compress-image', 'resize-image', 'jpg-to-pdf'],
+  },
+  {
+    slug: 'image-to-text', name: 'Image to Text (OCR)', category: 'image', short: 'OCR',
+    title: 'Image to Text Converter: Free OCR Online',
+    description: 'Extract text from photos, scans and screenshots with OCR that runs in your browser. Copy or download the text. Free, no upload.',
+    intro: 'Turn a picture of a document, receipt or screenshot into text you can copy and edit.',
+    steps: ['Choose an image with text.', 'Click Extract text and wait a few seconds.', 'Copy the text or download it as a .txt file.'],
+    faq: [
+      { q: 'How accurate is it?', a: 'Clear, printed text in good light is usually read with high accuracy. Handwriting, low light and curved pages reduce accuracy.' },
+      { q: 'Which languages are supported?', a: 'English for now. More languages are planned.' },
+    ],
+    related: ['pdf-to-jpg', 'word-counter', 'text-cleaner'],
+  },
+  {
+    slug: 'png-to-jpg', name: 'PNG to JPG', category: 'image', short: 'JPG',
+    title: 'PNG to JPG Converter: Convert PNG to JPG, Free',
+    description: 'Convert PNG images to JPG in your browser. Set quality, choose a background for transparent areas, and batch convert. No upload.',
+    intro: 'Convert PNG screenshots and graphics to smaller JPG files that work everywhere.',
+    steps: ['Choose or drop your PNG images.', 'Adjust the options if needed.', 'Click Convert and download the JPG files.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Conversion runs in your browser, so your photos stay on your device.' },
+      { q: 'What happens to transparent areas?', a: 'JPG cannot store transparency, so transparent areas are filled with the color you choose, white by default.' },
+    ],
+    related: ['jpg-to-png', 'compress-image', 'png-to-webp'],
+  },
+  {
+    slug: 'jpg-to-png', name: 'JPG to PNG', category: 'image', short: 'PNG',
+    title: 'JPG to PNG Converter: Convert JPG to PNG, Free',
+    description: 'Convert JPG photos to lossless PNG in your browser. Batch convert many images. Free, private, no sign-up.',
+    intro: 'Save JPG images as PNG for editing, design tools or upload forms that require PNG.',
+    steps: ['Choose or drop your JPG images.', 'Adjust the options if needed.', 'Click Convert and download the PNG files.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Conversion runs in your browser, so your photos stay on your device.' },
+      { q: 'Will PNG make my photo better?', a: 'No. Converting cannot restore detail lost in the JPG, but PNG stops further loss when you edit and save again. PNG files are larger.' },
+    ],
+    related: ['png-to-jpg', 'jpg-to-webp', 'compress-image'],
+  },
+  {
+    slug: 'webp-to-jpg', name: 'WebP to JPG', category: 'image', short: 'JPG',
+    title: 'WebP to JPG Converter: Convert WebP to JPG, Free',
+    description: 'Convert WebP images to JPG in your browser so they open in any app. Batch convert, set quality. No upload, no sign-up.',
+    intro: 'Open WebP images saved from websites in any program by converting them to JPG.',
+    steps: ['Choose or drop your WebP images.', 'Adjust the options if needed.', 'Click Convert and download the JPG files.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Conversion runs in your browser, so your photos stay on your device.' },
+      { q: 'Why do some websites give me WebP files?', a: 'WebP is smaller than JPG at similar quality, so many sites use it. Some older apps and upload forms still do not accept it.' },
+    ],
+    related: ['webp-to-png', 'png-to-jpg', 'compress-image'],
+  },
+  {
+    slug: 'webp-to-png', name: 'WebP to PNG', category: 'image', short: 'PNG',
+    title: 'WebP to PNG Converter: Convert WebP to PNG, Free',
+    description: 'Convert WebP images to PNG in your browser and keep transparency. Batch convert many files. Free and private.',
+    intro: 'Turn WebP images into PNG files with transparency kept, for editing and design tools.',
+    steps: ['Choose or drop your WebP images.', 'Adjust the options if needed.', 'Click Convert and download the PNG files.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Conversion runs in your browser, so your photos stay on your device.' },
+      { q: 'Is transparency kept?', a: 'Yes. Both WebP and PNG support transparency, so transparent areas stay transparent.' },
+    ],
+    related: ['webp-to-jpg', 'png-to-webp', 'resize-image'],
+  },
+  {
+    slug: 'png-to-webp', name: 'PNG to WebP', category: 'image', short: 'WEBP',
+    title: 'PNG to WebP Converter: Smaller Images for the Web',
+    description: 'Convert PNG to WebP in your browser. Keep transparency with much smaller files for faster websites. Batch convert, no upload.',
+    intro: 'WebP files are often 25 to 35 percent smaller than PNG or JPG, which speeds up web pages.',
+    steps: ['Choose or drop your PNG images.', 'Adjust the options if needed.', 'Click Convert and download the WebP files.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Conversion runs in your browser, so your photos stay on your device.' },
+      { q: 'Do all browsers support WebP?', a: 'Yes. All current versions of Chrome, Edge, Firefox and Safari display WebP images.' },
+    ],
+    related: ['jpg-to-webp', 'compress-image', 'webp-to-png'],
+  },
+  {
+    slug: 'jpg-to-webp', name: 'JPG to WebP', category: 'image', short: 'WEBP',
+    title: 'JPG to WebP Converter: Convert JPG to WebP, Free',
+    description: 'Convert JPG photos to WebP in your browser for smaller, faster-loading images. Set quality and batch convert. No upload.',
+    intro: 'Convert photos to WebP to cut page weight and improve Core Web Vitals on your website.',
+    steps: ['Choose or drop your JPG images.', 'Adjust the options if needed.', 'Click Convert and download the WebP files.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Conversion runs in your browser, so your photos stay on your device.' },
+      { q: 'How much smaller will the files be?', a: 'Usually 25 to 35 percent smaller than JPG at similar visual quality, depending on the photo.' },
+    ],
+    related: ['png-to-webp', 'compress-image', 'webp-to-jpg'],
+  },
+
   // Developer
   {
     slug: 'json-formatter', name: 'JSON Formatter', category: 'developer', short: '{ }',

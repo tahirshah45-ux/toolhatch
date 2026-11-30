@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://github.com/tahirshah45-ux/toolhatch/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/tahirshah45-ux/toolhatch/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="Tools live" src="https://img.shields.io/badge/tools-32%20live-111317?style=flat-square">
+  <img alt="Tools live" src="https://img.shields.io/badge/tools-43%20live-111317?style=flat-square">
   <a href="engine/LICENSE"><img alt="Engine: MIT" src="https://img.shields.io/badge/engine-MIT-2B4FE0?style=flat-square"></a>
   <a href="https://github.com/tahirshah45-ux/toolhatch/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/tahirshah45-ux/toolhatch?style=flat-square&color=FFC23D"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-067647?style=flat-square"></a>
@@ -48,6 +48,7 @@ Most free tool sites upload your text and files to their servers, bury the tool 
 | Category | Tools |
 |---|---|
 | **PDF** | [Merge PDF](https://toolhatch.app/merge-pdf/) · [Split PDF](https://toolhatch.app/split-pdf/) · [Compress PDF](https://toolhatch.app/compress-pdf/) · [JPG to PDF](https://toolhatch.app/jpg-to-pdf/) · [PDF to JPG](https://toolhatch.app/pdf-to-jpg/) · [Rotate PDF](https://toolhatch.app/rotate-pdf/) · [Organize PDF Pages](https://toolhatch.app/organize-pdf/) · [Add Page Numbers to PDF](https://toolhatch.app/add-page-numbers-to-pdf/) · [Watermark PDF](https://toolhatch.app/watermark-pdf/) · [PDF Metadata Editor](https://toolhatch.app/pdf-metadata-editor/) |
+| **Image** | [Compress Image](https://toolhatch.app/compress-image/) · [Resize Image](https://toolhatch.app/resize-image/) · [Crop Image](https://toolhatch.app/crop-image/) · [HEIC to JPG](https://toolhatch.app/heic-to-jpg/) · [Image to Text (OCR)](https://toolhatch.app/image-to-text/) · [PNG to JPG](https://toolhatch.app/png-to-jpg/) · [JPG to PNG](https://toolhatch.app/jpg-to-png/) · [WebP to JPG](https://toolhatch.app/webp-to-jpg/) · [WebP to PNG](https://toolhatch.app/webp-to-png/) · [PNG to WebP](https://toolhatch.app/png-to-webp/) · [JPG to WebP](https://toolhatch.app/jpg-to-webp/) |
 | **SEO** | [Meta Tag Generator](https://toolhatch.app/meta-tag-generator/) · [Robots.txt Generator](https://toolhatch.app/robots-txt-generator/) · [URL Slug Generator](https://toolhatch.app/slug-generator/) · [SERP Snippet Preview](https://toolhatch.app/serp-snippet-preview/) · [UTM Link Builder](https://toolhatch.app/utm-builder/) · [Keyword Density Checker](https://toolhatch.app/keyword-density-checker/) |
 | **Developer** | [JSON Formatter](https://toolhatch.app/json-formatter/) · [Base64 Encode & Decode](https://toolhatch.app/base64-encode-decode/) · [URL Encode & Decode](https://toolhatch.app/url-encode-decode/) · [YAML to JSON Converter](https://toolhatch.app/yaml-to-json/) · [UUID Generator](https://toolhatch.app/uuid-generator/) · [Hash Generator (SHA-256)](https://toolhatch.app/hash-generator/) · [JWT Decoder](https://toolhatch.app/jwt-decoder/) |
 | **Text** | [Word Counter](https://toolhatch.app/word-counter/) · [Case Converter](https://toolhatch.app/case-converter/) · [Remove Extra Spaces & Line Breaks](https://toolhatch.app/text-cleaner/) |
@@ -55,10 +56,10 @@ Most free tool sites upload your text and files to their servers, bury the tool 
 | **Converters** | [Celsius to Fahrenheit Converter](https://toolhatch.app/celsius-to-fahrenheit/) |
 | **Calculators** | [Percentage Calculator](https://toolhatch.app/percentage-calculator/) · [Margin Calculator](https://toolhatch.app/margin-calculator/) · [Salary to Hourly Calculator](https://toolhatch.app/salary-to-hourly-calculator/) |
 
-<sub>32 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
+<sub>43 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
 <!-- tools:end -->
 
-Next up: image tools (compress, resize, crop, HEIC to JPG, WebP converter, image to text). See the [roadmap](docs/ROADMAP.md).
+Next up: long-tail converters and calculators, then server-side SEO checks. See the [roadmap](docs/ROADMAP.md).
 
 <div align="center">
 <img src=".github/assets/screen-pdf.png" alt="Organize PDF Pages with page previews" width="49%">

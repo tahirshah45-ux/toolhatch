@@ -1,0 +1,50 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="image/*,.heic,.heif" runLabel="Crop image" hint="JPG, PNG, WebP, HEIC and more, max 100 MB">
+  <div class="grid-2" style="align-items:start">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="field"><label for="cr-aspect">Aspect ratio</label>
+        <select id="cr-aspect"><option value="1:1">1:1 square (profile, Instagram)</option><option value="4:5">4:5 portrait (Instagram post)</option><option value="9:16">9:16 (Stories, Reels, TikTok)</option><option value="16:9">16:9 (YouTube, slides)</option><option value="3:2">3:2 (photo)</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="2:1">2:1 (banner)</option></select>
+      </div>
+      <div class="field"><label for="cr-anchor">Keep this part</label>
+        <select id="cr-anchor"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select>
+      </div>
+      <div class="field"><label for="cr-size">Crop size: <span id="cr-size-v">100</span>%</label><input id="cr-size" type="range" min="20" max="100" value="100" /></div>
+      <div class="field"><label for="cr-fmt">Save as</label><select id="cr-fmt"><option value="same">Same format</option><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div>
+    </div>
+    <div class="field"><span class="label">Preview</span><canvas id="cr-prev" width="320" height="320" role="img" aria-label="Crop preview" style="width:100%;max-width:420px;border:1px solid var(--th-line);border-radius:12px;background:#fff"></canvas><span class="muted" id="cr-dims" style="font-size:14px"></span></div>
+  </div>
+</FileDrop>
+<script>
+  import { setupFileTool } from './_files.js';
+  import { isImage, decodeImage, encodeImage, renameExt } from './_image.js';
+  import { cropRect, formatFromFile } from '../../engine/src/image.js';
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  let bmp: ImageBitmap | null = null;
+  const rect = () => cropRect(bmp!, { aspect: el('cr-aspect').value, anchor: el('cr-anchor').value, size: Number(el('cr-size').value) });
+  const preview = () => {
+    if (!bmp) return;
+    const c = el('cr-prev') as unknown as HTMLCanvasElement, ctx = c.getContext('2d')!;
+    const s = Math.min(420 / bmp.width, 420 / bmp.height);
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    const r = rect();
+    ctx.fillStyle = 'rgba(17,19,23,0.55)';
+    ctx.fillRect(0, 0, c.width, r.y * s); ctx.fillRect(0, (r.y + r.height) * s, c.width, c.height);
+    ctx.fillRect(0, r.y * s, r.x * s, r.height * s); ctx.fillRect((r.x + r.width) * s, r.y * s, c.width, r.height * s);
+    ctx.strokeStyle = '#FFC23D'; ctx.lineWidth = 2; ctx.strokeRect(r.x * s + 1, r.y * s + 1, r.width * s - 2, r.height * s - 2);
+    el('cr-dims').textContent = `Result: ${r.width} × ${r.height} px (from ${bmp.width} × ${bmp.height})`;
+  };
+  ['cr-aspect', 'cr-anchor', 'cr-size'].forEach((id) => el(id).addEventListener('input', () => { el('cr-size-v').textContent = el('cr-size').value; preview(); }));
+  setupFileTool({
+    accept: isImage, acceptLabel: 'image files',
+    onFiles: async (files) => { bmp?.close?.(); bmp = files[0] ? await decodeImage(files[0]) : null; preview(); },
+    process: async ([file]) => {
+      const src = formatFromFile(file.name, file.type);
+      const fmt = el('cr-fmt').value === 'same' ? (['jpg', 'png', 'webp'].includes(src) ? src : 'jpg') : el('cr-fmt').value;
+      const r = rect();
+      return { blob: await encodeImage(bmp!, { crop: r, format: fmt as any, quality: 0.92 }), name: renameExt(file.name, `cropped.${fmt}`), note: `${r.width} × ${r.height} px` };
+    },
+  });
+</script>

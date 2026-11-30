@@ -1,0 +1,33 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple runLabel="Compress images" hint="JPG, PNG or WebP, max 100 MB each">
+  <div class="row">
+    <div class="field" style="width:240px"><label for="ci-q">Quality: <span id="ci-q-v">75</span>%</label><input id="ci-q" type="range" min="30" max="95" value="75" /></div>
+    <div class="field" style="width:220px"><label for="ci-fmt">Save as</label>
+      <select id="ci-fmt"><option value="same">Same format (PNG becomes WebP)</option><option value="jpg">JPG</option><option value="webp">WebP (smallest)</option></select>
+    </div>
+    <div class="field" style="width:220px"><label for="ci-max">Max width or height (optional)</label>
+      <select id="ci-max"><option value="0">Keep original size</option><option value="3840">3840 px (4K)</option><option value="2560">2560 px</option><option value="1920" selected>1920 px (full HD)</option><option value="1280">1280 px</option><option value="800">800 px</option></select>
+    </div>
+  </div>
+  <p class="muted" style="margin:0">If a compressed file comes out larger than the original, you get the original back.</p>
+</FileDrop>
+<script>
+  import { setupFileTool } from './_files.js';
+  import { isImage, processImages, encodeImage, renameExt } from './_image.js';
+  import { formatFromFile, targetSize } from '../../engine/src/image.js';
+  const q = document.getElementById('ci-q') as HTMLInputElement;
+  q.addEventListener('input', () => { document.getElementById('ci-q-v')!.textContent = q.value; });
+  const v = (id: string) => (document.getElementById(id) as HTMLSelectElement).value;
+  setupFileTool({
+    accept: (f: File) => ['jpg', 'png', 'webp'].includes(formatFromFile(f.name, f.type)), acceptLabel: 'JPG, PNG or WebP images', multiple: true,
+    process: (files) => processImages(files, async (file, bmp) => {
+      const src = formatFromFile(file.name, file.type);
+      const format = v('ci-fmt') === 'same' ? (src === 'png' ? 'webp' : src) : v('ci-fmt');
+      const max = Number(v('ci-max'));
+      const size = max ? targetSize(bmp, { mode: 'max', maxSide: max }) : { width: bmp.width, height: bmp.height };
+      return { blob: await encodeImage(bmp, { ...size, format: format as any, quality: Number(q.value) / 100 }), name: renameExt(file.name, format) };
+    }, { keepIfLarger: true, zipName: 'compressed-images.zip' }),
+  });
+</script>

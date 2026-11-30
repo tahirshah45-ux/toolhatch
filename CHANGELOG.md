@@ -4,6 +4,17 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+### Added
+- 11 image tools: Compress Image, Resize Image, Crop Image, HEIC to JPG, Image to Text (OCR), PNG to JPG, JPG to PNG, WebP to JPG, WebP to PNG, PNG to WebP, JPG to WebP.
+- `engine/src/image.js` with tests (`scripts/check-image.mjs`).
+- Mobile side menu with every tool, grouped by category.
+- Sitemap `lastmod` dates.
+
+### Fixed
+- Canonical URLs, Open Graph URLs and the sitemap used a domain that is not live yet. They now use `SITE_URL`, or the Vercel production URL when it is not set.
+
 ## [0.2.0] - 2026-11-30
 
 ### Added

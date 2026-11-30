@@ -96,7 +96,7 @@ export function setupFileTool(o) {
       url = URL.createObjectURL(out.blob);
       dl.href = url; dl.download = out.name;
       dl.textContent = `Download ${out.name}`;
-      meta.textContent = [formatBytes(out.blob.size), out.note].filter(Boolean).join(' · ');
+      meta.textContent = out.note?.includes('→') ? out.note : [formatBytes(out.blob.size), out.note].filter(Boolean).join(' · ');
       result.hidden = false; reset.hidden = false;
       setStatus('Done.', 'ok');
       dl.focus();
