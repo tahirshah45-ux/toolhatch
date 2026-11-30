@@ -4,6 +4,10 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+- Guides and extra FAQs on the 10 highest-demand tool pages (compress, merge, split PDF; PDF to JPG; JPG to PDF; HEIC to JPG; compress, resize image; image to text; PNG to JPG), in `src/data/guides.ts`.
+- Search Console and Bing verification tags from environment variables.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
