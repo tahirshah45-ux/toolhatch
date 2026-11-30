@@ -31,6 +31,128 @@ export const categories: Category[] = [
 ];
 
 export const tools: Tool[] = [
+
+  // PDF
+  {
+    slug: 'merge-pdf', name: 'Merge PDF', category: 'pdf', short: 'PDF',
+    title: 'Merge PDF Files Online, Free and Private',
+    description: 'Combine several PDF files into one in your browser. Reorder files before merging. No upload, no sign-up, no watermark.',
+    intro: 'Join two or more PDFs into a single file. Your documents are combined on your device and never uploaded.',
+    steps: ['Choose or drop your PDF files.', 'Use the arrows to set the order.', 'Click Merge PDFs and download the file.'],
+    faq: [
+      { q: 'Is there a limit on files or pages?', a: 'There is no fixed limit. Each file can be up to 100 MB. Very large jobs depend on your device memory.' },
+      { q: 'Are bookmarks and links kept?', a: 'Page content, links on the page and annotations are kept. The outline (bookmark panel) of the original files is not carried over.' },
+    ],
+    related: ['split-pdf', 'organize-pdf', 'compress-pdf'],
+  },
+  {
+    slug: 'split-pdf', name: 'Split PDF', category: 'pdf', short: 'PDF',
+    title: 'Split PDF: Extract Pages or Split by Range',
+    description: 'Split a PDF by page ranges or into single pages. Extract the pages you need in your browser. Free, private, no sign-up.',
+    intro: 'Pull out specific pages, split a document into several files, or save every page as its own PDF.',
+    steps: ['Choose a PDF.', 'Enter page ranges, or choose every page.', 'Download one PDF or a ZIP of files.'],
+    faq: [
+      { q: 'How do I write page ranges?', a: 'Use 1-3 for a range and commas to join pages in one file. Separate files with semicolons, for example 1-3; 4-6; 7-end.' },
+      { q: 'Does splitting reduce quality?', a: 'No. Pages are copied as they are, without re-compressing text or images.' },
+    ],
+    related: ['merge-pdf', 'organize-pdf', 'pdf-to-jpg'],
+  },
+  {
+    slug: 'compress-pdf', name: 'Compress PDF', category: 'pdf', short: 'PDF',
+    title: 'Compress PDF: Reduce PDF File Size Online',
+    description: 'Make a PDF smaller in your browser. Basic mode keeps text selectable; strong mode shrinks scanned and image-heavy PDFs. No upload.',
+    intro: 'Reduce PDF size for email and upload limits. You see the before and after size, and you get your original back if it cannot be made smaller.',
+    steps: ['Choose a PDF.', 'Pick Basic or Strong compression.', 'Download the smaller file.'],
+    faq: [
+      { q: 'Which level should I use?', a: 'Try Basic first. If the file is a scan or full of photos and is still too large, use Strong. Strong turns pages into images, so text can no longer be selected or searched.' },
+      { q: 'Why did my file not get smaller?', a: 'Some PDFs are already well compressed. When the result is not smaller, the tool returns your original file instead of a larger one.' },
+    ],
+    related: ['merge-pdf', 'split-pdf', 'pdf-to-jpg'],
+  },
+  {
+    slug: 'jpg-to-pdf', name: 'JPG to PDF', category: 'pdf', short: 'JPG',
+    title: 'JPG to PDF Converter: Images to PDF, Free',
+    description: 'Convert JPG and PNG images to a PDF. Choose A4, Letter or image size, set margins and page order. Runs in your browser.',
+    intro: 'Turn photos, scans and screenshots into one PDF document. Each image becomes a page.',
+    steps: ['Choose or drop JPG or PNG images.', 'Set the order, page size and margin.', 'Click Convert to PDF and download.'],
+    faq: [
+      { q: 'Are my images compressed?', a: 'No. Images are placed in the PDF without re-compression, so quality matches your originals.' },
+      { q: 'Can I mix portrait and landscape photos?', a: 'Yes. With orientation set to Automatic, each page turns to match its image.' },
+    ],
+    related: ['pdf-to-jpg', 'merge-pdf', 'compress-pdf'],
+  },
+  {
+    slug: 'pdf-to-jpg', name: 'PDF to JPG', category: 'pdf', short: 'JPG',
+    title: 'PDF to JPG Converter: Save PDF Pages as Images',
+    description: 'Convert PDF pages to JPG or PNG images at 108, 150 or 300 DPI. Pick pages or convert all. Free, in your browser.',
+    intro: 'Save each PDF page as a high-quality image for slides, posts or previews.',
+    steps: ['Choose a PDF.', 'Pick JPG or PNG, the resolution and the pages.', 'Download one image or a ZIP of images.'],
+    faq: [
+      { q: 'What resolution should I choose?', a: 'Use 150 DPI for screens and documents, and 300 DPI if you will print the images.' },
+      { q: 'JPG or PNG?', a: 'JPG gives smaller files and suits photos. PNG keeps sharp text and lines without compression artifacts.' },
+    ],
+    related: ['jpg-to-pdf', 'split-pdf', 'compress-pdf'],
+  },
+  {
+    slug: 'rotate-pdf', name: 'Rotate PDF', category: 'pdf', short: 'PDF',
+    title: 'Rotate PDF Pages Online and Save, Free',
+    description: 'Rotate all pages or selected pages of a PDF by 90 or 180 degrees and save the file. Private, in your browser.',
+    intro: 'Fix sideways or upside-down scans and save the PDF with the correct orientation.',
+    steps: ['Choose a PDF.', 'Pick the angle and, if needed, the pages.', 'Download the rotated PDF.'],
+    faq: [
+      { q: 'Can I rotate only some pages?', a: 'Yes. Enter pages such as 2, 5-7. Leave the box empty to rotate every page.' },
+      { q: 'Is the rotation permanent?', a: 'Yes. The new orientation is saved in the file and shows in every PDF reader.' },
+    ],
+    related: ['organize-pdf', 'split-pdf', 'merge-pdf'],
+  },
+  {
+    slug: 'organize-pdf', name: 'Organize PDF Pages', category: 'pdf', short: 'PDF',
+    title: 'Organize PDF: Reorder and Delete PDF Pages',
+    description: 'See page previews, move pages, delete pages you do not need and save a new PDF. Free, private, no sign-up.',
+    intro: 'Rearrange pages and remove the ones you do not need, with a preview of every page.',
+    steps: ['Choose a PDF and wait for the previews.', 'Move pages with the arrows or remove them.', 'Click Save new PDF.'],
+    faq: [
+      { q: 'How do I delete pages from a PDF?', a: 'Click the ✕ under each page you want to remove, then save. The original file is not changed.' },
+      { q: 'Is there a page limit?', a: 'No fixed limit. Previews for very long documents take longer to load.' },
+    ],
+    related: ['split-pdf', 'rotate-pdf', 'merge-pdf'],
+  },
+  {
+    slug: 'add-page-numbers-to-pdf', name: 'Add Page Numbers to PDF', category: 'pdf', short: '#1',
+    title: 'Add Page Numbers to PDF Online, Free',
+    description: 'Number PDF pages with your choice of position, format (Page 1 of 10), start number and size. Skip the cover page. In your browser.',
+    intro: 'Add page numbers to reports, contracts and course packs before you print or send them.',
+    steps: ['Choose a PDF.', 'Set position, format and the starting number.', 'Download the numbered PDF.'],
+    faq: [
+      { q: 'Can I start from a number other than 1?', a: 'Yes. Set "Start at" to any number, which helps when a document continues another one.' },
+      { q: 'Can I leave the cover page without a number?', a: 'Yes. Tick "Skip the first page" and numbering starts on page 2.' },
+    ],
+    related: ['watermark-pdf', 'merge-pdf', 'organize-pdf'],
+  },
+  {
+    slug: 'watermark-pdf', name: 'Watermark PDF', category: 'pdf', short: 'WM',
+    title: 'Add a Watermark to PDF: Text Watermark, Free',
+    description: 'Stamp text such as CONFIDENTIAL or DRAFT across every PDF page. Choose size, opacity, angle and color. Private and free.',
+    intro: 'Mark documents as drafts, confidential or copies before sharing them.',
+    steps: ['Choose a PDF.', 'Type the watermark text and adjust the look.', 'Download the watermarked PDF.'],
+    faq: [
+      { q: 'Can the watermark be removed?', a: 'The text is drawn onto each page. Someone with PDF editing software can still remove it, so it is a label, not protection.' },
+      { q: 'Can I use an image as a watermark?', a: 'Not yet. This tool adds text watermarks.' },
+    ],
+    related: ['add-page-numbers-to-pdf', 'pdf-metadata-editor', 'compress-pdf'],
+  },
+  {
+    slug: 'pdf-metadata-editor', name: 'PDF Metadata Editor', category: 'pdf', short: 'META',
+    title: 'PDF Metadata Editor: Change Title and Author',
+    description: 'View and edit PDF metadata: title, author, subject, keywords, creator and producer. Remove personal details before sharing.',
+    intro: 'Set a proper document title for search results and browser tabs, or remove author names before you share a file.',
+    steps: ['Choose a PDF to load its current details.', 'Edit or clear the fields.', 'Save and download the PDF.'],
+    faq: [
+      { q: 'Why does the PDF title matter?', a: 'Browsers show it in the tab, and search engines may use it as the result title when they index the file.' },
+      { q: 'Does this change the page content?', a: 'No. Only the document properties change. Pages stay exactly the same.' },
+    ],
+    related: ['watermark-pdf', 'compress-pdf', 'merge-pdf'],
+  },
   // Developer
   {
     slug: 'json-formatter', name: 'JSON Formatter', category: 'developer', short: '{ }',

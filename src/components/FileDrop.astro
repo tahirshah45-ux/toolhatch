@@ -1,0 +1,40 @@
+---
+// Shared file picker for file-based tools. Wired up by setupFileTool() in src/tools/_files.js.
+interface Props { accept: string; multiple?: boolean; runLabel: string; hint?: string }
+const { accept, multiple = false, runLabel, hint } = Astro.props;
+---
+<div class="fd" id="fd-zone">
+  <input type="file" id="fd-input" accept={accept} multiple={multiple} hidden />
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111317" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+  <button type="button" class="btn accent" id="fd-pick">{multiple ? 'Choose files' : 'Choose file'}</button>
+  <p class="muted fd-hint">or drop {multiple ? 'them' : 'it'} here · {hint ?? 'Max 100 MB per file'}</p>
+</div>
+<ul class="fd-list" id="fd-list" aria-label="Selected files"></ul>
+<div id="fd-options" class="fd-options" hidden><slot /></div>
+<div class="row fd-actions">
+  <button type="button" class="btn" id="fd-run" disabled>{runLabel}</button>
+  <button type="button" class="btn secondary" id="fd-reset" hidden>Start over</button>
+</div>
+<p class="status" id="fd-status" role="status" aria-live="polite"></p>
+<div class="fd-result" id="fd-result" hidden>
+  <a class="btn accent" id="fd-download" href="#" download>Download</a>
+  <span class="muted" id="fd-meta"></span>
+</div>
+<style>
+  .fd { border: 2px dashed var(--th-line-strong); border-radius: var(--th-radius); background: var(--th-paper); padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .fd.drag { border-color: var(--th-cobalt); background: var(--th-cobalt-soft); }
+  .fd-hint { margin: 0; font-size: 14px; }
+  .fd-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .fd-list:empty { display: none; }
+  .fd-options { margin-top: 18px; display: grid; gap: 14px; }
+  .fd-actions { margin-top: 18px; }
+  .fd-result { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 8px; padding: 16px; border-radius: var(--th-radius); background: #E8F6EE; }
+  .fd-result .muted { color: var(--th-ink-2); }
+  :global(.fd-item) { min-width: 0; display: flex; align-items: center; gap: 10px; background: var(--th-white); border: 1px solid var(--th-line); border-radius: 12px; padding: 8px 10px 8px 14px; }
+  :global(.fd-item .fd-text) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  :global(.fd-item .fd-name) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  :global(.fd-item .fd-size) { font-size: 13px; color: var(--th-slate); white-space: nowrap; }
+  :global(.fd-icon-btn) { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--th-line); background: var(--th-white); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--th-ink); font-size: 16px; }
+  :global(.fd-icon-btn:hover) { border-color: var(--th-ink); }
+  :global(.fd-icon-btn:disabled) { opacity: .35; cursor: default; }
+</style>

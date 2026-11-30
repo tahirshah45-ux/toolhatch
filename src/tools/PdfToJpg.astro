@@ -1,0 +1,32 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" runLabel="Convert to images">
+  <div class="row">
+    <div class="field" style="width:180px"><label for="pj-format">Format</label><select id="pj-format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+    <div class="field" style="width:220px"><label for="pj-dpi">Resolution</label><select id="pj-dpi"><option value="1.5">108 DPI (screen)</option><option value="2.083" selected>150 DPI (standard)</option><option value="4.167">300 DPI (print)</option></select></div>
+    <div class="field" style="flex:1;min-width:200px"><label for="pj-pages">Pages (leave empty for all)</label><input id="pj-pages" type="text" placeholder="1-3, 8" /></div>
+  </div>
+</FileDrop>
+<script>
+  import { parsePageRanges } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, zipBlob, baseName } from './_files.js';
+  import { openPdf, renderPage, closePdf } from './_pdfrender.js';
+  const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files',
+    process: async ([file]) => {
+      const doc = await openPdf(await readBytes(file));
+      const pages = v('pj-pages').trim() ? parsePageRanges(v('pj-pages').replace(/;/g, ','), doc.numPages)[0].map((i) => i + 1) : Array.from({ length: doc.numPages }, (_, i) => i + 1);
+      const type = v('pj-format'), ext = type === 'image/png' ? 'png' : 'jpg';
+      const out: { name: string; bytes: Uint8Array }[] = [];
+      for (const n of pages) {
+        const { blob } = await renderPage(doc, n, { scale: Number(v('pj-dpi')), type, quality: 0.92 });
+        out.push({ name: `${baseName(file.name)}-page-${String(n).padStart(3, '0')}.${ext}`, bytes: new Uint8Array(await blob.arrayBuffer()) });
+      }
+      await closePdf(doc);
+      if (out.length === 1) return { blob: new Blob([out[0].bytes], { type }), name: out[0].name };
+      return { blob: zipBlob(out), name: `${baseName(file.name)}-${ext}.zip`, note: `${out.length} images in a ZIP` };
+    },
+  });
+</script>

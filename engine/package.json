@@ -1,6 +1,6 @@
 {
   "name": "@toolhatch/engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Browser-side processing functions behind ToolHatch's free online tools.",
   "type": "module",
   "main": "src/index.js",
@@ -8,5 +8,7 @@
   "author": "Tahir Shah Bukhari <https://911makers.com>",
   "homepage": "https://toolhatch.app",
   "repository": { "type": "git", "url": "https://github.com/tahirshah45-ux/toolhatch.git", "directory": "engine" },
-  "sideEffects": false
+  "sideEffects": false,
+  "peerDependencies": { "pdf-lib": "^1.17.1" },
+  "peerDependenciesMeta": { "pdf-lib": { "optional": true } }
 }

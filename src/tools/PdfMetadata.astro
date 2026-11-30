@@ -1,0 +1,33 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" runLabel="Save PDF">
+  <div class="grid-2">
+    <div class="field"><label for="md-title">Title</label><input id="md-title" type="text" /></div>
+    <div class="field"><label for="md-author">Author</label><input id="md-author" type="text" /></div>
+    <div class="field"><label for="md-subject">Subject</label><input id="md-subject" type="text" /></div>
+    <div class="field"><label for="md-keywords">Keywords (comma separated)</label><input id="md-keywords" type="text" /></div>
+    <div class="field"><label for="md-creator">Creator (app that made it)</label><input id="md-creator" type="text" /></div>
+    <div class="field"><label for="md-producer">Producer</label><input id="md-producer" type="text" /></div>
+  </div>
+  <p class="muted" style="margin:0">Clear a field to remove that value from the file.</p>
+</FileDrop>
+<script>
+  import { getPdfInfo, setPdfMetadata } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, pdfBlob, baseName } from './_files.js';
+  const keys = ['title', 'author', 'subject', 'keywords', 'creator', 'producer'] as const;
+  const el = (k: string) => document.getElementById('md-' + k) as HTMLInputElement;
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files',
+    onFiles: async (files) => {
+      keys.forEach((k) => (el(k).value = ''));
+      if (!files[0]) return;
+      const info: any = await getPdfInfo(await readBytes(files[0]));
+      keys.forEach((k) => (el(k).value = info[k] || ''));
+    },
+    process: async ([file]) => {
+      const meta: any = {}; keys.forEach((k) => (meta[k] = el(k).value.trim()));
+      return { blob: pdfBlob(await setPdfMetadata(await readBytes(file), meta)), name: `${baseName(file.name)}.pdf`, note: 'Metadata updated' };
+    },
+  });
+</script>

@@ -1,0 +1,25 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" runLabel="Add watermark">
+  <div class="field"><label for="wm-text">Watermark text</label><input id="wm-text" type="text" value="CONFIDENTIAL" maxlength="60" /></div>
+  <div class="row">
+    <div class="field" style="width:150px"><label for="wm-size">Text size</label><input id="wm-size" type="number" min="12" max="160" value="56" /></div>
+    <div class="field" style="width:170px"><label for="wm-opacity">Opacity</label><select id="wm-opacity"><option value="0.12">Light</option><option value="0.25" selected>Medium</option><option value="0.45">Strong</option></select></div>
+    <div class="field" style="width:170px"><label for="wm-angle">Angle</label><select id="wm-angle"><option value="45" selected>Diagonal</option><option value="0">Horizontal</option></select></div>
+    <div class="field" style="width:120px"><label for="wm-color">Color</label><input id="wm-color" type="color" value="#9aa0a6" style="height:44px;width:100%" /></div>
+  </div>
+</FileDrop>
+<script>
+  import { watermarkPdf } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, pdfBlob, baseName } from './_files.js';
+  const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+  const hexToRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files',
+    process: async ([file]) => {
+      const bytes = await watermarkPdf(await readBytes(file), { text: v('wm-text'), size: Math.min(160, Math.max(12, Number(v('wm-size')) || 56)), opacity: Number(v('wm-opacity')), angle: Number(v('wm-angle')), color: hexToRgb(v('wm-color')) });
+      return { blob: pdfBlob(bytes), name: `${baseName(file.name)}-watermarked.pdf` };
+    },
+  });
+</script>

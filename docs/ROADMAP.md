@@ -4,7 +4,7 @@ Source plans: 911 Makers project docs 33 (free tools site plan) and 34 (domains,
 
 ## Phase 1 (weeks 1–3): 45 tools
 - [x] Batch 1: 22 tools (developer, text, generators, SEO, converters, calculators). Engine tests and browser QA pass.
-- [ ] Batch 2: PDF tools ported from the iLovePDF clone engine (pdf-lib, PDF.js): merge, split, rotate, reorder, JPG/PNG to PDF, PDF to JPG, watermark, page numbers, crop, compress (re-save).
+- [x] Batch 2: 10 PDF tools (pdf-lib, PDF.js): merge, split, compress (basic and strong), JPG to PDF, PDF to JPG, rotate, organize (reorder and delete), page numbers, watermark, metadata editor. Engine tests and browser QA with real files pass.
 - [ ] Batch 3: image compress, resize, crop, HEIC to JPG, WebP/PNG/JPG convert, image to text (OCR, tesseract.js).
 - [ ] Domain bought and connected (Founder approval), Search Console and Bing Webmaster verified, sitemap submitted.
 

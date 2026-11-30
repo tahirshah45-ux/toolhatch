@@ -4,6 +4,17 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-30
+
+### Added
+- 10 PDF tools that run in the browser: Merge PDF, Split PDF, Compress PDF (basic and strong), JPG to PDF, PDF to JPG, Rotate PDF, Organize PDF Pages, Add Page Numbers to PDF, Watermark PDF, PDF Metadata Editor.
+- `engine/src/pdf.js` with tests (`scripts/check-pdf.mjs`).
+- Shared file picker with drag and drop, reordering and 100 MB per-file limit.
+- PDF.js fonts, character maps and WASM served from the site's own origin.
+
+### Changed
+- Content Security Policy allows `wasm-unsafe-eval` for PDF.js image decoders.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

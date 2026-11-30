@@ -1,0 +1,60 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" runLabel="Save new PDF">
+  <p class="muted" id="op-info" style="margin:0">Loading page previews…</p>
+  <ol class="op-grid" id="op-grid" aria-label="Pages"></ol>
+</FileDrop>
+<style>
+  .op-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .op-grid :global(li) { background: var(--th-paper); border: 1px solid var(--th-line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .op-grid :global(img) { width: 100%; height: 160px; object-fit: contain; background: #fff; border-radius: 6px; }
+  .op-grid :global(.op-n) { font-size: 13px; font-weight: 600; }
+  .op-grid :global(.op-btns) { display: flex; gap: 4px; }
+</style>
+<script>
+  import { reorderPdf } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, pdfBlob, baseName } from './_files.js';
+  import { openPdf, renderPage, closePdf } from './_pdfrender.js';
+  let order: number[] = [];
+  let thumbs: string[] = [];
+  const grid = document.getElementById('op-grid')!, info = document.getElementById('op-info')!;
+  const btn = (label: string, text: string, fn: () => void, disabled = false) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fd-icon-btn'; b.textContent = text; b.disabled = disabled;
+    b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b;
+  };
+  const draw = () => {
+    info.textContent = `${order.length} of ${thumbs.length} pages kept. Move or remove pages, then save.`;
+    grid.replaceChildren(...order.map((p, i) => {
+      const li = document.createElement('li');
+      const img = document.createElement('img'); img.src = thumbs[p]; img.alt = `Page ${p + 1}`;
+      const n = document.createElement('span'); n.className = 'op-n'; n.textContent = `Page ${p + 1}`;
+      const b = document.createElement('div'); b.className = 'op-btns';
+      b.append(
+        btn(`Move page ${p + 1} earlier`, '←', () => { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); }, i === 0),
+        btn(`Move page ${p + 1} later`, '→', () => { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); }, i === order.length - 1),
+        btn(`Remove page ${p + 1}`, '✕', () => { order.splice(i, 1); draw(); }, order.length === 1),
+      );
+      li.append(img, n, b); return li;
+    }));
+  };
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files',
+    onFiles: async (files) => {
+      thumbs.forEach((u) => URL.revokeObjectURL(u)); thumbs = []; order = []; grid.replaceChildren();
+      if (!files[0]) return;
+      info.textContent = 'Loading page previews…';
+      const doc = await openPdf(await readBytes(files[0]));
+      for (let n = 1; n <= doc.numPages; n++) {
+        const { blob } = await renderPage(doc, n, { scale: 0.35, quality: 0.7 });
+        thumbs.push(URL.createObjectURL(blob)); order.push(n - 1);
+        if (n % 4 === 0 || n === doc.numPages) draw();
+      }
+      await closePdf(doc);
+    },
+    process: async ([file]) => {
+      const bytes = await reorderPdf(await readBytes(file), order);
+      return { blob: pdfBlob(bytes), name: `${baseName(file.name)}-organized.pdf`, note: `${order.length} pages` };
+    },
+  });
+</script>

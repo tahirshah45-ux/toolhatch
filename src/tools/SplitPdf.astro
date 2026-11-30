@@ -1,0 +1,35 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" runLabel="Split PDF">
+  <p class="muted" id="sp-info" style="margin:0"></p>
+  <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px">
+    <legend class="label" style="margin-bottom:6px">How to split</legend>
+    <label><input type="radio" name="sp-mode" value="ranges" checked /> By page ranges</label>
+    <label><input type="radio" name="sp-mode" value="every" /> Every page into its own PDF</label>
+  </fieldset>
+  <div class="field" id="sp-ranges-f">
+    <label for="sp-ranges">Page ranges</label>
+    <input id="sp-ranges" type="text" placeholder="1-3; 4-6; 7-end" />
+    <span class="muted" style="font-size:14px">Use a semicolon for each new file. Commas join pages in one file, for example <code>1, 3, 5-7</code>.</span>
+  </div>
+</FileDrop>
+<script>
+  import { splitPdf, getPdfInfo } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, pdfBlob, zipBlob, baseName } from './_files.js';
+  const mode = () => (document.querySelector('input[name="sp-mode"]:checked') as HTMLInputElement).value;
+  document.querySelectorAll('input[name="sp-mode"]').forEach((r) => r.addEventListener('change', () => { document.getElementById('sp-ranges-f')!.hidden = mode() !== 'ranges'; }));
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files',
+    onFiles: async (files) => {
+      const info = document.getElementById('sp-info')!;
+      info.textContent = '';
+      if (files[0]) { const i = await getPdfInfo(await readBytes(files[0])); info.textContent = `This PDF has ${i.pages} page${i.pages === 1 ? '' : 's'}.`; }
+    },
+    process: async ([file]) => {
+      const out = await splitPdf(await readBytes(file), { mode: mode(), ranges: (document.getElementById('sp-ranges') as HTMLInputElement).value });
+      if (out.length === 1) return { blob: pdfBlob(out[0].bytes), name: `${baseName(file.name)}-${out[0].name}` };
+      return { blob: zipBlob(out), name: `${baseName(file.name)}-split.zip`, note: `${out.length} PDFs in a ZIP` };
+    },
+  });
+</script>

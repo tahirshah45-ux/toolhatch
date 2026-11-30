@@ -1,0 +1,44 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" runLabel="Compress PDF">
+  <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px">
+    <legend class="label" style="margin-bottom:6px">Compression level</legend>
+    <label><input type="radio" name="cp-level" value="basic" checked /> <strong>Basic:</strong> cleans up the file structure. Text stays selectable and quality does not change, but savings are often small.</label>
+    <label><input type="radio" name="cp-level" value="strong" /> <strong>Strong:</strong> turns each page into a compressed image. Much smaller for scanned and image-heavy PDFs, but text is no longer selectable.</label>
+  </fieldset>
+  <div class="field" id="cp-q-f" style="width:240px" hidden><label for="cp-q">Image quality</label>
+    <select id="cp-q"><option value="1.39|0.6">Smallest (100 DPI)</option><option value="1.67|0.72" selected>Balanced (120 DPI)</option><option value="2.08|0.82">Better quality (150 DPI)</option></select>
+  </div>
+</FileDrop>
+<script>
+  import { resavePdf, imagesToPdf, formatBytes } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, pdfBlob, baseName } from './_files.js';
+  import { openPdf, renderPage, closePdf } from './_pdfrender.js';
+  const level = () => (document.querySelector('input[name="cp-level"]:checked') as HTMLInputElement).value;
+  document.querySelectorAll('input[name="cp-level"]').forEach((r) => r.addEventListener('change', () => { document.getElementById('cp-q-f')!.hidden = level() !== 'strong'; }));
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files',
+    process: async ([file]) => {
+      const input = await readBytes(file);
+      let bytes: Uint8Array;
+      if (level() === 'basic') bytes = await resavePdf(input);
+      else {
+        const [scale, quality] = (document.getElementById('cp-q') as HTMLSelectElement).value.split('|').map(Number);
+        const doc = await openPdf(input);
+        const pages = [];
+        for (let n = 1; n <= doc.numPages; n++) {
+          const r = await renderPage(doc, n, { scale, quality, type: 'image/jpeg' });
+          pages.push({ bytes: new Uint8Array(await r.blob.arrayBuffer()), type: 'image/jpeg', width: r.width, height: r.height });
+        }
+        await closePdf(doc);
+        bytes = await imagesToPdf(pages);
+      }
+      const saved = 1 - bytes.length / input.length;
+      if (saved <= 0.01) {
+        return { blob: pdfBlob(input), name: file.name, note: `Already well compressed. The new file was not smaller, so your original (${formatBytes(input.length)}) is returned.${level() === 'basic' ? ' Try Strong for image-heavy files.' : ''}` };
+      }
+      return { blob: pdfBlob(bytes), name: `${baseName(file.name)}-compressed.pdf`, note: `${formatBytes(input.length)} → ${formatBytes(bytes.length)} (${Math.round(saved * 100)}% smaller)` };
+    },
+  });
+</script>

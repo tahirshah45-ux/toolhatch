@@ -2,6 +2,9 @@
 
 The processing code behind [ToolHatch](https://toolhatch.app) tools. Pure JavaScript functions with no DOM access and no network calls, so the same code runs in the browser and in Node 20+.
 
+- `src/index.js`: text, encoding, SEO, generators and math. **No dependencies.**
+- `src/pdf.js`: PDF functions. Depends on [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT).
+
 Developed by Tahir Shah Bukhari at [911 Makers](https://911makers.com). MIT licensed.
 
 ## What is inside
@@ -13,6 +16,7 @@ Developed by Tahir Shah Bukhari at [911 Makers](https://911makers.com). MIT lice
 | JSON | `formatJson` |
 | SEO | `slugify`, `buildMetaTags`, `buildRobotsTxt`, `buildUtmUrl`, `keywordDensity`, `AI_CRAWLERS` |
 | Generators | `generatePassword`, `strengthLabel`, `secureRandomInt`, `buildQrPayload` |
+| PDF (`src/pdf.js`) | `mergePdfs`, `splitPdf`, `parsePageRanges`, `rotatePdf`, `reorderPdf`, `imagesToPdf`, `addPageNumbers`, `watermarkPdf`, `resavePdf`, `getPdfInfo`, `setPdfMetadata`, `formatBytes` |
 | Math | `cToF`, `fToC`, `cToK`, `round`, `percentOf`, `whatPercent`, `percentChange`, `marginFromCostPrice`, `priceForMargin`, `convertPay` |
 
 ## Example

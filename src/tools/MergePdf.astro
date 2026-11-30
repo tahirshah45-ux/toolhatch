@@ -1,0 +1,17 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="application/pdf,.pdf" multiple runLabel="Merge PDFs" hint="Add 2 or more PDFs, max 100 MB each">
+  <p class="muted" style="margin:0">Files are joined in the order shown. Use the arrows to change it.</p>
+</FileDrop>
+<script>
+  import { mergePdfs } from '../../engine/src/pdf.js';
+  import { setupFileTool, isPdf, readBytes, pdfBlob } from './_files.js';
+  setupFileTool({
+    accept: isPdf, acceptLabel: 'PDF files', multiple: true, minFiles: 2,
+    process: async (files) => {
+      const bytes = await mergePdfs(await Promise.all(files.map(readBytes)));
+      return { blob: pdfBlob(bytes), name: 'merged.pdf', note: `${files.length} files joined` };
+    },
+  });
+</script>

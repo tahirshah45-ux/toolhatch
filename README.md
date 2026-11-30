@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://github.com/tahirshah45-ux/toolhatch/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/tahirshah45-ux/toolhatch/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="Tools live" src="https://img.shields.io/badge/tools-22%20live-111317?style=flat-square">
+  <img alt="Tools live" src="https://img.shields.io/badge/tools-32%20live-111317?style=flat-square">
   <a href="engine/LICENSE"><img alt="Engine: MIT" src="https://img.shields.io/badge/engine-MIT-2B4FE0?style=flat-square"></a>
   <a href="https://github.com/tahirshah45-ux/toolhatch/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/tahirshah45-ux/toolhatch?style=flat-square&color=FFC23D"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-067647?style=flat-square"></a>
@@ -33,7 +33,7 @@ Most free tool sites upload your text and files to their servers, bury the tool 
 |---|---|
 | **Private by design** | Every tool runs in the browser. What you type or open is never sent to a server. |
 | **No account** | Open a tool and use it. Basic use has no daily limits. |
-| **Open source where it counts** | The processing code (`engine/`) is MIT licensed, tested, and has zero runtime dependencies. You can read exactly how your data is handled. |
+| **Open source where it counts** | The processing code (`engine/`) is MIT licensed and tested. The core module has no dependencies; the PDF module uses pdf-lib. You can read exactly how your data is handled. |
 | **Fast pages** | Static HTML with no framework runtime. Most tool pages load about 5 KB of gzipped JavaScript; the QR and YAML tools load their library too (14–22 KB). |
 | **Accessible** | Real form controls and labels, visible focus, 44 px touch targets, WCAG AA contrast. |
 
@@ -47,6 +47,7 @@ Most free tool sites upload your text and files to their servers, bury the tool 
 <!-- tools:start -->
 | Category | Tools |
 |---|---|
+| **PDF** | [Merge PDF](https://toolhatch.app/merge-pdf/) · [Split PDF](https://toolhatch.app/split-pdf/) · [Compress PDF](https://toolhatch.app/compress-pdf/) · [JPG to PDF](https://toolhatch.app/jpg-to-pdf/) · [PDF to JPG](https://toolhatch.app/pdf-to-jpg/) · [Rotate PDF](https://toolhatch.app/rotate-pdf/) · [Organize PDF Pages](https://toolhatch.app/organize-pdf/) · [Add Page Numbers to PDF](https://toolhatch.app/add-page-numbers-to-pdf/) · [Watermark PDF](https://toolhatch.app/watermark-pdf/) · [PDF Metadata Editor](https://toolhatch.app/pdf-metadata-editor/) |
 | **SEO** | [Meta Tag Generator](https://toolhatch.app/meta-tag-generator/) · [Robots.txt Generator](https://toolhatch.app/robots-txt-generator/) · [URL Slug Generator](https://toolhatch.app/slug-generator/) · [SERP Snippet Preview](https://toolhatch.app/serp-snippet-preview/) · [UTM Link Builder](https://toolhatch.app/utm-builder/) · [Keyword Density Checker](https://toolhatch.app/keyword-density-checker/) |
 | **Developer** | [JSON Formatter](https://toolhatch.app/json-formatter/) · [Base64 Encode & Decode](https://toolhatch.app/base64-encode-decode/) · [URL Encode & Decode](https://toolhatch.app/url-encode-decode/) · [YAML to JSON Converter](https://toolhatch.app/yaml-to-json/) · [UUID Generator](https://toolhatch.app/uuid-generator/) · [Hash Generator (SHA-256)](https://toolhatch.app/hash-generator/) · [JWT Decoder](https://toolhatch.app/jwt-decoder/) |
 | **Text** | [Word Counter](https://toolhatch.app/word-counter/) · [Case Converter](https://toolhatch.app/case-converter/) · [Remove Extra Spaces & Line Breaks](https://toolhatch.app/text-cleaner/) |
@@ -54,18 +55,19 @@ Most free tool sites upload your text and files to their servers, bury the tool 
 | **Converters** | [Celsius to Fahrenheit Converter](https://toolhatch.app/celsius-to-fahrenheit/) |
 | **Calculators** | [Percentage Calculator](https://toolhatch.app/percentage-calculator/) · [Margin Calculator](https://toolhatch.app/margin-calculator/) · [Salary to Hourly Calculator](https://toolhatch.app/salary-to-hourly-calculator/) |
 
-<sub>22 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
+<sub>32 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
 <!-- tools:end -->
 
-Next up: PDF tools (merge, split, rotate, compress, JPG ↔ PDF) and image tools (compress, resize, HEIC to JPG, OCR). See the [roadmap](docs/ROADMAP.md).
+Next up: image tools (compress, resize, crop, HEIC to JPG, WebP converter, image to text). See the [roadmap](docs/ROADMAP.md).
 
 <div align="center">
-<img src=".github/assets/screen-tool.png" alt="QR Code Generator tool page" width="80%">
+<img src=".github/assets/screen-pdf.png" alt="Organize PDF Pages with page previews" width="49%">
+<img src=".github/assets/screen-tool.png" alt="QR Code Generator tool page" width="49%">
 </div>
 
 ## Use the engine in your project
 
-`engine/` is a plain ES module with no dependencies. It runs in any modern browser and in Node 20+.
+`engine/` is plain ES modules. `src/index.js` has no dependencies; `src/pdf.js` needs `pdf-lib`. Both run in any modern browser and in Node 20+.
 
 ```bash
 # Copy the engine folder into your project (MIT: keep the LICENSE file)

@@ -1,6 +1,16 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import { tools } from '../data/tools';
+import MergePdf from '../tools/MergePdf.astro';
+import SplitPdf from '../tools/SplitPdf.astro';
+import CompressPdf from '../tools/CompressPdf.astro';
+import JpgToPdf from '../tools/JpgToPdf.astro';
+import PdfToJpg from '../tools/PdfToJpg.astro';
+import RotatePdf from '../tools/RotatePdf.astro';
+import OrganizePdf from '../tools/OrganizePdf.astro';
+import PdfPageNumbers from '../tools/PdfPageNumbers.astro';
+import WatermarkPdf from '../tools/WatermarkPdf.astro';
+import PdfMetadata from '../tools/PdfMetadata.astro';
 import JsonFormatter from '../tools/JsonFormatter.astro';
 import Base64 from '../tools/Base64.astro';
 import UrlCodec from '../tools/UrlCodec.astro';
@@ -25,6 +35,9 @@ import MarginCalculator from '../tools/MarginCalculator.astro';
 import SalaryHourly from '../tools/SalaryHourly.astro';
 
 const ui: Record<string, any> = {
+  'merge-pdf': MergePdf, 'split-pdf': SplitPdf, 'compress-pdf': CompressPdf, 'jpg-to-pdf': JpgToPdf, 'pdf-to-jpg': PdfToJpg,
+  'rotate-pdf': RotatePdf, 'organize-pdf': OrganizePdf, 'add-page-numbers-to-pdf': PdfPageNumbers, 'watermark-pdf': WatermarkPdf,
+  'pdf-metadata-editor': PdfMetadata,
   'json-formatter': JsonFormatter, 'base64-encode-decode': Base64, 'url-encode-decode': UrlCodec,
   'yaml-to-json': YamlJson, 'uuid-generator': UuidGenerator, 'hash-generator': HashGenerator, 'jwt-decoder': JwtDecoder,
   'word-counter': WordCounter, 'case-converter': CaseConverter, 'text-cleaner': TextCleaner,
