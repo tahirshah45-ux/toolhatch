@@ -1,0 +1,47 @@
+<div class="row">
+  <div class="field" style="width:200px"><label for="ct-fg">Text color</label><div class="row" style="gap:8px"><input id="ct-fg-p" type="color" value="#5b616e" aria-label="Pick text color" style="width:48px;height:44px;padding:2px" /><input id="ct-fg" type="text" value="#5B616E" style="flex:1" /></div></div>
+  <div class="field" style="width:200px"><label for="ct-bg">Background color</label><div class="row" style="gap:8px"><input id="ct-bg-p" type="color" value="#ffffff" aria-label="Pick background color" style="width:48px;height:44px;padding:2px" /><input id="ct-bg" type="text" value="#FFFFFF" style="flex:1" /></div></div>
+  <button type="button" class="btn secondary" id="ct-swap">Swap colors</button>
+</div>
+<div class="ct-wrap">
+  <div id="ct-prev" class="ct-prev">
+    <p style="font-size:28px;font-weight:700;margin:0">Large text sample</p>
+    <p style="font-size:16px;margin:8px 0 0">Normal body text sample. The quick brown fox jumps over the lazy dog.</p>
+  </div>
+  <div class="ct-res" aria-live="polite">
+    <strong id="ct-ratio" class="ct-ratio">—</strong><span class="muted">contrast ratio</span>
+    <ul id="ct-list" class="ct-list"></ul>
+  </div>
+</div>
+<p class="status" id="ct-status" role="status"></p>
+<style>
+  .ct-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+  .ct-prev { border-radius: 16px; padding: 24px; border: 1px solid var(--th-line); }
+  .ct-res { display: flex; flex-direction: column; gap: 4px; }
+  .ct-ratio { font-family: var(--th-font-display); font-size: 44px; }
+  .ct-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+  .ct-list :global(li) { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--th-paper); border-radius: 10px; font-size: 15px; }
+  .ct-list :global(.pass) { color: var(--th-success); font-weight: 700; }
+  .ct-list :global(.fail) { color: var(--th-danger); font-weight: 700; }
+</style>
+<script>
+  import { parseColor, rgbToHex, contrastRatio, wcagResults } from '../../engine/src/color.js';
+  import { $, setStatus } from './_ui.js';
+  const el = (id: string) => $(id) as HTMLInputElement;
+  const update = () => {
+    try {
+      const fg = parseColor(el('ct-fg').value), bg = parseColor(el('ct-bg').value);
+      el('ct-fg-p').value = rgbToHex(fg).toLowerCase(); el('ct-bg-p').value = rgbToHex(bg).toLowerCase();
+      const prev = $('ct-prev')!; prev.style.color = rgbToHex(fg); prev.style.background = rgbToHex(bg);
+      const r = contrastRatio(fg, bg), w = wcagResults(r);
+      $('ct-ratio')!.textContent = `${(Math.floor(r * 100) / 100).toFixed(2)} : 1`;
+      const items: [string, boolean][] = [['Normal text, AA (4.5:1)', w.normalAA], ['Normal text, AAA (7:1)', w.normalAAA], ['Large text, AA (3:1)', w.largeAA], ['Large text, AAA (4.5:1)', w.largeAAA], ['Icons and UI parts, AA (3:1)', w.uiAA]];
+      $('ct-list')!.replaceChildren(...items.map(([label, ok]) => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.className = ok ? 'pass' : 'fail'; b.textContent = ok ? 'Pass' : 'Fail'; li.append(a, b); return li; }));
+      setStatus($('ct-status')!, '');
+    } catch (e: any) { setStatus($('ct-status')!, e.message, 'error'); }
+  };
+  ['ct-fg', 'ct-bg'].forEach((id) => el(id).addEventListener('input', update));
+  ['ct-fg', 'ct-bg'].forEach((id) => el(id + '-p').addEventListener('input', () => { el(id).value = el(id + '-p').value.toUpperCase(); update(); }));
+  $('ct-swap')!.addEventListener('click', () => { const a = el('ct-fg').value; el('ct-fg').value = el('ct-bg').value; el('ct-bg').value = a; update(); });
+  update();
+</script>

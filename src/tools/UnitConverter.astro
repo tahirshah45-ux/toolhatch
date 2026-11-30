@@ -1,0 +1,44 @@
+---
+import { UNITS, convertUnit } from '../../engine/src/units.js';
+import { round } from '../../engine/src/index.js';
+interface Props { pair: keyof typeof UNITS }
+const { pair } = Astro.props;
+const u = UNITS[pair];
+const steps = [0.5, 1, 2, 5, 10, 20, 25, 50, 75, 100, 150, 200, 500, 1000];
+const fmt = (n: number) => round(n, 4).toLocaleString('en-US', { maximumFractionDigits: 4 });
+---
+<div class="grid-2" id="uc" data-pair={pair}>
+  <div class="field"><label for="uc-a">{u.aName[0].toUpperCase() + u.aName.slice(1)} ({u.a})</label><input id="uc-a" type="number" step="any" value="1" inputmode="decimal" /></div>
+  <div class="field"><label for="uc-b">{u.bName[0].toUpperCase() + u.bName.slice(1)} ({u.b})</label><input id="uc-b" type="number" step="any" value={String(round(u.factor, 6))} inputmode="decimal" /></div>
+</div>
+<p class="status" id="uc-status" role="status" style="margin-top:12px"></p>
+<p class="muted" style="margin:4px 0 0">Formula: {u.b} = {u.a} × {round(u.factor, 8)} · {u.exact}</p>
+<div class="grid-2" style="margin-top:20px">
+  <div style="overflow-x:auto"><table class="uc-t"><caption>{u.aName} to {u.bName}</caption><thead><tr><th scope="col">{u.a}</th><th scope="col">{u.b}</th></tr></thead>
+    <tbody>{steps.map((n) => <tr><td>{n}</td><td>{fmt(convertUnit(pair, n, 'ab'))}</td></tr>)}</tbody></table></div>
+  <div style="overflow-x:auto"><table class="uc-t"><caption>{u.bName} to {u.aName}</caption><thead><tr><th scope="col">{u.b}</th><th scope="col">{u.a}</th></tr></thead>
+    <tbody>{steps.map((n) => <tr><td>{n}</td><td>{fmt(convertUnit(pair, n, 'ba'))}</td></tr>)}</tbody></table></div>
+</div>
+<style>
+  .uc-t { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .uc-t caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+  .uc-t th, .uc-t td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--th-line); }
+</style>
+<script>
+  import { convertUnit, UNITS, feetInches, poundsOunces } from '../../engine/src/units.js';
+  import { round } from '../../engine/src/index.js';
+  import { $, setStatus } from './_ui.js';
+  const pair = $('uc')!.dataset.pair as keyof typeof UNITS;
+  const u = UNITS[pair];
+  const a = $('uc-a') as HTMLInputElement, b = $('uc-b') as HTMLInputElement, st = $('uc-status')!;
+  const extra = (inA: number, inB: number) => {
+    if (pair === 'kg-lb') { const p = poundsOunces(inB); return ` (${p.lb} lb ${round(p.oz, 1)} oz)`; }
+    if (pair === 'cm-in' || pair === 'mm-in') { const f = feetInches(inB); return inB >= 12 ? ` (${f.ft} ft ${round(f.in, 1)} in)` : ''; }
+    if (pair === 'ft-m') { return ` (${round(inB * 100, 1)} cm)`; }
+    return '';
+  };
+  const show = (va: number, vb: number) => setStatus(st, `${round(va, 4)} ${u.a} = ${round(vb, 4)} ${u.b}${extra(va, vb)}`);
+  a.addEventListener('input', () => { const v = parseFloat(a.value); if (Number.isFinite(v)) { const r = convertUnit(pair, v, 'ab'); b.value = String(round(r, 6)); show(v, r); } });
+  b.addEventListener('input', () => { const v = parseFloat(b.value); if (Number.isFinite(v)) { const r = convertUnit(pair, v, 'ba'); a.value = String(round(r, 6)); show(r, v); } });
+  show(1, convertUnit(pair, 1, 'ab'));
+</script>

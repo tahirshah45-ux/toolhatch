@@ -1,0 +1,97 @@
+---
+import '@fontsource/dancing-script/400.css';
+import '@fontsource/great-vibes/400.css';
+import '@fontsource/sacramento/400.css';
+import '@fontsource/allura/400.css';
+---
+<div class="sg-tabs" role="tablist" aria-label="Signature method">
+  <button type="button" role="tab" id="sg-tab-type" aria-selected="true" aria-controls="sg-type">Type</button>
+  <button type="button" role="tab" id="sg-tab-draw" aria-selected="false" aria-controls="sg-draw">Draw</button>
+</div>
+<div id="sg-type" role="tabpanel" aria-labelledby="sg-tab-type" style="display:grid;gap:12px">
+  <div class="field"><label for="sg-name">Your name</label><input id="sg-name" type="text" value="Jordan Ellis" maxlength="40" /></div>
+  <div class="sg-fonts" role="radiogroup" aria-label="Signature style" id="sg-fonts"></div>
+</div>
+<div id="sg-draw" role="tabpanel" aria-labelledby="sg-tab-draw" hidden>
+  <p class="muted" style="margin:0 0 8px">Sign with your mouse, finger or stylus.</p>
+  <canvas id="sg-pad" width="900" height="300" aria-label="Signature drawing area" style="width:100%;max-width:640px;aspect-ratio:3/1;border:1px dashed var(--th-line-strong);border-radius:12px;background:#fff;touch-action:none"></canvas>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn secondary" id="sg-clear">Clear</button></div>
+</div>
+<div class="row" style="margin-top:16px">
+  <div class="field" style="width:120px"><label for="sg-color">Ink color</label><input id="sg-color" type="color" value="#1a237e" style="height:44px;width:100%" /></div>
+  <label style="padding-bottom:10px"><input type="checkbox" id="sg-bg" /> White background (instead of transparent)</label>
+</div>
+<div class="field" style="margin-top:12px"><span class="label">Preview</span><canvas id="sg-out" width="900" height="300" role="img" aria-label="Signature preview" style="width:100%;max-width:640px;aspect-ratio:3/1;border-radius:12px;border:1px solid var(--th-line);background:repeating-conic-gradient(#f0f1f3 0 25%, #fff 0 50%) 0 0/20px 20px"></canvas></div>
+<div class="row" style="margin-top:12px"><button type="button" class="btn accent" id="sg-dl">Download PNG</button><p class="status" id="sg-status" role="status"></p></div>
+<style>
+  .sg-tabs { display: inline-flex; gap: 4px; background: var(--th-paper); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+  .sg-tabs button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 18px; border-radius: 9px; border: 0; background: transparent; cursor: pointer; color: var(--th-ink-2); }
+  .sg-tabs button[aria-selected="true"] { background: var(--th-white); color: var(--th-ink); box-shadow: 0 1px 3px rgba(17,19,23,.12); }
+  .sg-fonts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .sg-fonts :global(button) { font-size: 30px; min-height: 72px; border: 1px solid var(--th-line); border-radius: 12px; background: var(--th-white); cursor: pointer; color: var(--th-ink); padding: 8px 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sg-fonts :global(button[aria-checked="true"]) { border: 2px solid var(--th-ink); }
+</style>
+<script>
+  import { $, setStatus } from './_ui.js';
+  const FONTS = ['Dancing Script', 'Great Vibes', 'Sacramento', 'Allura'];
+  const out = $('sg-out') as HTMLCanvasElement, octx = out.getContext('2d')!;
+  const pad = $('sg-pad') as HTMLCanvasElement, pctx = pad.getContext('2d')!;
+  const el = (id: string) => $(id) as HTMLInputElement;
+  let mode: 'type' | 'draw' = 'type', font = FONTS[0], drawn = false;
+
+  const fontsBox = $('sg-fonts')!;
+  const fontBtns = FONTS.map((f) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.style.fontFamily = `'${f}', cursive`;
+    b.setAttribute('aria-checked', String(f === font)); b.setAttribute('aria-label', f);
+    b.addEventListener('click', () => { font = f; fontBtns.forEach((x, i) => x.setAttribute('aria-checked', String(FONTS[i] === f))); render(); });
+    fontsBox.append(b); return b;
+  });
+
+  const render = () => {
+    const name = el('sg-name').value.trim() || 'Your name';
+    fontBtns.forEach((b) => (b.textContent = name));
+    octx.clearRect(0, 0, out.width, out.height);
+    if (el('sg-bg').checked) { octx.fillStyle = '#fff'; octx.fillRect(0, 0, out.width, out.height); }
+    if (mode === 'type') {
+      let size = 140; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillStyle = el('sg-color').value;
+      do { octx.font = `${size}px '${font}'`; size -= 4; } while (octx.measureText(name).width > out.width - 80 && size > 30);
+      octx.fillText(name, out.width / 2, out.height / 2 + 6);
+    } else {
+      octx.drawImage(pad, 0, 0);
+    }
+  };
+
+  // Drawing pad
+  let last: { x: number; y: number } | null = null;
+  const pos = (e: PointerEvent) => { const r = pad.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * pad.width, y: ((e.clientY - r.top) / r.height) * pad.height }; };
+  pad.addEventListener('pointerdown', (e) => { pad.setPointerCapture(e.pointerId); last = pos(e); });
+  pad.addEventListener('pointermove', (e) => {
+    if (!last) return; const p = pos(e);
+    pctx.strokeStyle = el('sg-color').value; pctx.lineWidth = 5; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+    pctx.beginPath(); pctx.moveTo(last.x, last.y); pctx.lineTo(p.x, p.y); pctx.stroke(); last = p; drawn = true; render();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => pad.addEventListener(ev, () => { last = null; }));
+  $('sg-clear')!.addEventListener('click', () => { pctx.clearRect(0, 0, pad.width, pad.height); drawn = false; render(); });
+
+  const setMode = (m: 'type' | 'draw') => {
+    mode = m; $('sg-type')!.hidden = m !== 'type'; $('sg-draw')!.hidden = m !== 'draw';
+    $('sg-tab-type')!.setAttribute('aria-selected', String(m === 'type')); $('sg-tab-draw')!.setAttribute('aria-selected', String(m === 'draw'));
+    render();
+  };
+  $('sg-tab-type')!.addEventListener('click', () => setMode('type'));
+  $('sg-tab-draw')!.addEventListener('click', () => setMode('draw'));
+  ['sg-name', 'sg-color', 'sg-bg'].forEach((id) => el(id).addEventListener('input', render));
+
+  $('sg-dl')!.addEventListener('click', () => {
+    if (mode === 'draw' && !drawn) { setStatus($('sg-status')!, 'Draw your signature first.', 'error'); return; }
+    out.toBlob((b) => {
+      if (!b) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'signature.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setStatus($('sg-status')!, 'Downloaded signature.png.', 'ok');
+    }, 'image/png');
+  });
+  document.fonts.ready.then(render);
+  Promise.all(FONTS.map((f) => document.fonts.load(`40px '${f}'`))).then(render);
+  render();
+</script>

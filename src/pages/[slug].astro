@@ -17,6 +17,16 @@ import ResizeImage from '../tools/ResizeImage.astro';
 import CropImage from '../tools/CropImage.astro';
 import HeicToJpg from '../tools/HeicToJpg.astro';
 import ImageToText from '../tools/ImageToText.astro';
+import UnitConverter from '../tools/UnitConverter.astro';
+import AgeCalculator from '../tools/AgeCalculator.astro';
+import DateCalculator from '../tools/DateCalculator.astro';
+import LoanCalculator from '../tools/LoanCalculator.astro';
+import DiscountCalculator from '../tools/DiscountCalculator.astro';
+import ColorConverter from '../tools/ColorConverter.astro';
+import ContrastChecker from '../tools/ContrastChecker.astro';
+import PaletteGenerator from '../tools/PaletteGenerator.astro';
+import ImageColorPicker from '../tools/ImageColorPicker.astro';
+import SignatureGenerator from '../tools/SignatureGenerator.astro';
 import JsonFormatter from '../tools/JsonFormatter.astro';
 import Base64 from '../tools/Base64.astro';
 import UrlCodec from '../tools/UrlCodec.astro';
@@ -41,6 +51,11 @@ import MarginCalculator from '../tools/MarginCalculator.astro';
 import SalaryHourly from '../tools/SalaryHourly.astro';
 
 const ui: Record<string, any> = {
+  'kg-to-lbs': [UnitConverter, { pair: 'kg-lb' }], 'cm-to-inches': [UnitConverter, { pair: 'cm-in' }], 'mm-to-inches': [UnitConverter, { pair: 'mm-in' }],
+  'km-to-miles': [UnitConverter, { pair: 'km-mi' }], 'feet-to-meters': [UnitConverter, { pair: 'ft-m' }], 'liters-to-gallons': [UnitConverter, { pair: 'l-gal' }],
+  'age-calculator': AgeCalculator, 'days-between-dates': DateCalculator, 'loan-calculator': LoanCalculator, 'discount-calculator': DiscountCalculator,
+  'hex-to-rgb': ColorConverter, 'contrast-checker': ContrastChecker, 'color-palette-generator': PaletteGenerator, 'image-color-picker': ImageColorPicker,
+  'signature-generator': SignatureGenerator,
   'compress-image': CompressImage, 'resize-image': ResizeImage, 'crop-image': CropImage, 'heic-to-jpg': HeicToJpg, 'image-to-text': ImageToText,
   'png-to-jpg': [ImageConvert, { to: 'jpg', from: 'PNG' }], 'jpg-to-png': [ImageConvert, { to: 'png', from: 'JPG' }],
   'webp-to-jpg': [ImageConvert, { to: 'jpg', from: 'WebP' }], 'webp-to-png': [ImageConvert, { to: 'png', from: 'WebP' }],

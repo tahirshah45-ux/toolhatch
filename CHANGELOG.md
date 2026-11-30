@@ -4,6 +4,18 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
+### Added
+- Phase 2 batch A, 15 tools: Kg to Lbs, Cm to Inches, Mm to Inches, Km to Miles, Feet to Meters, Liters to Gallons, Age Calculator, Days Between Dates, Loan Calculator, Discount Calculator, HEX to RGB, Color Contrast Checker, Color Palette Generator, Image Color Picker, Signature Generator.
+- New Color category.
+- `engine/src/units.js`, `color.js`, `dates.js` with tests (`scripts/check-phase2.mjs`).
+- llms.txt, Organization schema, WebSite SearchAction, CollectionPage schema on categories, explicit AI crawler rules in robots.txt.
+
+### Changed
+- Meta descriptions 120–160 characters and titles 60 characters or less on every page.
+- Desktop navigation switches to the side menu below 1180 px so categories never wrap.
+
 ### Added
 - Guides and extra FAQs on the 10 highest-demand tool pages (compress, merge, split PDF; PDF to JPG; JPG to PDF; HEIC to JPG; compress, resize image; image to text; PNG to JPG), in `src/data/guides.ts`.
 - Search Console and Bing verification tags from environment variables.

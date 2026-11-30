@@ -2,7 +2,7 @@
 // Only tools that work end to end are listed. No "coming soon" entries.
 
 export type CategoryId =
-  | 'developer' | 'text' | 'seo' | 'generators' | 'converters' | 'calculators' | 'pdf' | 'image';
+  | 'developer' | 'text' | 'seo' | 'generators' | 'converters' | 'calculators' | 'pdf' | 'image' | 'color';
 
 export interface Category { id: CategoryId; name: string; description: string; }
 
@@ -22,6 +22,7 @@ export interface Tool {
 export const categories: Category[] = [
   { id: 'pdf', name: 'PDF', description: 'Merge, split, rotate and convert PDF files in your browser.' },
   { id: 'image', name: 'Image', description: 'Compress, resize and convert images without uploading them.' },
+  { id: 'color', name: 'Color', description: 'Convert color codes, check contrast and build palettes.' },
   { id: 'seo', name: 'SEO', description: 'Meta tags, robots.txt, UTM links and on-page checks for your site.' },
   { id: 'developer', name: 'Developer', description: 'Format, encode, decode and convert data for code and APIs.' },
   { id: 'text', name: 'Text', description: 'Count, clean and convert text.' },
@@ -286,6 +287,195 @@ export const tools: Tool[] = [
       { q: 'How much smaller will the files be?', a: 'Usually 25 to 35 percent smaller than JPG at similar visual quality, depending on the photo.' },
     ],
     related: ['png-to-webp', 'compress-image', 'webp-to-jpg'],
+  },
+
+
+  // Converters (Phase 2)
+  {
+    slug: 'kg-to-lbs', name: 'Kg to Lbs Converter', category: 'converters', short: 'LB',
+    title: 'Kg to Lbs Converter: Kilograms to Pounds',
+    description: 'Convert kilograms to pounds and pounds to kilograms instantly. Shows pounds and ounces, the exact formula and a quick conversion table.',
+    intro: 'Type a weight in either box. The result also shows pounds and ounces, which is how body weight and parcels are often written in the US.',
+    steps: ['Enter a value in kilograms or pounds.', 'Read the converted value and pounds-and-ounces.', 'Use the tables for common weights.'],
+    faq: [
+      { q: 'How do I convert kg to lbs?', a: 'Multiply kilograms by 2.20462. For a quick estimate, double the kilograms and add 10 percent: 70 kg is about 154 lbs.' },
+      { q: 'How many pounds is 70 kg?', a: '70 kg is 154.32 lbs, or 154 pounds and 5.2 ounces.' },
+    ],
+    related: ['cm-to-inches', 'liters-to-gallons', 'celsius-to-fahrenheit'],
+  },
+  {
+    slug: 'cm-to-inches', name: 'Cm to Inches Converter', category: 'converters', short: 'IN',
+    title: 'Cm to Inches Converter: Centimeters to Inches',
+    description: 'Convert centimeters to inches and inches to centimeters. Shows feet and inches for heights, the exact formula and a conversion table.',
+    intro: 'Convert lengths for clothing sizes, screens and height. Values of 12 inches or more also show feet and inches.',
+    steps: ['Enter a value in centimeters or inches.', 'Read the result, including feet and inches.', 'Use the tables for common sizes.'],
+    faq: [
+      { q: 'How many inches is 1 cm?', a: '1 cm is 0.3937 inches. One inch is exactly 2.54 cm.' },
+      { q: 'How tall is 170 cm in feet?', a: '170 cm is 66.93 inches, which is 5 feet 6.9 inches.' },
+    ],
+    related: ['mm-to-inches', 'feet-to-meters', 'kg-to-lbs'],
+  },
+  {
+    slug: 'mm-to-inches', name: 'Mm to Inches Converter', category: 'converters', short: 'IN',
+    title: 'Mm to Inches Converter: Millimeters to Inches',
+    description: 'Convert millimeters to inches and inches to millimeters for tools, screws, jewelry and print sizes. Exact formula and a quick table.',
+    intro: 'Convert small measurements such as drill bits, bolts, ring sizes and paper margins between metric and imperial.',
+    steps: ['Enter a value in millimeters or inches.', 'Read the converted value.', 'Use the tables for common sizes.'],
+    faq: [
+      { q: 'How many mm is an inch?', a: 'One inch is exactly 25.4 millimeters.' },
+      { q: 'What is 10 mm in inches?', a: '10 mm is 0.3937 inches, a little over 3/8 inch.' },
+    ],
+    related: ['cm-to-inches', 'feet-to-meters', 'kg-to-lbs'],
+  },
+  {
+    slug: 'km-to-miles', name: 'Km to Miles Converter', category: 'converters', short: 'MI',
+    title: 'Km to Miles Converter: Kilometers to Miles',
+    description: 'Convert kilometers to miles and miles to kilometers for running, driving and travel distances. Exact formula and a conversion table.',
+    intro: 'Convert race distances, speed limits and trip lengths. A 5K is 3.11 miles and a marathon is 42.195 km, or 26.2 miles.',
+    steps: ['Enter a distance in kilometers or miles.', 'Read the converted distance.', 'Use the tables for common distances.'],
+    faq: [
+      { q: 'How many miles is 10 km?', a: '10 km is 6.21 miles.' },
+      { q: 'Is a mile longer than a kilometer?', a: 'Yes. One mile is 1.609 kilometers.' },
+    ],
+    related: ['feet-to-meters', 'kg-to-lbs', 'liters-to-gallons'],
+  },
+  {
+    slug: 'feet-to-meters', name: 'Feet to Meters Converter', category: 'converters', short: 'M',
+    title: 'Feet to Meters Converter: Ft to M and M to Ft',
+    description: 'Convert feet to meters and meters to feet for height, rooms and construction. Shows centimeters too, with the exact formula and a table.',
+    intro: 'Convert room sizes, ceiling heights and building plans between imperial and metric units.',
+    steps: ['Enter a length in feet or meters.', 'Read the converted value.', 'Use the tables for common lengths.'],
+    faq: [
+      { q: 'How many meters is 1 foot?', a: 'One foot is exactly 0.3048 meters, or 30.48 cm.' },
+      { q: 'How many feet is 1 meter?', a: 'One meter is 3.2808 feet.' },
+    ],
+    related: ['cm-to-inches', 'km-to-miles', 'mm-to-inches'],
+  },
+  {
+    slug: 'liters-to-gallons', name: 'Liters to Gallons Converter', category: 'converters', short: 'GAL',
+    title: 'Liters to Gallons Converter (US Gallons)',
+    description: 'Convert liters to US gallons and gallons to liters for fuel, water and cooking. Exact formula, a conversion table, and no sign-up needed.',
+    intro: 'Convert fuel, tank and container volumes. This tool uses the US liquid gallon, which is smaller than the UK gallon.',
+    steps: ['Enter a volume in liters or US gallons.', 'Read the converted value.', 'Use the tables for common volumes.'],
+    faq: [
+      { q: 'How many liters are in a gallon?', a: 'A US gallon is exactly 3.785411784 liters. A UK (imperial) gallon is 4.54609 liters.' },
+      { q: 'How many gallons is 20 liters?', a: '20 liters is 5.28 US gallons.' },
+    ],
+    related: ['kg-to-lbs', 'km-to-miles', 'celsius-to-fahrenheit'],
+  },
+
+  // Calculators (Phase 2)
+  {
+    slug: 'age-calculator', name: 'Age Calculator', category: 'calculators', short: 'AGE',
+    title: 'Age Calculator: Exact Age in Years, Months, Days',
+    description: 'Calculate exact age from date of birth in years, months and days, plus total weeks and days and the countdown to the next birthday.',
+    intro: 'Find your exact age on any date, or someone else\'s age on a past or future date.',
+    steps: ['Enter the date of birth.', 'Change the "Age on" date if needed.', 'Read the age and totals.'],
+    faq: [
+      { q: 'How is age calculated?', a: 'Full years are counted first, then full months, then the remaining days, the same way people state age on forms.' },
+      { q: 'What about birthdays on February 29?', a: 'In years without February 29, the next birthday is counted as March 1.' },
+    ],
+    related: ['days-between-dates', 'percentage-calculator', 'loan-calculator'],
+  },
+  {
+    slug: 'days-between-dates', name: 'Days Between Dates Calculator', category: 'calculators', short: 'DAY',
+    title: 'Days Between Dates Calculator and Date Adder',
+    description: 'Count the days, weeks and weekdays between two dates, or add and subtract days from a date to find a deadline. Free and instant.',
+    intro: 'Count days until a deadline, the length of a project or a stay, or find the date 30, 60 or 90 days from today.',
+    steps: ['Enter a start and end date.', 'Choose whether to count the end date.', 'Or add a number of days to a date.'],
+    faq: [
+      { q: 'Does it count weekends?', a: 'The day total counts every day. The weekdays figure counts Monday to Friday only. Public holidays are not removed.' },
+      { q: 'Should I include the end date?', a: 'Include it when both days count, for example a hotel stay billed per day or an event running from the 1st to the 5th.' },
+    ],
+    related: ['age-calculator', 'loan-calculator', 'percentage-calculator'],
+  },
+  {
+    slug: 'loan-calculator', name: 'Loan Calculator', category: 'calculators', short: '$',
+    title: 'Loan Calculator: Monthly Payment and Interest',
+    description: 'Calculate the monthly payment, total interest and total cost of a fixed-rate loan, with a year-by-year amortization table. Free and private.',
+    intro: 'Estimate payments for a car loan, personal loan or mortgage before you apply, and see how much goes to interest each year.',
+    steps: ['Enter the loan amount and annual interest rate.', 'Enter the term in years or months.', 'Read the payment and the amortization table.'],
+    faq: [
+      { q: 'How is the monthly payment calculated?', a: 'It uses the standard amortization formula: payment = P × r ÷ (1 − (1 + r)^−n), where r is the monthly rate and n the number of payments.' },
+      { q: 'Is this the payment my lender will quote?', a: 'It is a close estimate for a fixed-rate loan. Lender quotes can include fees, insurance or taxes that change the final payment.' },
+    ],
+    related: ['discount-calculator', 'margin-calculator', 'percentage-calculator'],
+  },
+  {
+    slug: 'discount-calculator', name: 'Discount Calculator', category: 'calculators', short: '%OFF',
+    title: 'Discount Calculator: Sale Price and Savings',
+    description: 'Work out the sale price and savings for a percent-off discount, stacked discounts like 25% plus 10% off, and the final price with sales tax.',
+    intro: 'See what you really pay during a sale, including an extra coupon on top and sales tax.',
+    steps: ['Enter the original price.', 'Enter the discount, and an extra discount if there is one.', 'Add sales tax to see the final price.'],
+    faq: [
+      { q: 'Is 25% off plus 10% off the same as 35% off?', a: 'No. The second discount applies to the already reduced price, so 25% then 10% is 32.5% off in total.' },
+      { q: 'How do I calculate a discount by hand?', a: 'Multiply the price by the discount and divide by 100 to get the saving, then subtract it from the price.' },
+    ],
+    related: ['percentage-calculator', 'margin-calculator', 'loan-calculator'],
+  },
+
+  // Color (Phase 2)
+  {
+    slug: 'hex-to-rgb', name: 'HEX to RGB Color Converter', category: 'color', short: 'HEX',
+    title: 'HEX to RGB Converter: HEX, RGB and HSL Codes',
+    description: 'Convert HEX color codes to RGB and HSL, or RGB and HSL back to HEX. Live preview, color picker and one-click copy for CSS.',
+    intro: 'Paste any color code, or pick a color, and get the HEX, RGB and HSL values ready for CSS, Figma or Canva.',
+    steps: ['Type a HEX, RGB or HSL value, or use the picker.', 'Check the preview.', 'Copy the format you need.'],
+    faq: [
+      { q: 'What is the difference between HEX and RGB?', a: 'They describe the same color. HEX writes the red, green and blue values in base 16, for example #2B4FE0. RGB writes them as numbers from 0 to 255, for example rgb(43, 79, 224).' },
+      { q: 'Can I enter short HEX codes like #fff?', a: 'Yes. Three-digit codes are expanded, so #fff becomes #FFFFFF.' },
+    ],
+    related: ['contrast-checker', 'color-palette-generator', 'image-color-picker'],
+  },
+  {
+    slug: 'contrast-checker', name: 'Color Contrast Checker', category: 'color', short: 'AA',
+    title: 'Color Contrast Checker: WCAG AA and AAA',
+    description: 'Check the contrast ratio between text and background colors against WCAG 2 AA and AAA for normal text, large text and UI elements.',
+    intro: 'Make sure text is readable for everyone. Enter two colors to get the contrast ratio and a pass or fail for each WCAG level.',
+    steps: ['Enter or pick the text and background colors.', 'Read the ratio and the WCAG results.', 'Adjust colors until the levels you need pass.'],
+    faq: [
+      { q: 'What contrast ratio do I need?', a: 'WCAG AA needs 4.5:1 for normal text and 3:1 for large text (24 px, or 18.7 px bold) and for icons and form borders. AAA needs 7:1 for normal text.' },
+      { q: 'How is the ratio calculated?', a: 'It uses the WCAG 2 formula: (lighter luminance + 0.05) ÷ (darker luminance + 0.05), from 1:1 to 21:1.' },
+    ],
+    related: ['hex-to-rgb', 'color-palette-generator', 'meta-tag-generator'],
+  },
+  {
+    slug: 'color-palette-generator', name: 'Color Palette Generator', category: 'color', short: 'PAL',
+    title: 'Color Palette Generator: Harmonious Color Schemes',
+    description: 'Generate color palettes from a base color using analogous, complementary, triadic and monochrome rules. Copy hex codes or CSS variables.',
+    intro: 'Start from your brand color and get five matching colors for a website, logo or social graphics.',
+    steps: ['Enter or pick a base color.', 'Choose a color harmony.', 'Click a color to copy it, or copy all as CSS variables.'],
+    faq: [
+      { q: 'Which color harmony should I use?', a: 'Analogous and monochrome palettes look calm and consistent. Complementary and triadic palettes give strong contrast for buttons and highlights.' },
+      { q: 'Can I get a palette from a photo?', a: 'Yes. Use the Image Color Picker to pull the main colors from any image.' },
+    ],
+    related: ['image-color-picker', 'hex-to-rgb', 'contrast-checker'],
+  },
+  {
+    slug: 'image-color-picker', name: 'Image Color Picker', category: 'color', short: 'PICK',
+    title: 'Image Color Picker: Get Colors and Palette from Image',
+    description: 'Upload an image to find its main colors and click any pixel to get the HEX and RGB code. Download the palette as CSS. No upload to a server.',
+    intro: 'Match a brand color from a logo, pick colors from a photo for a design, or extract a palette from artwork.',
+    steps: ['Choose an image.', 'Click the image to read any color.', 'Click Get color palette to see the main colors.'],
+    faq: [
+      { q: 'How are the main colors chosen?', a: 'The tool groups similar pixels and shows the largest color groups, with the share of the image each one covers.' },
+      { q: 'Is my image uploaded?', a: 'No. The image is read in your browser and never leaves your device.' },
+    ],
+    related: ['color-palette-generator', 'hex-to-rgb', 'compress-image'],
+  },
+
+  // Generators (Phase 2)
+  {
+    slug: 'signature-generator', name: 'Signature Generator', category: 'generators', short: 'SIGN',
+    title: 'Signature Generator: Type or Draw Your Signature',
+    description: 'Create a handwritten-style signature by typing your name or drawing it. Pick a style and ink color, download a transparent PNG. Free, private.',
+    intro: 'Make a signature image for email footers, documents and forms. Type your name in a script style or draw it with your finger or mouse.',
+    steps: ['Type your name or switch to Draw.', 'Choose a style and ink color.', 'Download the transparent PNG.'],
+    faq: [
+      { q: 'Is a typed signature legally valid?', a: 'Many countries accept electronic signatures for most documents, but rules vary by country and document type. Check with the person or organization asking you to sign.' },
+      { q: 'Is my signature stored?', a: 'No. It is created in your browser and only saved when you download it.' },
+    ],
+    related: ['jpg-to-pdf', 'watermark-pdf', 'qr-code-generator'],
   },
 
   // Developer

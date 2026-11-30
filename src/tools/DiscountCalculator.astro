@@ -1,0 +1,30 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="ds-p">Original price ($)</label><input id="ds-p" type="number" min="0" step="any" value="80" /></div>
+    <div class="field"><label for="ds-d">Discount (%)</label><input id="ds-d" type="number" min="0" max="100" step="any" value="25" /></div>
+    <div class="field"><label for="ds-x">Extra discount on top (%, optional)</label><input id="ds-x" type="number" min="0" max="100" step="any" value="0" /></div>
+    <div class="field"><label for="ds-t">Sales tax (%, optional)</label><input id="ds-t" type="number" min="0" max="30" step="any" value="0" /></div>
+  </div>
+  <div class="stats" style="align-content:start" aria-live="polite">
+    <div class="stat"><strong id="ds-sale">—</strong><span>Sale price</span></div>
+    <div class="stat"><strong id="ds-saved">—</strong><span>You save</span></div>
+    <div class="stat"><strong id="ds-eff">—</strong><span>Total discount</span></div>
+    <div class="stat"><strong id="ds-total">—</strong><span>Price with tax</span></div>
+  </div>
+</div>
+<p class="status" id="ds-status" role="status" style="margin-top:12px"></p>
+<script>
+  import { discount } from '../../engine/src/dates.js';
+  import { $, setStatus, fmtMoney, fmtNum } from './_ui.js';
+  const num = (id: string) => Number(($(id) as HTMLInputElement).value) || 0;
+  const update = () => {
+    try {
+      const r = discount(num('ds-p'), num('ds-d'), num('ds-x'), num('ds-t'));
+      $('ds-sale')!.textContent = fmtMoney(r.sale); $('ds-saved')!.textContent = fmtMoney(r.saved);
+      $('ds-eff')!.textContent = fmtNum(r.effectivePct) + '%'; $('ds-total')!.textContent = fmtMoney(r.total);
+      setStatus($('ds-status')!, num('ds-x') ? `${num('ds-d')}% then ${num('ds-x')}% is ${fmtNum(r.effectivePct)}% off in total, not ${num('ds-d') + num('ds-x')}%.` : '');
+    } catch (e: any) { setStatus($('ds-status')!, e.message, 'error'); }
+  };
+  ['ds-p', 'ds-d', 'ds-x', 'ds-t'].forEach((id) => $(id)!.addEventListener('input', update));
+  update();
+</script>

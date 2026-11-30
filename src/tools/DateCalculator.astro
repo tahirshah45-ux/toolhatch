@@ -1,0 +1,58 @@
+<div class="calc-block">
+  <h2 class="cb-h">Days between two dates</h2>
+  <div class="row">
+    <div class="field" style="width:200px"><label for="dc-a">Start date</label><input id="dc-a" type="date" /></div>
+    <div class="field" style="width:200px"><label for="dc-b">End date</label><input id="dc-b" type="date" /></div>
+    <label style="padding-bottom:10px"><input type="checkbox" id="dc-incl" /> Include the end date</label>
+  </div>
+  <div class="stats" style="margin-top:12px" aria-live="polite">
+    <div class="stat"><strong id="dc-days">—</strong><span>Days</span></div>
+    <div class="stat"><strong id="dc-weeks">—</strong><span>Weeks and days</span></div>
+    <div class="stat"><strong id="dc-work">—</strong><span>Weekdays (Mon–Fri)</span></div>
+    <div class="stat"><strong id="dc-ymd">—</strong><span>Years, months, days</span></div>
+  </div>
+</div>
+<div class="calc-block">
+  <h2 class="cb-h">Add or subtract days</h2>
+  <div class="row">
+    <div class="field" style="width:200px"><label for="dc-from">From</label><input id="dc-from" type="date" /></div>
+    <div class="field" style="width:140px"><label for="dc-n">Days (use − to subtract)</label><input id="dc-n" type="number" value="90" /></div>
+    <output id="dc-res" class="res" aria-live="polite"></output>
+  </div>
+</div>
+<p class="status" id="dc-status" role="status"></p>
+<style>
+  .calc-block { padding: 18px; background: var(--th-paper); border-radius: 14px; margin-bottom: 14px; }
+  .cb-h { font-family: var(--th-font-body); font-weight: 600; font-size: 17px; letter-spacing: 0; margin: 0 0 10px; }
+  .res { font-family: var(--th-font-display); font-size: 22px; font-weight: 800; padding-bottom: 8px; }
+</style>
+<script>
+  import { parseDate, daysBetween, weekdaysBetween, calendarDiff, addDays } from '../../engine/src/dates.js';
+  import { $, setStatus } from './_ui.js';
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const v = (id: string) => ($(id) as HTMLInputElement);
+  const t = new Date();
+  v('dc-a').value = iso(t); v('dc-b').value = iso(new Date(t.getFullYear(), 11, 31)); v('dc-from').value = iso(t);
+  const st = $('dc-status')!;
+  const between = () => {
+    try {
+      let a = parseDate(v('dc-a').value), b = parseDate(v('dc-b').value);
+      if (b < a) [a, b] = [b, a];
+      const incl = v('dc-incl').checked, days = daysBetween(a, b) + (incl ? 1 : 0);
+      $('dc-days')!.textContent = days.toLocaleString('en-US');
+      $('dc-weeks')!.textContent = `${Math.floor(days / 7)}w ${days % 7}d`;
+      $('dc-work')!.textContent = weekdaysBetween(a, b, incl).toLocaleString('en-US');
+      const c = calendarDiff(a, b); $('dc-ymd')!.textContent = `${c.years}y ${c.months}m ${c.days}d`;
+      setStatus(st, '');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  const add = () => {
+    try {
+      const d = addDays(parseDate(v('dc-from').value), Math.trunc(Number(v('dc-n').value) || 0));
+      $('dc-res')!.textContent = '= ' + d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  ['dc-a', 'dc-b', 'dc-incl'].forEach((id) => v(id).addEventListener('input', between));
+  ['dc-from', 'dc-n'].forEach((id) => v(id).addEventListener('input', add));
+  between(); add();
+</script>

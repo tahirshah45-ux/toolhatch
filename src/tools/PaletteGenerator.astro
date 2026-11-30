@@ -1,0 +1,40 @@
+<div class="row">
+  <div class="field" style="width:200px"><label for="pg-base">Base color</label><div class="row" style="gap:8px"><input id="pg-pick" type="color" value="#2b4fe0" aria-label="Pick base color" style="width:48px;height:44px;padding:2px" /><input id="pg-base" type="text" value="#2B4FE0" style="flex:1" /></div></div>
+  <div class="field" style="width:220px"><label for="pg-scheme">Color harmony</label>
+    <select id="pg-scheme"><option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="split">Split complementary</option><option value="triadic">Triadic</option><option value="tetradic">Tetradic</option><option value="monochrome">Monochrome</option></select>
+  </div>
+  <button type="button" class="btn secondary" id="pg-random">Random base color</button>
+</div>
+<div class="pg-row" id="pg-row" aria-live="polite"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="btn" id="pg-css">Copy as CSS variables</button><p class="status" id="pg-status" role="status"></p></div>
+<style>
+  .pg-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  @media (max-width: 560px) { .pg-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pg-row :global(button) { font: inherit; border: 1px solid var(--th-line); border-radius: 14px; min-height: 150px; display: flex; align-items: flex-end; padding: 0; overflow: hidden; cursor: pointer; background: var(--th-white); }
+  .pg-row :global(span) { display: block; width: 100%; background: var(--th-white); padding: 10px; font-family: var(--th-font-mono); font-size: 14px; text-align: left; }
+</style>
+<script>
+  import { harmony, parseColor, rgbToHex } from '../../engine/src/color.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const el = (id: string) => $(id) as HTMLInputElement;
+  const st = $('pg-status')!;
+  let colors: string[] = [];
+  const render = () => {
+    try {
+      const base = rgbToHex(parseColor(el('pg-base').value)); el('pg-pick').value = base.toLowerCase();
+      colors = harmony(base, el('pg-scheme').value);
+      $('pg-row')!.replaceChildren(...colors.map((hex) => {
+        const b = document.createElement('button'); b.type = 'button'; b.style.background = hex; b.setAttribute('aria-label', `Copy ${hex}`);
+        const s = document.createElement('span'); s.textContent = hex; b.append(s);
+        b.addEventListener('click', () => copyText(hex, st)); return b;
+      }));
+      setStatus(st, 'Click a color to copy its hex code.');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  el('pg-base').addEventListener('input', render);
+  el('pg-scheme').addEventListener('input', render);
+  el('pg-pick').addEventListener('input', () => { el('pg-base').value = el('pg-pick').value.toUpperCase(); render(); });
+  $('pg-random')!.addEventListener('click', () => { const v = new Uint8Array(3); crypto.getRandomValues(v); el('pg-base').value = rgbToHex({ r: v[0], g: v[1], b: v[2] }); render(); });
+  $('pg-css')!.addEventListener('click', () => copyText(':root {\n' + colors.map((c, i) => `  --color-${i + 1}: ${c};`).join('\n') + '\n}', st));
+  render();
+</script>

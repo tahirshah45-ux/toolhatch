@@ -14,6 +14,7 @@ ToolHatch uses the following open-source software. Each keeps its own license.
 | [@tesseract.js-data/eng](https://github.com/naptha/tessdata) | 1.x | MIT (Tesseract `eng` model, Apache-2.0) | English OCR language data |
 | [heic-to](https://github.com/hoppergee/heic-to) (bundles [libheif](https://github.com/strukturag/libheif)) | 1.6.x | LGPL-3.0 | HEIC decoding. Loaded as a separate, unmodified file only on HEIC pages. Source: the linked repositories. You may replace this file with your own build. |
 | [js-yaml](https://github.com/nodeca/js-yaml) | 5.x | MIT | YAML to JSON Converter |
+| Dancing Script, Great Vibes, Sacramento, Allura via @fontsource | 5.x | SIL OFL 1.1 | Signature Generator styles |
 | [Inter](https://github.com/rsms/inter) via @fontsource-variable/inter | 5.x | SIL OFL 1.1 | Body font |
 | [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) via @fontsource/bricolage-grotesque | 5.x | SIL OFL 1.1 | Display font |
 

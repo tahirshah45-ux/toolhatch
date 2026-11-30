@@ -1,0 +1,54 @@
+---
+import FileDrop from '../components/FileDrop.astro';
+---
+<FileDrop accept="image/*,.heic,.heif" runLabel="Get color palette" hint="JPG, PNG, WebP or HEIC, max 100 MB">
+  <p class="muted" style="margin:0">Click anywhere on the image to read the exact color under the pointer.</p>
+  <canvas id="cp-canvas" width="10" height="10" role="img" aria-label="Your image. Click to pick a color." style="max-width:100%;border-radius:12px;cursor:crosshair;border:1px solid var(--th-line)"></canvas>
+  <div class="row" style="align-items:center"><span id="cp-chip" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--th-line);display:inline-block"></span><code id="cp-picked" class="output mono" style="flex:1">Click the image to pick a color</code><button type="button" class="btn secondary" id="cp-copy">Copy</button></div>
+</FileDrop>
+<div class="cp-pal" id="cp-pal" aria-live="polite"></div>
+<style>
+  .cp-pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+  .cp-pal :global(button) { font: inherit; border: 1px solid var(--th-line); border-radius: 12px; min-height: 110px; padding: 0; overflow: hidden; display: flex; align-items: flex-end; cursor: pointer; }
+  .cp-pal :global(span) { width: 100%; background: #fff; padding: 8px; font-family: var(--th-font-mono); font-size: 13px; text-align: left; }
+</style>
+<script>
+  import { setupFileTool } from './_files.js';
+  import { isImage, decodeImage } from './_image.js';
+  import { dominantColors, rgbToHex } from '../../engine/src/color.js';
+  import { copyText } from './_ui.js';
+  const canvas = document.getElementById('cp-canvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  let picked = '';
+  const tool = setupFileTool({
+    accept: isImage, acceptLabel: 'image files',
+    onFiles: async (files) => {
+      document.getElementById('cp-pal')!.replaceChildren();
+      if (!files[0]) return;
+      const bmp = await decodeImage(files[0]);
+      const s = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+      canvas.width = Math.round(bmp.width * s); canvas.height = Math.round(bmp.height * s);
+      ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height); bmp.close?.();
+    },
+    process: async () => {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const cols = dominantColors(data, 8, Math.max(1, Math.floor(data.length / 4 / 40000)));
+      document.getElementById('cp-pal')!.replaceChildren(...cols.map((c) => {
+        const b = document.createElement('button'); b.type = 'button'; b.style.background = c.hex; b.setAttribute('aria-label', `Copy ${c.hex}`);
+        const s = document.createElement('span'); s.textContent = `${c.hex} · ${Math.round(c.share * 100)}%`; b.append(s);
+        b.addEventListener('click', () => copyText(c.hex, null)); return b;
+      }));
+      const css = ':root {\n' + cols.map((c, i) => `  --palette-${i + 1}: ${c.hex};`).join('\n') + '\n}\n';
+      return { blob: new Blob([css], { type: 'text/css' }), name: 'palette.css', note: `${cols.length} main colors found · download as CSS variables` };
+    },
+  });
+  canvas.addEventListener('click', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = Math.floor(((e.clientX - r.left) / r.width) * canvas.width), y = Math.floor(((e.clientY - r.top) / r.height) * canvas.height);
+    const [R, G, B] = ctx.getImageData(x, y, 1, 1).data;
+    picked = rgbToHex({ r: R, g: G, b: B });
+    document.getElementById('cp-chip')!.style.background = picked;
+    document.getElementById('cp-picked')!.textContent = `${picked} · rgb(${R}, ${G}, ${B})`;
+  });
+  document.getElementById('cp-copy')!.addEventListener('click', () => picked && copyText(picked, null).then(() => tool.setStatus(`Copied ${picked}.`, 'ok')));
+</script>

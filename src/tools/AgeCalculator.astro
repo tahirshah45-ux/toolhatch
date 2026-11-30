@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="field" style="width:220px"><label for="ag-birth">Date of birth</label><input id="ag-birth" type="date" value="1995-06-15" /></div>
+  <div class="field" style="width:220px"><label for="ag-on">Age on</label><input id="ag-on" type="date" /></div>
+</div>
+<p class="status" id="ag-status" role="status" style="margin-top:10px"></p>
+<div class="stats" style="margin-top:8px" aria-live="polite">
+  <div class="stat"><strong id="ag-y">—</strong><span>Years</span></div>
+  <div class="stat"><strong id="ag-m">—</strong><span>Months</span></div>
+  <div class="stat"><strong id="ag-d">—</strong><span>Days</span></div>
+  <div class="stat"><strong id="ag-tm">—</strong><span>Total months</span></div>
+  <div class="stat"><strong id="ag-tw">—</strong><span>Total weeks</span></div>
+  <div class="stat"><strong id="ag-td">—</strong><span>Total days</span></div>
+  <div class="stat"><strong id="ag-next">—</strong><span>Days to next birthday</span></div>
+</div>
+<script>
+  import { age, parseDate } from '../../engine/src/dates.js';
+  import { $, setStatus } from './_ui.js';
+  const on = $('ag-on') as HTMLInputElement, birth = $('ag-birth') as HTMLInputElement, st = $('ag-status')!;
+  const today = new Date(); on.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const n = (x: number) => x.toLocaleString('en-US');
+  const update = () => {
+    try {
+      const r = age(parseDate(birth.value), parseDate(on.value));
+      ([['ag-y', r.years], ['ag-m', r.months], ['ag-d', r.days], ['ag-tm', r.totalMonths], ['ag-tw', r.totalWeeks], ['ag-td', r.totalDays], ['ag-next', r.daysToBirthday]] as [string, number][]).forEach(([id, v]) => ($(id)!.textContent = n(v)));
+      setStatus(st, `Age: ${r.years} years, ${r.months} months and ${r.days} days.`, 'ok');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  [on, birth].forEach((el) => el.addEventListener('input', update));
+  update();
+</script>

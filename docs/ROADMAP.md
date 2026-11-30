@@ -10,6 +10,8 @@ Source plans: 911 Makers project docs 33 (free tools site plan) and 34 (domains,
 - [ ] Domain bought and connected (Founder approval), Search Console and Bing Webmaster verified, sitemap submitted.
 
 ## Phase 2 (weeks 4–7): +40 tools
+- [x] Batch A (15): 6 unit converters (kg/lbs, cm/in, mm/in, km/mi, ft/m, L/gal), age, days between dates, loan, discount, HEX/RGB/HSL converter, contrast checker, palette generator, image color picker, signature generator.
+- [ ] Batch B (next): more unit pairs with demand (oz/g, ml/oz, inches/feet, mph/kmh), BMI, tip, GPA, time zone, word-to-number tools, PSD to PNG.
 Long-tail converters and calculators from doc 33 section 5.2, color palette tools, contrast checker, signature generator.
 
 ## Phase 3 (weeks 8–12): +35 tools

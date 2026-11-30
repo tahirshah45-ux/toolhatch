@@ -1,0 +1,33 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="cv-in">Color (HEX, RGB or HSL)</label><input id="cv-in" type="text" value="#2B4FE0" spellcheck="false" /></div>
+    <div class="field" style="width:160px"><label for="cv-pick">Or pick a color</label><input id="cv-pick" type="color" value="#2b4fe0" style="height:48px;width:100%" /></div>
+    <p class="status" id="cv-status" role="status"></p>
+  </div>
+  <div id="cv-swatch" style="min-height:160px;border-radius:16px;border:1px solid var(--th-line)" role="img" aria-label="Color preview"></div>
+</div>
+<div id="cv-out" style="display:grid;gap:10px;margin-top:16px"></div>
+<script>
+  import { parseColor, rgbToHex, rgbToHsl } from '../../engine/src/color.js';
+  import { $, setStatus, copyText } from './_ui.js';
+  const inp = $('cv-in') as HTMLInputElement, pick = $('cv-pick') as HTMLInputElement, st = $('cv-status')!, out = $('cv-out')!;
+  const row = (label: string, value: string) => {
+    const w = document.createElement('div'); w.className = 'row'; w.style.alignItems = 'center';
+    const l = document.createElement('span'); l.className = 'label'; l.style.width = '70px'; l.textContent = label;
+    const c = document.createElement('code'); c.className = 'output mono'; c.style.flex = '1'; c.textContent = value;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn secondary'; b.textContent = 'Copy'; b.setAttribute('aria-label', `Copy ${label} value`);
+    b.addEventListener('click', () => copyText(value, st));
+    w.append(l, c, b); return w;
+  };
+  const render = (src: string) => {
+    try {
+      const rgb = parseColor(src), hex = rgbToHex(rgb), hsl = rgbToHsl(rgb);
+      $('cv-swatch')!.style.background = hex; pick.value = hex.toLowerCase();
+      out.replaceChildren(row('HEX', hex), row('RGB', `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`), row('HSL', `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`), row('CSS var', `--brand: ${hex};`));
+      setStatus(st, '');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  inp.addEventListener('input', () => render(inp.value));
+  pick.addEventListener('input', () => { inp.value = pick.value.toUpperCase(); render(pick.value); });
+  render(inp.value);
+</script>

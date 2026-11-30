@@ -1,0 +1,46 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="ln-p">Loan amount ($)</label><input id="ln-p" type="number" min="0" step="any" value="25000" /></div>
+    <div class="field"><label for="ln-r">Annual interest rate (%)</label><input id="ln-r" type="number" min="0" step="0.01" value="7.5" /></div>
+    <div class="row">
+      <div class="field" style="width:140px"><label for="ln-t">Loan term</label><input id="ln-t" type="number" min="1" step="1" value="5" /></div>
+      <div class="field" style="width:140px"><label for="ln-u">Unit</label><select id="ln-u"><option value="12">Years</option><option value="1">Months</option></select></div>
+    </div>
+  </div>
+  <div class="stats" style="align-content:start" aria-live="polite">
+    <div class="stat"><strong id="ln-pay">—</strong><span>Monthly payment</span></div>
+    <div class="stat"><strong id="ln-int">—</strong><span>Total interest</span></div>
+    <div class="stat"><strong id="ln-tot">—</strong><span>Total paid</span></div>
+  </div>
+</div>
+<p class="status" id="ln-status" role="status" style="margin-top:12px"></p>
+<h2 style="font-size:20px;margin:18px 0 10px">Amortization by year</h2>
+<div style="overflow-x:auto"><table class="ln-t"><thead><tr><th scope="col">Year</th><th scope="col">Principal paid</th><th scope="col">Interest paid</th><th scope="col">Balance at year end</th></tr></thead><tbody id="ln-body"></tbody></table></div>
+<p class="muted" style="font-size:14px">Estimate for a fixed-rate loan with equal monthly payments. Fees, insurance and taxes are not included.</p>
+<style>
+  .ln-t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 480px; }
+  .ln-t th, .ln-t td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--th-line); }
+  .ln-t th:first-child, .ln-t td:first-child { text-align: left; }
+</style>
+<script>
+  import { loanPayment, amortizationByYear } from '../../engine/src/dates.js';
+  import { $, setStatus, fmtMoney } from './_ui.js';
+  const num = (id: string) => Number(($(id) as HTMLInputElement).value);
+  const st = $('ln-status')!;
+  const update = () => {
+    try {
+      const months = Math.round(num('ln-t') * num('ln-u'));
+      if (months > 600) throw new Error('Use a term of 50 years or less.');
+      const r = loanPayment(num('ln-p'), num('ln-r'), months);
+      $('ln-pay')!.textContent = fmtMoney(r.payment); $('ln-int')!.textContent = fmtMoney(r.interest); $('ln-tot')!.textContent = fmtMoney(r.total);
+      $('ln-body')!.replaceChildren(...amortizationByYear(num('ln-p'), num('ln-r'), months).map((y) => {
+        const tr = document.createElement('tr');
+        [String(y.year), fmtMoney(y.principal), fmtMoney(y.interest), fmtMoney(y.balance)].forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); });
+        return tr;
+      }));
+      setStatus(st, `${months} monthly payments of ${fmtMoney(r.payment)}.`, 'ok');
+    } catch (e: any) { setStatus(st, e.message, 'error'); }
+  };
+  ['ln-p', 'ln-r', 'ln-t', 'ln-u'].forEach((id) => $(id)!.addEventListener('input', update));
+  update();
+</script>
