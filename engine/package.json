@@ -7,5 +7,6 @@
   "license": "MIT",
   "author": "Tahir Shah Bukhari <https://911makers.com>",
   "homepage": "https://toolhatch.app",
+  "repository": { "type": "git", "url": "https://github.com/tahirshah45-ux/toolhatch.git", "directory": "engine" },
   "sideEffects": false
 }

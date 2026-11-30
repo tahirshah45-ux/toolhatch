@@ -8,7 +8,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:tools": "node scripts/check-tools.mjs"
+    "check:tools": "node scripts/check-tools.mjs",
+    "readme:tools": "node scripts/readme-tools.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -17,5 +18,18 @@
     "astro": "^7.4.13",
     "js-yaml": "^5.5.0",
     "qrcode": "^1.5.4"
+  },
+  "description": "Free online tools that run in your browser. Open-source engine, no sign-up, nothing uploaded.",
+  "homepage": "https://toolhatch.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tahirshah45-ux/toolhatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tahirshah45-ux/toolhatch/issues"
+  },
+  "author": "Tahir Shah Bukhari (https://github.com/tahirshah45-ux)",
+  "engines": {
+    "node": ">=22"
   }
 }

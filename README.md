@@ -1,79 +1,177 @@
-<p align="center">
-  <img src=".github/assets/banner.png" alt="ToolHatch: free online tools that run in your browser" width="820">
-</p>
+<div align="center">
 
-<p align="center">
-  <strong>Free online tools that run in the browser. No sign-up. Nothing uploaded.</strong><br>
-  A 911 Makers product · Astro static site · Deployed on Vercel
-</p>
+<a href="https://toolhatch.app"><img src=".github/assets/banner.png" alt="ToolHatch: free online tools that run in your browser" width="100%"></a>
 
-<p align="center">
+<h3>Free online tools that run in your browser.<br>No sign-up. No uploads. Open-source engine.</h3>
+
+<p>
+  <a href="https://github.com/tahirshah45-ux/toolhatch/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/tahirshah45-ux/toolhatch/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="Tools live" src="https://img.shields.io/badge/tools-22%20live-111317?style=flat-square">
-  <img alt="Engine license" src="https://img.shields.io/badge/engine-MIT-2B4FE0?style=flat-square">
-  <img alt="Site license" src="https://img.shields.io/badge/site-All%20rights%20reserved-FFC23D?style=flat-square&labelColor=111317">
+  <a href="engine/LICENSE"><img alt="Engine: MIT" src="https://img.shields.io/badge/engine-MIT-2B4FE0?style=flat-square"></a>
+  <a href="https://github.com/tahirshah45-ux/toolhatch/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/tahirshah45-ux/toolhatch?style=flat-square&color=FFC23D"></a>
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-067647?style=flat-square"></a>
+  <img alt="Built with Astro" src="https://img.shields.io/badge/built%20with-Astro-111317?style=flat-square&logo=astro&logoColor=white">
 </p>
+
+<p>
+  <a href="https://toolhatch.app"><b>Use the tools</b></a> ·
+  <a href="#use-the-engine-in-your-project"><b>Use the engine</b></a> ·
+  <a href="CONTRIBUTING.md"><b>Contribute</b></a> ·
+  <a href="https://github.com/tahirshah45-ux/toolhatch/issues/new?template=tool_request.yml"><b>Request a tool</b></a> ·
+  <a href="docs/ROADMAP.md"><b>Roadmap</b></a>
+</p>
+
+</div>
 
 ---
 
-## Status
+## Why ToolHatch
 
-| Item | State |
+Most free tool sites upload your text and files to their servers, bury the tool under pop-ups, or ask you to sign up halfway through. ToolHatch does the work on your own device.
+
+| | |
 |---|---|
-| Phase 1, batch 1 (22 tools) | Implemented, engine tests pass, browser QA pass |
-| Domain | Not bought yet. `SITE_URL` falls back to `https://toolhatch.app` |
-| Ads | Off (`PUBLIC_ADS_ENABLED=false`). See `docs/ROADMAP.md` |
-| PDF and image tools | Next batch |
+| **Private by design** | Every tool runs in the browser. What you type or open is never sent to a server. |
+| **No account** | Open a tool and use it. Basic use has no daily limits. |
+| **Open source where it counts** | The processing code (`engine/`) is MIT licensed, tested, and has zero runtime dependencies. You can read exactly how your data is handled. |
+| **Fast pages** | Static HTML with no framework runtime. Most tool pages load about 5 KB of gzipped JavaScript; the QR and YAML tools load their library too (14–22 KB). |
+| **Accessible** | Real form controls and labels, visible focus, 44 px touch targets, WCAG AA contrast. |
 
-## Run locally
+<div align="center">
+<img src=".github/assets/screen-home.png" alt="ToolHatch homepage with search and category filters" width="68%">
+<img src=".github/assets/screen-mobile.png" alt="Margin Calculator on a phone" width="22%">
+</div>
+
+## Tools
+
+<!-- tools:start -->
+| Category | Tools |
+|---|---|
+| **SEO** | [Meta Tag Generator](https://toolhatch.app/meta-tag-generator/) · [Robots.txt Generator](https://toolhatch.app/robots-txt-generator/) · [URL Slug Generator](https://toolhatch.app/slug-generator/) · [SERP Snippet Preview](https://toolhatch.app/serp-snippet-preview/) · [UTM Link Builder](https://toolhatch.app/utm-builder/) · [Keyword Density Checker](https://toolhatch.app/keyword-density-checker/) |
+| **Developer** | [JSON Formatter](https://toolhatch.app/json-formatter/) · [Base64 Encode & Decode](https://toolhatch.app/base64-encode-decode/) · [URL Encode & Decode](https://toolhatch.app/url-encode-decode/) · [YAML to JSON Converter](https://toolhatch.app/yaml-to-json/) · [UUID Generator](https://toolhatch.app/uuid-generator/) · [Hash Generator (SHA-256)](https://toolhatch.app/hash-generator/) · [JWT Decoder](https://toolhatch.app/jwt-decoder/) |
+| **Text** | [Word Counter](https://toolhatch.app/word-counter/) · [Case Converter](https://toolhatch.app/case-converter/) · [Remove Extra Spaces & Line Breaks](https://toolhatch.app/text-cleaner/) |
+| **Generators** | [Password Generator](https://toolhatch.app/password-generator/) · [QR Code Generator](https://toolhatch.app/qr-code-generator/) |
+| **Converters** | [Celsius to Fahrenheit Converter](https://toolhatch.app/celsius-to-fahrenheit/) |
+| **Calculators** | [Percentage Calculator](https://toolhatch.app/percentage-calculator/) · [Margin Calculator](https://toolhatch.app/margin-calculator/) · [Salary to Hourly Calculator](https://toolhatch.app/salary-to-hourly-calculator/) |
+
+<sub>22 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
+<!-- tools:end -->
+
+Next up: PDF tools (merge, split, rotate, compress, JPG ↔ PDF) and image tools (compress, resize, HEIC to JPG, OCR). See the [roadmap](docs/ROADMAP.md).
+
+<div align="center">
+<img src=".github/assets/screen-tool.png" alt="QR Code Generator tool page" width="80%">
+</div>
+
+## Use the engine in your project
+
+`engine/` is a plain ES module with no dependencies. It runs in any modern browser and in Node 20+.
 
 ```bash
-npm install
-npm run dev            # http://localhost:4321
-npm run check:tools    # engine tests
-npm run build          # static output in dist/
+# Copy the engine folder into your project (MIT: keep the LICENSE file)
+npx degit tahirshah45-ux/toolhatch/engine toolhatch-engine
 ```
 
-Node 20 or newer.
+```js
+import { slugify, formatJson, buildUtmUrl, generatePassword } from './toolhatch-engine/src/index.js';
 
-## Project layout
+slugify('Crème Brûlée & The Best Recipe!');
+// → "creme-brulee-and-the-best-recipe"
+
+formatJson('{"free":true}', 2).output;
+// → '{\n  "free": true\n}'
+
+buildUtmUrl('https://example.com/', { utm_source: 'newsletter', utm_medium: 'email', utm_campaign: 'launch' });
+// → "https://example.com/?utm_source=newsletter&utm_medium=email&utm_campaign=launch"
+
+generatePassword({ length: 20, symbols: false });
+// → { password: "…", entropyBits: 119 }
+```
+
+The full function list is in [`engine/README.md`](engine/README.md).
+
+## Run the site locally
+
+```bash
+git clone https://github.com/tahirshah45-ux/toolhatch.git
+cd toolhatch
+npm install
+npm run dev            # http://localhost:4321
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server with hot reload |
+| `npm run check:tools` | Engine tests (plain Node, no extra packages) |
+| `npm run build` | Static build into `dist/` |
+| `npm run readme:tools` | Rebuild the tool table in this README from the registry |
+
+Requires Node 22 or newer.
+
+## How it is built
 
 ```
 toolhatch/
-├── engine/                 MIT-licensed processing code (pure functions, no DOM)
+├── engine/                  MIT · pure functions, no DOM, no network
 │   └── src/index.js
 ├── src/
-│   ├── data/tools.ts       Tool registry: one entry = one page at /<slug>/
-│   ├── tools/              One UI component per tool (+ _ui.js helpers)
-│   ├── layouts/            Base, ToolLayout (schema, FAQ, related), Prose
-│   ├── components/         Header, Footer, Logo, ToolCard, AdSlot
-│   ├── pages/              Home, /tools/, /category/<id>/, legal pages, [slug]
-│   └── styles/             tokens.css (ToolHatch brand), global.css
-├── public/                 favicon.svg, og-default.png
-├── scripts/check-tools.mjs Engine tests
-├── docs/ROADMAP.md
-└── vercel.json             Security headers (CSP, HSTS, frame, referrer)
+│   ├── data/tools.ts        Tool registry: one entry = one page at /<slug>/
+│   ├── tools/               One UI component per tool
+│   ├── layouts/             Page shells: tool page (schema, FAQ, related tools), prose pages
+│   ├── components/          Header, Footer, Logo, ToolCard, AdSlot
+│   ├── pages/               Home, /tools/, /category/<id>/, legal pages, [slug]
+│   └── styles/              tokens.css (ToolHatch brand), global.css
+├── scripts/                 Engine tests, README tool table generator
+└── vercel.json              Security headers: CSP, HSTS, frame-ancestors, Permissions-Policy
 ```
 
-## Add a tool
+**Stack:** [Astro](https://astro.build) static output · TypeScript in UI scripts · self-hosted Inter and Bricolage Grotesque fonts · deployed on Vercel.
 
-1. Write the logic as a pure function in `engine/src/index.js` and add a test in `scripts/check-tools.mjs`.
-2. Create `src/tools/<Name>.astro` with the UI.
-3. Add the registry entry in `src/data/tools.ts` (title ≤ 60 chars, description ≤ 155, intro, 3 steps, 2+ FAQs, related slugs).
-4. Map the slug to the component in `src/pages/[slug].astro`.
-5. `npm run check:tools && npm run build`, then test the page with real input.
+**Every tool page ships with** a unique title and description, how-to steps, FAQ, `SoftwareApplication` + `FAQPage` + `BreadcrumbList` structured data, related tools, and an entry in `sitemap.xml`.
 
-A tool is listed only when it works end to end. No "coming soon" pages.
+## Contributing
 
-## Deploy (Vercel)
+Bug fixes, new tools and translations are welcome. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md). It explains how to add a tool in five steps, the code style, and how reviews work.
 
-- Import this repo as its own Vercel project. Framework preset: Astro. Root: repository root.
-- Environment variables: `SITE_URL`, `PUBLIC_ADS_ENABLED`, `PUBLIC_CONTACT_EMAIL` (see `.env.example`).
-- AdSense needs a custom domain. A `*.vercel.app` address will not be approved.
+- Found a bug? [Open a bug report](https://github.com/tahirshah45-ux/toolhatch/issues/new?template=bug_report.yml).
+- Want a tool? [Request it](https://github.com/tahirshah45-ux/toolhatch/issues/new?template=tool_request.yml). Requests with a clear use case and search demand get built first.
+- New here? Look for issues labelled [`good first issue`](https://github.com/tahirshah45-ux/toolhatch/labels/good%20first%20issue).
+- Security problem? Do not open a public issue. See [`SECURITY.md`](SECURITY.md).
 
-## License
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-- Website (name, logo, design, content): © 2026 911 Makers. All rights reserved.
-- `engine/`: MIT License.
-- Third-party packages: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+## Forking and licensing
 
-Website by [911 Makers](https://911makers.com).
+This repository has two licenses. Please read this before you fork.
+
+| Part | License | What you can do |
+|---|---|---|
+| `engine/` | [MIT](engine/LICENSE) | Use, copy, change and sell it in any project. Keep the copyright notice. |
+| Everything else (site code, design, logo, name, written content) | [All rights reserved, 911 Makers](LICENSE.md) | Read it, fork it to send pull requests, run it locally. Do not publish a copy or a rebranded version. |
+
+Want your own tool site? Use the MIT engine with your own design, name and content.
+
+## Support the project
+
+- Star the repo. It helps other people find it.
+- Share a tool you found useful.
+- Report bugs with clear steps to reproduce.
+
+## Star history
+
+<a href="https://star-history.com/#tahirshah45-ux/toolhatch&Date">
+  <img src="https://api.star-history.com/svg?repos=tahirshah45-ux/toolhatch&type=Date" alt="Star history chart" width="600">
+</a>
+
+## Contributors
+
+<a href="https://github.com/tahirshah45-ux/toolhatch/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=tahirshah45-ux/toolhatch" alt="Contributors">
+</a>
+
+---
+
+<div align="center">
+<sub>Created by <a href="https://github.com/tahirshah45-ux">Tahir Shah Bukhari</a> · Built and maintained by <a href="https://911makers.com">911 Makers</a></sub><br>
+<sub>Third-party software is listed in <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</sub>
+</div>

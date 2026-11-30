@@ -1,0 +1,52 @@
+name: Bug report
+description: A tool gives a wrong result, breaks, or a page looks wrong.
+title: "[Bug] <tool name>: <short summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please do not paste passwords, tokens or private files.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or page
+      placeholder: https://toolhatch.app/json-formatter/
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Paste this input: ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Include error messages or a screenshot if you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options: [Chrome, Edge, Firefox, Safari, Samsung Internet, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Desktop or laptop, Phone, Tablet]
+    validations:
+      required: true

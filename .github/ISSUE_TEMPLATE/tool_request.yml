@@ -1,0 +1,39 @@
+name: Tool request
+description: Suggest a new free tool for ToolHatch.
+title: "[Tool] <tool name>"
+labels: ["tool request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: HEIC to JPG converter
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who needs it and what for?
+      placeholder: iPhone users who need to upload photos to sites that only accept JPG.
+    validations:
+      required: true
+  - type: input
+    id: search
+    attributes:
+      label: What would someone type into Google to find it?
+      placeholder: heic to jpg
+  - type: textarea
+    id: io
+    attributes:
+      label: Input and output
+      placeholder: "Input: one or more .heic files. Output: .jpg files, quality slider, download as ZIP."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing tools and issues.
+          required: true
+        - label: The tool can work fully in the browser (no server needed).
