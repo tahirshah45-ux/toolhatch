@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { activeCategories, toolsIn, tools } from '../../data/tools';
 ---
-<Base title="All Free Online Tools" description={`Browse all ${tools.length} ToolHatch tools by category: SEO, developer, text, generators, converters and calculators.`}>
+<Base title="All Free Online Tools" description={`Browse all ${tools.length} free ToolHatch tools by category: PDF, image, SEO, developer, text, generators, converters and calculators. No sign-up.`}>
   <div class="wrap page">
     <h1>All tools</h1>
     {activeCategories().map((c) => (

@@ -9,6 +9,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ToolHatch`;
 const ogImage = new URL('/og-default.png', Astro.site).toString();
 const gsc = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const siteUrl = new URL('/', Astro.site).toString();
+const organization = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': siteUrl + '#organization',
+  name: 'ToolHatch', url: siteUrl, logo: new URL('/favicon.svg', Astro.site).toString(),
+  description: 'Free online PDF, image, SEO and developer tools that run in the browser.',
+  founder: { '@type': 'Person', name: 'Tahir Shah Bukhari' },
+  parentOrganization: { '@type': 'Organization', name: '911 Makers', url: 'https://911makers.com' },
+  sameAs: ['https://github.com/tahirshah45-ux/toolhatch'],
+};
 const bing = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 <!doctype html>
@@ -32,7 +41,7 @@ const bing = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <meta name="twitter:card" content="summary_large_image" />
   {gsc && <meta name="google-site-verification" content={gsc} />}
   {bing && <meta name="msvalidate.01" content={bing} />}
-  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  {[organization, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
   <a href="#main" class="sr-only">Skip to content</a>

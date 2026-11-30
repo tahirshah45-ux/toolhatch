@@ -36,7 +36,7 @@ export const tools: Tool[] = [
   {
     slug: 'merge-pdf', name: 'Merge PDF', category: 'pdf', short: 'PDF',
     title: 'Merge PDF Files Online, Free and Private',
-    description: 'Combine several PDF files into one in your browser. Reorder files before merging. No upload, no sign-up, no watermark.',
+    description: 'Combine several PDF files into one in your browser. Reorder files before merging. No upload, no sign-up, no watermark. Works on phone and desktop.',
     intro: 'Join two or more PDFs into a single file. Your documents are combined on your device and never uploaded.',
     steps: ['Choose or drop your PDF files.', 'Use the arrows to set the order.', 'Click Merge PDFs and download the file.'],
     faq: [
@@ -48,7 +48,7 @@ export const tools: Tool[] = [
   {
     slug: 'split-pdf', name: 'Split PDF', category: 'pdf', short: 'PDF',
     title: 'Split PDF: Extract Pages or Split by Range',
-    description: 'Split a PDF by page ranges or into single pages. Extract the pages you need in your browser. Free, private, no sign-up.',
+    description: 'Split a PDF by page ranges or into single pages. Extract the pages you need in your browser. Free, private, no sign-up. Works on phone and desktop.',
     intro: 'Pull out specific pages, split a document into several files, or save every page as its own PDF.',
     steps: ['Choose a PDF.', 'Enter page ranges, or choose every page.', 'Download one PDF or a ZIP of files.'],
     faq: [
@@ -72,7 +72,7 @@ export const tools: Tool[] = [
   {
     slug: 'jpg-to-pdf', name: 'JPG to PDF', category: 'pdf', short: 'JPG',
     title: 'JPG to PDF Converter: Images to PDF, Free',
-    description: 'Convert JPG and PNG images to a PDF. Choose A4, Letter or image size, set margins and page order. Runs in your browser.',
+    description: 'Convert JPG and PNG images to a PDF. Choose A4, Letter or image size, set margins and page order. Runs in your browser. Works on phone and desktop.',
     intro: 'Turn photos, scans and screenshots into one PDF document. Each image becomes a page.',
     steps: ['Choose or drop JPG or PNG images.', 'Set the order, page size and margin.', 'Click Convert to PDF and download.'],
     faq: [
@@ -84,7 +84,7 @@ export const tools: Tool[] = [
   {
     slug: 'pdf-to-jpg', name: 'PDF to JPG', category: 'pdf', short: 'JPG',
     title: 'PDF to JPG Converter: Save PDF Pages as Images',
-    description: 'Convert PDF pages to JPG or PNG images at 108, 150 or 300 DPI. Pick pages or convert all. Free, in your browser.',
+    description: 'Convert PDF pages to JPG or PNG images at 108, 150 or 300 DPI. Pick pages or convert all. Free, in your browser. Works on phone and desktop.',
     intro: 'Save each PDF page as a high-quality image for slides, posts or previews.',
     steps: ['Choose a PDF.', 'Pick JPG or PNG, the resolution and the pages.', 'Download one image or a ZIP of images.'],
     faq: [
@@ -96,7 +96,7 @@ export const tools: Tool[] = [
   {
     slug: 'rotate-pdf', name: 'Rotate PDF', category: 'pdf', short: 'PDF',
     title: 'Rotate PDF Pages Online and Save, Free',
-    description: 'Rotate all pages or selected pages of a PDF by 90 or 180 degrees and save the file. Private, in your browser.',
+    description: 'Rotate all pages or selected pages of a PDF by 90 or 180 degrees and save the file. Private, in your browser. Works on phone and desktop.',
     intro: 'Fix sideways or upside-down scans and save the PDF with the correct orientation.',
     steps: ['Choose a PDF.', 'Pick the angle and, if needed, the pages.', 'Download the rotated PDF.'],
     faq: [
@@ -108,7 +108,7 @@ export const tools: Tool[] = [
   {
     slug: 'organize-pdf', name: 'Organize PDF Pages', category: 'pdf', short: 'PDF',
     title: 'Organize PDF: Reorder and Delete PDF Pages',
-    description: 'See page previews, move pages, delete pages you do not need and save a new PDF. Free, private, no sign-up.',
+    description: 'See page previews, move pages, delete pages you do not need and save a new PDF. Free, private, no sign-up. Works on phone and desktop.',
     intro: 'Rearrange pages and remove the ones you do not need, with a preview of every page.',
     steps: ['Choose a PDF and wait for the previews.', 'Move pages with the arrows or remove them.', 'Click Save new PDF.'],
     faq: [
@@ -193,7 +193,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'heic-to-jpg', name: 'HEIC to JPG', category: 'image', short: 'HEIC',
-    title: 'HEIC to JPG Converter: iPhone Photos to JPG, Free',
+    title: 'HEIC to JPG Converter: iPhone Photos to JPG',
     description: 'Convert iPhone HEIC and HEIF photos to JPG or PNG in your browser. Batch convert many photos at once. No upload, no sign-up.',
     intro: 'iPhones save photos as HEIC, which many websites and Windows apps cannot open. Convert them to JPG in seconds.',
     steps: ['Choose or drop your HEIC photos.', 'Pick JPG or PNG and the quality.', 'Download the photo or a ZIP of all photos.'],
@@ -230,7 +230,7 @@ export const tools: Tool[] = [
   {
     slug: 'jpg-to-png', name: 'JPG to PNG', category: 'image', short: 'PNG',
     title: 'JPG to PNG Converter: Convert JPG to PNG, Free',
-    description: 'Convert JPG photos to lossless PNG in your browser. Batch convert many images. Free, private, no sign-up.',
+    description: 'Convert JPG photos to lossless PNG in your browser. Batch convert many images. Free, private, no sign-up. Works on phone and desktop.',
     intro: 'Save JPG images as PNG for editing, design tools or upload forms that require PNG.',
     steps: ['Choose or drop your JPG images.', 'Adjust the options if needed.', 'Click Convert and download the PNG files.'],
     faq: [
@@ -242,7 +242,7 @@ export const tools: Tool[] = [
   {
     slug: 'webp-to-jpg', name: 'WebP to JPG', category: 'image', short: 'JPG',
     title: 'WebP to JPG Converter: Convert WebP to JPG, Free',
-    description: 'Convert WebP images to JPG in your browser so they open in any app. Batch convert, set quality. No upload, no sign-up.',
+    description: 'Convert WebP images to JPG in your browser so they open in any app. Batch convert, set quality. No upload, no sign-up. Works on phone and desktop.',
     intro: 'Open WebP images saved from websites in any program by converting them to JPG.',
     steps: ['Choose or drop your WebP images.', 'Adjust the options if needed.', 'Click Convert and download the JPG files.'],
     faq: [
@@ -254,7 +254,7 @@ export const tools: Tool[] = [
   {
     slug: 'webp-to-png', name: 'WebP to PNG', category: 'image', short: 'PNG',
     title: 'WebP to PNG Converter: Convert WebP to PNG, Free',
-    description: 'Convert WebP images to PNG in your browser and keep transparency. Batch convert many files. Free and private.',
+    description: 'Convert WebP images to PNG in your browser and keep transparency. Batch convert many files. Free and private. Works on phone and desktop.',
     intro: 'Turn WebP images into PNG files with transparency kept, for editing and design tools.',
     steps: ['Choose or drop your WebP images.', 'Adjust the options if needed.', 'Click Convert and download the PNG files.'],
     faq: [
@@ -265,7 +265,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'png-to-webp', name: 'PNG to WebP', category: 'image', short: 'WEBP',
-    title: 'PNG to WebP Converter: Smaller Images for the Web',
+    title: 'PNG to WebP Converter: Smaller Web Images',
     description: 'Convert PNG to WebP in your browser. Keep transparency with much smaller files for faster websites. Batch convert, no upload.',
     intro: 'WebP files are often 25 to 35 percent smaller than PNG or JPG, which speeds up web pages.',
     steps: ['Choose or drop your PNG images.', 'Adjust the options if needed.', 'Click Convert and download the WebP files.'],
@@ -316,7 +316,7 @@ export const tools: Tool[] = [
   {
     slug: 'url-encode-decode', name: 'URL Encode & Decode', category: 'developer', short: '%20',
     title: 'URL Encode and Decode Online, Free',
-    description: 'Percent-encode text for URLs and query strings, or decode encoded URLs back to readable text. Free and private.',
+    description: 'Percent-encode text for URLs and query strings, or decode encoded URLs back to readable text. Free and private. Works on phone and desktop.',
     intro: 'Encode special characters so they are safe in a URL or query parameter, or decode a percent-encoded link to read it.',
     steps: ['Paste text or an encoded URL.', 'Click Encode or Decode.', 'Copy the result.'],
     faq: [
@@ -328,7 +328,7 @@ export const tools: Tool[] = [
   {
     slug: 'yaml-to-json', name: 'YAML to JSON Converter', category: 'developer', short: 'YML',
     title: 'YAML to JSON Converter (and JSON to YAML)',
-    description: 'Convert YAML to JSON or JSON to YAML in your browser. Shows clear errors for bad indentation. Free, no sign-up.',
+    description: 'Convert YAML to JSON or JSON to YAML in your browser. Shows clear errors for bad indentation. Free, no sign-up. Works on phone and desktop.',
     intro: 'Convert config files between YAML and JSON. Useful for Kubernetes manifests, GitHub Actions and API specs.',
     steps: ['Paste YAML or JSON.', 'Choose the direction.', 'Copy or download the converted file.'],
     faq: [
@@ -340,7 +340,7 @@ export const tools: Tool[] = [
   {
     slug: 'uuid-generator', name: 'UUID Generator', category: 'developer', short: 'ID',
     title: 'UUID Generator (v4), Bulk and Free',
-    description: 'Generate random version 4 UUIDs, one or up to 1,000 at a time, using your browser\'s secure random generator.',
+    description: 'Generate random version 4 UUIDs, one or up to 1,000 at a time, using your browser\'s secure random generator. Works on phone and desktop.',
     intro: 'Create random v4 UUIDs for database keys, test data and API requests.',
     steps: ['Choose how many UUIDs you need.', 'Pick lowercase or uppercase.', 'Click Generate and copy the list.'],
     faq: [
@@ -352,7 +352,7 @@ export const tools: Tool[] = [
   {
     slug: 'hash-generator', name: 'Hash Generator (SHA-256)', category: 'developer', short: '#',
     title: 'SHA-256, SHA-1, SHA-384, SHA-512 Hash Generator',
-    description: 'Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text with the Web Crypto API. Runs in your browser.',
+    description: 'Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text with the Web Crypto API. Runs in your browser. Works on phone and desktop.',
     intro: 'Hash text to compare values or check integrity. All four SHA hashes are shown at once in hex.',
     steps: ['Type or paste text.', 'Hashes update as you type.', 'Copy the hash you need.'],
     faq: [
@@ -364,7 +364,7 @@ export const tools: Tool[] = [
   {
     slug: 'jwt-decoder', name: 'JWT Decoder', category: 'developer', short: 'JWT',
     title: 'JWT Decoder, Read Token Header and Payload',
-    description: 'Decode a JSON Web Token to read its header, payload and expiry time. The token never leaves your browser.',
+    description: 'Decode a JSON Web Token to read its header, payload and expiry time. The token never leaves your browser. Works on phone and desktop.',
     intro: 'Paste a JWT to see its header and claims, plus the issued-at and expiry times in your local time.',
     steps: ['Paste the token.', 'Read the decoded header and payload.', 'Check the expiry status.'],
     faq: [
@@ -378,7 +378,7 @@ export const tools: Tool[] = [
   {
     slug: 'word-counter', name: 'Word Counter', category: 'text', short: 'Aa',
     title: 'Word Counter: Words, Characters, Reading Time',
-    description: 'Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Free and private.',
+    description: 'Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Free and private. Works on phone and desktop.',
     intro: 'Check length for essays, posts and meta descriptions. Counts update live as you type.',
     steps: ['Type or paste your text.', 'Read the counts above the box.', 'Edit until you hit your target length.'],
     faq: [
@@ -390,7 +390,7 @@ export const tools: Tool[] = [
   {
     slug: 'case-converter', name: 'Case Converter', category: 'text', short: 'aA',
     title: 'Case Converter: UPPER, lower, Title, Sentence',
-    description: 'Change text to uppercase, lowercase, title case, sentence case, camelCase, snake_case or kebab-case in one click.',
+    description: 'Change text to uppercase, lowercase, title case, sentence case, camelCase, snake_case or kebab-case in one click. Works on phone and desktop.',
     intro: 'Fix text typed with caps lock, format headings, or convert names for code.',
     steps: ['Paste your text.', 'Click the case you want.', 'Copy the result.'],
     faq: [
@@ -402,7 +402,7 @@ export const tools: Tool[] = [
   {
     slug: 'text-cleaner', name: 'Remove Extra Spaces & Line Breaks', category: 'text', short: '¶',
     title: 'Remove Extra Spaces and Line Breaks from Text',
-    description: 'Clean pasted text: remove extra spaces, line breaks, empty lines and tabs. Useful for PDF and email copy. Free.',
+    description: 'Clean pasted text: remove extra spaces, line breaks, empty lines and tabs. Useful for PDF and email copy. Free. Works on phone and desktop.',
     intro: 'Text copied from PDFs and emails often has broken lines and double spaces. Pick what to remove and clean it in one step.',
     steps: ['Paste the text.', 'Tick the clean-up options.', 'Click Clean and copy the result.'],
     faq: [
@@ -441,7 +441,7 @@ export const tools: Tool[] = [
   // SEO
   {
     slug: 'meta-tag-generator', name: 'Meta Tag Generator', category: 'seo', short: 'META',
-    title: 'Meta Tag Generator: Title, Description, Open Graph',
+    title: 'Meta Tag Generator: Title, Description, OG Tags',
     description: 'Generate title, meta description, canonical, Open Graph and Twitter card tags with length checks. Copy the HTML for your page head.',
     intro: 'Fill in your page details and copy ready-to-paste HTML for the <head> of your page.',
     steps: ['Enter the page title, description and URL.', 'Add an image URL for social previews.', 'Copy the generated tags into your page head.'],
@@ -466,7 +466,7 @@ export const tools: Tool[] = [
   {
     slug: 'slug-generator', name: 'URL Slug Generator', category: 'seo', short: '/a-b',
     title: 'URL Slug Generator: SEO-Friendly Permalinks',
-    description: 'Turn a title into a clean, lowercase URL slug. Removes accents, symbols and stop words. Free and instant.',
+    description: 'Turn a title into a clean, lowercase URL slug. Removes accents, symbols and stop words. Free and instant. Works on phone and desktop.',
     intro: 'Create short, readable URLs from page titles and product names.',
     steps: ['Type or paste a title.', 'Choose the separator and stop-word option.', 'Copy the slug.'],
     faq: [
@@ -478,7 +478,7 @@ export const tools: Tool[] = [
   {
     slug: 'serp-snippet-preview', name: 'SERP Snippet Preview', category: 'seo', short: 'G',
     title: 'Google SERP Snippet Preview Tool',
-    description: 'Preview how your title and meta description may look in Google results on desktop and mobile, with pixel-width checks.',
+    description: 'Preview how your title and meta description may look in Google results on desktop and mobile, with pixel-width checks. Works on phone and desktop.',
     intro: 'See an approximate search result for your page and catch titles and descriptions that will be cut off.',
     steps: ['Enter the URL, title and description.', 'Check the preview and the width bars.', 'Shorten text that runs over the limit.'],
     faq: [
@@ -490,7 +490,7 @@ export const tools: Tool[] = [
   {
     slug: 'utm-builder', name: 'UTM Link Builder', category: 'seo', short: 'UTM',
     title: 'UTM Builder: Campaign URL Generator for GA4',
-    description: 'Add utm_source, utm_medium, utm_campaign, utm_term and utm_content to any URL for tracking in Google Analytics 4.',
+    description: 'Add utm_source, utm_medium, utm_campaign, utm_term and utm_content to any URL for tracking in Google Analytics 4. Works on phone and desktop.',
     intro: 'Build tagged links for ads, emails and social posts so each visit shows its source in Analytics.',
     steps: ['Enter your page URL.', 'Fill in source, medium and campaign.', 'Copy the tagged link.'],
     faq: [
@@ -502,7 +502,7 @@ export const tools: Tool[] = [
   {
     slug: 'keyword-density-checker', name: 'Keyword Density Checker', category: 'seo', short: 'KW',
     title: 'Keyword Density Checker: Top Words and Phrases',
-    description: 'Find the most used words and two- and three-word phrases in your text, with counts and density percentages.',
+    description: 'Find the most used words and two- and three-word phrases in your text, with counts and density percentages. Works on phone and desktop.',
     intro: 'Check whether a page repeats a phrase too often or barely mentions its main topic.',
     steps: ['Paste your page text.', 'Choose single words or phrases.', 'Review the top terms and their density.'],
     faq: [
@@ -516,7 +516,7 @@ export const tools: Tool[] = [
   {
     slug: 'celsius-to-fahrenheit', name: 'Celsius to Fahrenheit Converter', category: 'converters', short: '°F',
     title: 'Celsius to Fahrenheit (°C to °F) Converter',
-    description: 'Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly, with the formula and a quick reference table.',
+    description: 'Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly, with the formula and a quick reference table. Works on phone and desktop.',
     intro: 'Type a temperature in either box and the other updates. Kelvin is shown too.',
     steps: ['Enter a value in °C or °F.', 'Read the converted value.', 'Use the table for common temperatures.'],
     faq: [
@@ -530,7 +530,7 @@ export const tools: Tool[] = [
   {
     slug: 'percentage-calculator', name: 'Percentage Calculator', category: 'calculators', short: '%',
     title: 'Percentage Calculator: % of, % Change, % Ratio',
-    description: 'Work out X% of a number, what percent one number is of another, and percentage increase or decrease. Free.',
+    description: 'Work out X% of a number, what percent one number is of another, and percentage increase or decrease. Free. Works on phone and desktop.',
     intro: 'Three common percentage questions in one place, each with the formula shown.',
     steps: ['Pick the calculation.', 'Enter the two numbers.', 'Read the answer and the formula.'],
     faq: [
@@ -542,7 +542,7 @@ export const tools: Tool[] = [
   {
     slug: 'margin-calculator', name: 'Margin Calculator', category: 'calculators', short: '$%',
     title: 'Profit Margin Calculator: Margin, Markup, Price',
-    description: 'Calculate profit margin, markup and selling price from cost and price, or find the price for a target margin.',
+    description: 'Calculate profit margin, markup and selling price from cost and price, or find the price for a target margin. Works on phone and desktop.',
     intro: 'Enter your cost and selling price to see profit, margin and markup, or set a target margin to get the price.',
     steps: ['Enter the cost.', 'Enter the price or a target margin.', 'Read profit, margin and markup.'],
     faq: [
@@ -553,7 +553,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'salary-to-hourly-calculator', name: 'Salary to Hourly Calculator', category: 'calculators', short: '/hr',
-    title: 'Salary to Hourly Calculator (and Hourly to Salary)',
+    title: 'Salary to Hourly Calculator and Hourly to Salary',
     description: 'Convert annual salary to hourly, daily, weekly and monthly pay, or hourly wage to yearly salary, using your own hours and weeks.',
     intro: 'Convert pay between yearly, monthly, weekly, daily and hourly figures. Results are before tax.',
     steps: ['Enter the pay amount and its period.', 'Set hours per week and weeks per year.', 'Read the converted pay table.'],

@@ -2,7 +2,7 @@
 import Prose from '../layouts/Prose.astro';
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL;
 ---
-<Prose title="Contact ToolHatch" description="Report a bug, suggest a tool or contact the team behind ToolHatch.">
+<Prose title="Contact ToolHatch" description="Report a bug, suggest a new tool or reach the 911 Makers team behind ToolHatch. We read every message about broken tools and missing features.">
   <p>Found a bug, need a tool we do not have, or have a business question? Contact the 911 Makers team.</p>
   {email
     ? <p>Email: <a href={`mailto:${email}`}>{email}</a></p>

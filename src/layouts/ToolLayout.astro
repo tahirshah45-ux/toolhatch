@@ -18,7 +18,9 @@ const schema = [
     name: tool.name, description: tool.description, url,
     applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    publisher: { '@type': 'Organization', name: '911 Makers', url: 'https://911makers.com' },
+    publisher: { '@id': new URL('/', Astro.site).toString() + '#organization' },
+    dateModified: (import.meta.env.BUILD_DATE as string) || new Date().toISOString().slice(0, 10),
+    isAccessibleForFree: true,
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
