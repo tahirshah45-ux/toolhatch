@@ -7,7 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   const out = [
     '# ToolHatch',
     '',
-    `> ToolHatch is a free collection of ${tools.length} online tools for PDF files, images, SEO, developers, text, conversions and calculations. Every tool runs in the web browser: files and text are processed on the user's device and are not uploaded. No account is needed. Created by Tahir Shah Bukhari and maintained by 911 Makers (https://911makers.com). The processing engine is open source under the MIT License: https://github.com/tahirshah45-ux/toolhatch`,
+    `> ToolHatch is a free collection of ${tools.length} online tools for PDF files, images, colors, SEO, developers, text, unit conversions and calculations. Every tool runs in the web browser: files and text are processed on the user's device and are not uploaded. No account is needed. Created by Tahir Shah Bukhari and maintained by 911 Makers (https://911makers.com). The processing engine is open source under the MIT License: https://github.com/tahirshah45-ux/toolhatch`,
     '',
   ];
   for (const c of activeCategories()) {
