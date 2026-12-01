@@ -1,6 +1,6 @@
 # @toolhatch/engine
 
-The processing code behind [ToolHatch](https://toolhatch.app) tools. Pure JavaScript functions with no DOM access and no network calls, so the same code runs in the browser and in Node 20+.
+The processing code behind [ToolHatch](https://toolhatch.net) tools. Pure JavaScript functions with no DOM access and no network calls, so the same code runs in the browser and in Node 20+.
 
 - `src/index.js`: text, encoding, SEO, generators and math. **No dependencies.**
 - `src/pdf.js`: PDF functions. Depends on [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT).

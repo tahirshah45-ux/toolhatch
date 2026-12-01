@@ -31,7 +31,7 @@
     "tesseract.js": "^7.0.0"
   },
   "description": "Free online tools that run in your browser. Open-source engine, no sign-up, nothing uploaded.",
-  "homepage": "https://toolhatch.app",
+  "homepage": "https://toolhatch.net",
   "repository": {
     "type": "git",
     "url": "https://github.com/tahirshah45-ux/toolhatch.git"

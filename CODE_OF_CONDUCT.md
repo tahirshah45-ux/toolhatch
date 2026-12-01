@@ -25,7 +25,7 @@ This code applies in all project spaces (issues, pull requests, discussions) and
 
 ## Enforcement
 
-Report problems to the maintainers privately through the contact page at https://toolhatch.app/contact/ or through [911 Makers](https://911makers.com). All reports are reviewed promptly and kept confidential.
+Report problems to the maintainers privately through the contact page at https://toolhatch.net/contact/ or through [911 Makers](https://911makers.com). All reports are reviewed promptly and kept confidential.
 
 Maintainers may remove comments, commits or other contributions that break this code, and may warn, temporarily ban or permanently ban a contributor.
 

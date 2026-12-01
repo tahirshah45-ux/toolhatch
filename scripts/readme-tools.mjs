@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tools, categories } from '../src/data/tools.ts';
 
-const site = 'https://toolhatch.app';
+const site = 'https://toolhatch.net';
 const rows = [];
 for (const c of categories) {
   const list = tools.filter((t) => t.category === c.id);

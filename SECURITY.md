@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the live site (https://toolhatch.app) and the `main` branch receive security fixes.
+Only the live site (https://toolhatch.net) and the `main` branch receive security fixes.
 
 ## Reporting a vulnerability
 
