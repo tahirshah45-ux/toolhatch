@@ -6,7 +6,7 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/write-headers.mjs",
     "preview": "astro preview",
     "check:tools": "node scripts/check-tools.mjs && node scripts/check-pdf.mjs && node scripts/check-image.mjs && node scripts/check-phase2.mjs",
     "readme:tools": "node scripts/readme-tools.mjs",
