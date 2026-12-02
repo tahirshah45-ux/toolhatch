@@ -3,7 +3,6 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -50,8 +49,8 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://toolhatch.net/:path*",
+      "source": "/(.*)",
+      "destination": "https://toolhatch.net/$1",
       "permanent": true
     }
   ]
