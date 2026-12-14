@@ -7,6 +7,16 @@ export interface Update { date: string; title: string; items: string[] }
 export const updates: Update[] = [
   {
     date: '2026-12-14',
+    title: 'Update dates, this page and clearer category pages',
+    items: [
+      'Every tool page now shows the date it was last updated, taken from its change history.',
+      'Started this What\'s new page, linked in the footer.',
+      'Category pages and the All tools page now explain what the tools in them do, and the About page explains how the tools work and are tested.',
+      'The Privacy page now describes the cookie-free visit counts from Cloudflare Web Analytics.',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: 'Guides on every tool page',
     items: [
       'Added a guide to the 48 tool pages that did not have one yet, so all 58 tools now have one.',
