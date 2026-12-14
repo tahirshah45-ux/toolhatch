@@ -16,13 +16,12 @@ Numbers this week:
 - Last site update: 2026-12-14 (guides on all 58 tool pages).
 
 Done:
-- Guides on the 48 tool pages that had none, so all 58 tool pages have one (PR #4, merged and live 2026-12-14).
-
-In review:
-- PR #5: What's new page, real "Last updated" dates, category intros, About page, two shorter titles, Cloudflare Web Analytics allowed in the CSP.
+- Guides on the 48 tool pages that had none, so all 58 tool pages have one (PR #4, merged 2026-12-14).
+- What's new page, real "Last updated" dates, category intros, About page, two shorter titles, Cloudflare Web Analytics allowed in the CSP (PR #5, merged 2026-12-14).
+- Font package patch updates (PRs #6 to #9, merged 2026-12-14).
+- SEOHatch field notes: no 100/100 while a check fails, Cloudflare email links, CSP check (SeoHatch PR #3, merged 2026-12-14).
 
 Next:
-- Founder: review and merge PR #5.
 - Founder: add toolhatch.net in Bing Webmaster Tools (import from Search Console) and submit `https://toolhatch.net/sitemap-index.xml`.
 - Build Tip Calculator and Time Zone Converter (Phase 2, Batch B).
 
@@ -42,11 +41,11 @@ Phase 1 shipped 43 tools against the 45 planned.
 ### Batch A (Done, 2026-12-01)
 - [x] 15 tools: 6 unit converters (kg/lbs, cm/in, mm/in, km/mi, ft/m, L/gal), age, days between dates, loan, discount, HEX/RGB/HSL converter, contrast checker, palette generator, image color picker, signature generator.
 
-### Content pass (Done and in review, 2026-12-14)
+### Content pass (Done, 2026-12-14)
 - [x] Guides on every tool page (PR #4).
-- [ ] What's new page, "Last updated" dates, category intros, About page (PR #5, in review).
+- [x] What's new page, "Last updated" dates, category intros, About page (PR #5, 2026-12-14).
 
-### Batch B: Founder-approved tools (Approved, 2026-12-14)
+### Batch B: Founder-approved tools (Approved, 2026-12-14; Percentage Calculator swapped for Profit Margin and Markup, 2026-12-14)
 Build in this order, 2 or 3 a week. Each one ships with its registry entry, a guide, engine tests, a What's new entry and a real `updated` date, and passes `npm run check:tools`, `npm run build` and a browser check at 1440 px and 390 px with no console or CSP errors.
 
 | # | Tool | Planned week | Notes |
@@ -54,8 +53,8 @@ Build in this order, 2 or 3 a week. Each one ships with its registry entry, a gu
 | 1 | Tip Calculator | 2026-12-14 | Bill, tip percent, split between people, round up. Calculator layout already exists. |
 | 2 | Time Zone Converter | 2026-12-14 | Uses the browser's built-in time zone data (`Intl`), so no server and no data file to maintain. Must handle daylight saving dates correctly; tests cover a DST change. |
 | 3 | Invoice Generator | 2026-12-21 | Fill in seller, client, items and tax, download a PDF made in the browser with pdf-lib (already a dependency). Nothing stored. |
-| 4 | US Sales Tax Calculator | 2026-12-21 | Needs a dated source for state base rates. Local city and county rates vary, so the page says the result uses the state base rate unless the user enters their local rate. **Founder to confirm** the source before build. |
-| 5 | Percentage Calculator | 2026-12-28 | **Founder to confirm:** a Percentage Calculator is already live at `/percentage-calculator/` (X% of Y, X is what % of Y, percent change). Is this a new mode (for example reverse percentage or percentage points), or a different tool? |
+| 4 | US Sales Tax Calculator | 2026-12-21 | Base rate for each state comes from that state's own revenue department page, and the page shows the date each rate was checked. Local city and county rates are not included unless the user enters one, and the page says so. |
+| 5 | Profit Margin and Markup Calculator | 2026-12-28 | Cost and price in, margin and markup out, or work back to a price from a target margin or markup. Shows why a 50% markup is only a 33% margin. Replaces the Percentage Calculator, which is already live at `/percentage-calculator/`. |
 | 6 | Business Days Calculator | 2026-12-28 | Working days between two dates, or a date N working days away, excluding weekends and, optionally, US federal holidays computed by rule. Builds on the Days Between Dates engine. |
 
 ### Batch B: remaining candidates (Proposed, need Founder approval)
@@ -74,7 +73,7 @@ Status: AdSense turned toolhatch.net down for "Low-value content" on 2026-12-13.
 
 Steps, in order:
 1. [x] Guides on every tool page (PR #4, 2026-12-14).
-2. [ ] What's new page, real "Last updated" dates, category intros, About page (PR #5).
+2. [x] What's new page, real "Last updated" dates, category intros, About page (PR #5, 2026-12-14).
 3. [ ] **Founder:** Bing Webmaster Tools set up and sitemap submitted.
 4. [ ] Keep shipping: 2 or 3 Batch B tools a week, each listed on What's new with its date.
 5. [ ] SEOHatch crawl of toolhatch.net every Monday: no blockers, no console or CSP errors.
