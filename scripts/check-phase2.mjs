@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as U from '../engine/src/units.js';
 import * as C from '../engine/src/color.js';
 import * as D from '../engine/src/dates.js';
+import * as T from '../engine/src/timezone.js';
 const t = (name, fn) => { try { fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); process.exitCode = 1; } };
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} != ${b}`);
 t('units', () => {
@@ -47,4 +48,29 @@ t('loan + discount', () => {
   near(D.loanPayment(1200, 0, 12).payment, 100);
   const rows = D.amortizationByYear(10000, 5, 24); assert.equal(rows.length, 2); near(rows[1].balance, 0, 1e-6);
   const dc = D.discount(100, 20, 10, 8); near(dc.sale, 72); near(dc.effectivePct, 28); near(dc.total, 77.76);
+});
+t('tip', () => {
+  const a = D.tip(84.5, 20, 3); near(a.tip, 16.9); near(a.total, 101.4); near(a.perPerson, 33.8);
+  const b = D.tip(84.5, 20, 3, { roundUp: true }); assert.equal(b.perPerson, 34); near(b.total, 102); near(b.tip, 17.5); near(b.effectivePct, 20.7101, 1e-3);
+  const c = D.tip(108, 18, 1, { tax: 8 }); near(c.tip, 18); near(c.total, 126);
+  near(D.tip(50, 0, 2).perPerson, 25);
+  assert.throws(() => D.tip(0, 20)); assert.throws(() => D.tip(50, 20, 1.5)); assert.throws(() => D.tip(50, 20, 1, { tax: 60 }));
+});
+t('time zones', () => {
+  const r = (d, tm, f, z) => T.convertTime(d, tm, f, [z]);
+  const s = r('2026-07-01', '09:00', 'America/New_York', 'Asia/Karachi');
+  assert.equal(s.results[0].time, '18:00'); assert.equal(s.from.offsetLabel, 'UTC-04:00'); assert.equal(s.results[0].diffMinutes, 540);
+  assert.equal(r('2026-01-15', '09:00', 'America/New_York', 'Asia/Karachi').results[0].time, '19:00');
+  assert.equal(r('2026-03-20', '09:00', 'America/New_York', 'Europe/London').results[0].time, '13:00'); // US already on DST, UK not yet
+  assert.equal(r('2026-07-01', '09:00', 'America/New_York', 'Asia/Kathmandu').results[0].time, '18:45');
+  const nz = r('2026-12-14', '23:30', 'Asia/Karachi', 'Pacific/Auckland').results[0];
+  assert.equal(nz.date, '2026-12-15'); assert.equal(nz.dayShift, 1);
+  const gap = r('2026-03-08', '02:30', 'America/New_York', 'UTC');
+  assert.equal(gap.gap, true); assert.equal(gap.from.time, '03:30'); assert.equal(gap.results[0].time, '07:30');
+  const amb = r('2026-11-01', '01:30', 'America/New_York', 'UTC');
+  assert.equal(amb.ambiguous, true); assert.equal(amb.results[0].time, '05:30');
+  assert.equal(r('2026-10-25', '01:30', 'Europe/London', 'UTC').ambiguous, true);
+  assert.equal(r('2026-10-25', '02:30', 'Europe/London', 'UTC').results[0].time, '02:30');
+  assert.throws(() => T.zonedToUtc('2026-02-30', '09:00', 'UTC')); assert.throws(() => T.zonedToUtc('2026-02-10', '09:00', 'Mars/Base'));
+  assert.ok(T.listZones().includes('Asia/Karachi'));
 });

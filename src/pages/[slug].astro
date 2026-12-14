@@ -49,6 +49,8 @@ import TemperatureConverter from '../tools/TemperatureConverter.astro';
 import PercentageCalculator from '../tools/PercentageCalculator.astro';
 import MarginCalculator from '../tools/MarginCalculator.astro';
 import SalaryHourly from '../tools/SalaryHourly.astro';
+import TipCalculator from '../tools/TipCalculator.astro';
+import TimeZoneConverter from '../tools/TimeZoneConverter.astro';
 
 const ui: Record<string, any> = {
   'kg-to-lbs': [UnitConverter, { pair: 'kg-lb' }], 'cm-to-inches': [UnitConverter, { pair: 'cm-in' }], 'mm-to-inches': [UnitConverter, { pair: 'mm-in' }],
@@ -71,6 +73,7 @@ const ui: Record<string, any> = {
   'serp-snippet-preview': SerpPreview, 'utm-builder': UtmBuilder, 'keyword-density-checker': KeywordDensity,
   'celsius-to-fahrenheit': TemperatureConverter, 'percentage-calculator': PercentageCalculator,
   'margin-calculator': MarginCalculator, 'salary-to-hourly-calculator': SalaryHourly,
+  'tip-calculator': TipCalculator, 'time-zone-converter': TimeZoneConverter,
 };
 
 export function getStaticPaths() {

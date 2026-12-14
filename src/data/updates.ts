@@ -7,6 +7,14 @@ export interface Update { date: string; title: string; items: string[] }
 export const updates: Update[] = [
   {
     date: '2026-12-14',
+    title: 'Tip Calculator and Time Zone Converter',
+    items: [
+      'Tip Calculator: works out the tip and each person\'s share, can tip on the amount before tax, and can round each share up to the dollar.',
+      'Time Zone Converter: converts a date and time between cities, with daylight saving worked out for the exact day, and compares several cities at once.',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: 'Update dates, this page and clearer category pages',
     items: [
       'Every tool page now shows the date it was last updated, taken from its change history.',

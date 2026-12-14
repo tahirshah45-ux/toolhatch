@@ -5,6 +5,8 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 ## [Unreleased]
 
 ### Added
+- Tip Calculator (`/tip-calculator/`): tip and per-person share, tip on the amount before tax, round each share up to the dollar. Engine `tip()` in `engine/src/dates.js`.
+- Time Zone Converter (`/time-zone-converter/`): converts a date and time between zones with the browser's own time zone rules, flags skipped and repeated times on daylight saving days, compares several zones at once. Engine in `engine/src/timezone.js`.
 - "What's new" page (`/whats-new/`) listing every update with its date, linked in the footer. Entries live in `src/data/updates.ts`.
 - "Last updated" date on every tool page, from a new `updated` field in the registry. Dates were taken from git history. The same date now feeds `dateModified` in the page schema and the sitemap `lastmod`, instead of the build date.
 - Introductions on the 9 category pages and the All tools page.
