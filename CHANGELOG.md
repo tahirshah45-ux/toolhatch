@@ -4,6 +4,9 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+- Guides and extra FAQs on the remaining 48 tool pages, so every tool page now has a guide in `src/data/guides.ts`.
+
 ## [0.4.0] - 2026-12-01
 
 ### Added
