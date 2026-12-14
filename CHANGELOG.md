@@ -5,6 +5,18 @@ All notable changes to ToolHatch are recorded here. The format follows [Keep a C
 ## [Unreleased]
 
 ### Added
+- "What's new" page (`/whats-new/`) listing every update with its date, linked in the footer. Entries live in `src/data/updates.ts`.
+- "Last updated" date on every tool page, from a new `updated` field in the registry. Dates were taken from git history. The same date now feeds `dateModified` in the page schema and the sitemap `lastmod`, instead of the build date.
+- Introductions on the 9 category pages and the All tools page.
+- `scripts/check-content.mjs` (part of `npm run check:tools`): every tool has a real, non-future `updated` date and a guide, titles fit in 60 characters, and What's new dates are valid and newest first.
+
+### Changed
+- About page: how the tools work, how they are tested, how pages are written, and the latest update.
+- Shorter titles for Color Palette Generator and Image Color Picker, so both fit in 60 characters.
+- Content Security Policy allows Cloudflare Web Analytics (`static.cloudflareinsights.com` for the script, `cloudflareinsights.com` for the beacon). Privacy page describes it.
+- Proposed the next 6 tools in `docs/ROADMAP.md`.
+
+### Added
 - Guides and extra FAQs on the remaining 48 tool pages, so every tool page now has a guide in `src/data/guides.ts`.
 
 ## [0.4.0] - 2026-12-01
