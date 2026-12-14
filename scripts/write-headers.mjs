@@ -8,13 +8,17 @@ const adsense = /^ca-pub-\d{10,20}$/.test((env.PUBLIC_ADSENSE_CLIENT || '').trim
 const adsterraHost = (env.PUBLIC_ADSTERRA_HOST || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
 const adsterra = env.PUBLIC_AD_PROVIDER === 'adsterra' && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(adsterraHost);
 
+// Cloudflare Web Analytics: Cloudflare injects its beacon script on toolhatch.net and it sends
+// page-view timing to cloudflareinsights.com. It sets no cookies. Listed so the CSP does not block it.
+const cfAnalytics = { script: 'https://static.cloudflareinsights.com', connect: 'https://cloudflareinsights.com' };
+
 const src = {
   'default-src': ["'self'"],
-  'script-src': ["'self'", "'wasm-unsafe-eval'"],
+  'script-src': ["'self'", "'wasm-unsafe-eval'", cfAnalytics.script],
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': ["'self'", 'data:', 'blob:'],
   'font-src': ["'self'"],
-  'connect-src': ["'self'"],
+  'connect-src': ["'self'", cfAnalytics.connect],
   'worker-src': ["'self'", 'blob:'],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],
