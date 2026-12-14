@@ -20,27 +20,37 @@
 <style>
   .tz-row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
   .tz-row .field { flex: 1 1 140px; }
-  .tz-row select { flex: 1 1 180px; min-width: 0; }
+  .tz-row select { flex: 1 1 180px; min-width: 0; width: auto; }
+  input[type="date"], input[type="time"] {
+    font: inherit; font-size: 16px; color: var(--th-ink); background: var(--th-white);
+    border: 1px solid var(--th-line-strong); border-radius: var(--th-radius-sm); padding: 10px 12px; width: 100%; min-height: 44px;
+  }
   .tz-src { margin: 0; color: var(--th-slate); }
   .tz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .tz-list li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--th-paper); border-radius: 14px; }
-  .tz-list .tz-time { font-family: var(--th-font-display); font-size: 26px; font-weight: 800; min-width: 92px; }
-  .tz-list .tz-meta { flex: 1; min-width: 0; }
-  .tz-list .tz-name { font-weight: 600; overflow-wrap: anywhere; }
-  .tz-list .tz-sub { font-size: 14px; color: var(--th-slate); }
-  .tz-list button { background: var(--th-white); color: var(--th-ink); border: 1px solid var(--th-ink); border-radius: 10px; min-height: 44px; min-width: 44px; cursor: pointer; font: inherit; }
+  /* Rows are built in the script, so these rules are global but limited to the list. */
+  .tz-list :global(li) { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--th-paper); border-radius: 14px; }
+  .tz-list :global(.tz-time) { font-family: var(--th-font-display); font-size: 26px; font-weight: 800; min-width: 84px; }
+  .tz-list :global(.tz-meta) { flex: 1; min-width: 0; }
+  .tz-list :global(.tz-name) { font-weight: 600; overflow-wrap: anywhere; }
+  .tz-list :global(.tz-sub) { font-size: 14px; color: var(--th-slate); }
+  .tz-list :global(button) { flex: none; background: var(--th-white); color: var(--th-ink); border: 1px solid var(--th-line-strong); border-radius: 10px; min-height: 44px; min-width: 44px; cursor: pointer; font: inherit; }
 </style>
 <script>
   import { convertTime, inZone, listZones, offsetMinutes, offsetLabel, isValidZone } from '../../engine/src/timezone.js';
   import { $, setStatus } from './_ui.js';
 
-  const zones: string[] = listZones().includes('UTC') ? listZones() : ['UTC', ...listZones()];
-  const nice = (z: string) => {
-    if (z === 'UTC') return 'UTC';
-    const parts = z.split('/'); const city = parts[parts.length - 1].replace(/_/g, ' ');
-    return parts.length > 1 ? `${city} (${parts[0].replace(/_/g, ' ')})` : city;
+  // Some browsers list older names for a few zones. Show the current city name instead.
+  const renamed: Record<string, string> = {
+    Calcutta: 'Kolkata', Katmandu: 'Kathmandu', Kiev: 'Kyiv', Saigon: 'Ho Chi Minh City', Rangoon: 'Yangon', Asmera: 'Asmara',
+    Godthab: 'Nuuk', Faeroe: 'Faroe Islands', Ponape: 'Pohnpei', Truk: 'Chuuk', Enderbury: 'Kanton', Coral_Harbour: 'Atikokan',
   };
   const deviceZone = (() => { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; return z && isValidZone(z) ? z : 'UTC'; })();
+  const zones: string[] = [...new Set(['UTC', deviceZone, ...listZones()])];
+  const nice = (z: string) => {
+    if (z === 'UTC') return 'UTC';
+    const parts = z.split('/'); const last = parts[parts.length - 1]; const city = (renamed[last] || last).replace(/_/g, ' ');
+    return parts.length > 1 ? `${city} (${parts[0].replace(/_/g, ' ')})` : city;
+  };
   const fill = (sel: HTMLSelectElement, selected?: string) => {
     const now = Date.now();
     const opts = zones.map((z) => ({ z, label: `${nice(z)}, ${offsetLabel(offsetMinutes(z, now))}` })).sort((a, b) => a.label.localeCompare(b.label));
