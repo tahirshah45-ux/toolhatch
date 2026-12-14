@@ -8,6 +8,48 @@ export interface Guide {
 }
 
 export const guides: Record<string, Guide> = {
+  'tip-calculator': {
+    sections: [
+      { h: "A worked example", p: [
+        "Three friends share a bill of $84.50 and leave a 20% tip. The tip is $16.90, the total is $101.40, and each person pays $33.80. Tick Round each share up and everyone pays $34.00 instead. The total becomes $102.00, so the tip grows to $17.50, which is about 20.7% of the bill.",
+      ] },
+      { h: "Tipping on the amount before tax", p: [
+        "A receipt usually shows the food and drink, then the sales tax, then the total. Some people prefer to tip only on the food and drink. Enter the tax from the receipt in the Tax box and the tip is worked out on the bill minus that tax. For a $108.00 bill that includes $8.00 of tax, an 18% tip is $18.00 instead of $19.44, and the total comes to $126.00.",
+      ] },
+      { h: "Splitting the bill fairly", p: [
+        "Each share is the bill plus the tip, divided by the number of people and rounded to the cent. Because of that rounding, the shares can add up to a cent more or less than the total, and the page tells you when that happens. Rounding every share up to the next dollar removes the loose change and gives the server a little more.",
+        "If people ordered very different amounts, split the items first and run the calculator once for each person with their own subtotal.",
+      ] },
+      { h: "How much to tip", p: [
+        "Tipping customs depend on the country, the city and the kind of service, and some bills already include a service charge. Check the receipt for a line such as service charge or gratuity before adding a tip, so you do not tip twice. The 15, 18, 20 and 25 percent buttons are shortcuts, not a recommendation.",
+      ] },
+    ],
+    faq: [
+      { q: "How do I work out a 20% tip in my head?", a: "Move the decimal point one place left to get 10%, then double it. On $84.50, 10% is $8.45, so 20% is $16.90." },
+      { q: "Is my bill sent anywhere?", a: "No. The math runs in your browser and nothing you type is stored or sent." },
+    ],
+  },
+  'time-zone-converter': {
+    sections: [
+      { h: "Daylight saving is worked out for the exact day", p: [
+        "Offsets between cities change during the year, and not on the same days. In 2026 the United States moves its clocks forward on March 8 and the United Kingdom on March 29. So 9:00 AM in New York on March 20 is 1:00 PM in London, but on July 1 it is 2:00 PM. The converter uses the date you enter, so the answer is right for that day, not just for today.",
+      ] },
+      { h: "Times that do not exist or happen twice", p: [
+        "On the morning the clocks move forward, one hour is skipped. In New York on March 8, 2026, the clocks go from 2:00 AM straight to 3:00 AM, so 2:30 AM never happens there. If you enter it, the page tells you and shows the time it lands on, 3:30 AM.",
+        "When the clocks go back, one hour happens twice. In New York, 1:30 AM on November 1, 2026 occurs first on daylight time and again an hour later on standard time. The page shows the first one and says so.",
+      ] },
+      { h: "Half-hour and quarter-hour offsets", p: [
+        "Not every zone is a whole number of hours from UTC. When it is 9:00 AM in New York on July 1, 2026, it is 6:00 PM in Karachi, 6:30 PM in Kolkata and 6:45 PM in Kathmandu. Each result shows its offset from UTC and how far it is ahead of or behind the time you started from.",
+      ] },
+      { h: "Planning a meeting across cities", p: [
+        "Set the date and the time you have in mind, then add every city that will join. A result marked Next day or Previous day falls on another calendar date for that person, which is easy to miss when the zones are far apart.",
+      ] },
+    ],
+    faq: [
+      { q: "Where do the time zone rules come from?", a: "From the time zone database built into your browser, the same rules your device uses for its own clock. They are updated when your browser or system updates." },
+      { q: "What is UTC?", a: "Coordinated Universal Time, the reference every zone is measured from. It does not change for daylight saving, so it is a safe zone to agree on for logs and deadlines." },
+    ],
+  },
   'compress-pdf': {
     sections: [
       { h: 'Compress a PDF without uploading it', p: [

@@ -39,11 +39,11 @@ export const categoryIntros: Record<CategoryId, string[]> = {
     'Nothing you create is stored. It exists only on your screen until you copy or download it.',
   ],
   converters: [
-    'Convert weight, length, distance, volume and temperature between metric and US units: kilograms and pounds, centimeters and inches, millimeters and inches, kilometers and miles, feet and meters, liters and US gallons, and Celsius and Fahrenheit.',
+    'Convert weight, length, distance, volume and temperature between metric and US units: kilograms and pounds, centimeters and inches, millimeters and inches, kilometers and miles, feet and meters, liters and US gallons, and Celsius and Fahrenheit. The time zone converter turns a date and time in one city into the matching time in others, with daylight saving worked out for that day.',
     'Each converter works in both directions, uses the exact defined factor, and shows a reference table of common values. Pages explain the formula and the cases that catch people out, such as the difference between US and UK gallons.',
   ],
   calculators: [
-    'Work out percentages, profit margin and markup, sale prices with stacked discounts and sales tax, loan payments with a yearly amortization table, exact age, the days between two dates, and pay converted between hourly and yearly figures.',
+    'Work out percentages, profit margin and markup, tips and split bills, sale prices with stacked discounts and sales tax, loan payments with a yearly amortization table, exact age, the days between two dates, and pay converted between hourly and yearly figures.',
     'Every calculator shows the formula it uses and a worked example, so you can check the answer yourself. Results are estimates for general information and are not financial, tax or legal advice.',
   ],
 };

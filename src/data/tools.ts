@@ -392,6 +392,19 @@ export const tools: Tool[] = [
     ],
     related: ['kg-to-lbs', 'km-to-miles', 'celsius-to-fahrenheit'],
   },
+  {
+    slug: 'time-zone-converter', name: 'Time Zone Converter', category: 'converters', short: 'TZ',
+    updated: '2026-12-14',
+    title: 'Time Zone Converter: Compare Times Worldwide',
+    description: 'Convert a date and time between time zones, with daylight saving handled for the exact day. Compare several cities at once to plan a meeting or call.',
+    intro: 'Pick a time in one place and see the matching time in other cities, with daylight saving worked out for that exact date.',
+    steps: ['Choose the time zone you are converting from.', 'Set the date and time, or use the current time.', 'Add the cities you want to compare.'],
+    faq: [
+      { q: 'Does it handle daylight saving time?', a: 'Yes. It uses the time zone rules built into your browser for the date you pick, so a meeting in March or November shows the right offset.' },
+      { q: 'Why does a time show as the next or previous day?', a: 'When the other city is far ahead or behind, the same moment falls on a different calendar day there. The result says Next day or Previous day.' },
+    ],
+    related: ['days-between-dates', 'age-calculator', 'celsius-to-fahrenheit'],
+  },
 
   // Calculators (Phase 2)
   {
@@ -445,6 +458,19 @@ export const tools: Tool[] = [
       { q: 'How do I calculate a discount by hand?', a: 'Multiply the price by the discount and divide by 100 to get the saving, then subtract it from the price.' },
     ],
     related: ['percentage-calculator', 'margin-calculator', 'loan-calculator'],
+  },
+  {
+    slug: 'tip-calculator', name: 'Tip Calculator', category: 'calculators', short: 'TIP',
+    updated: '2026-12-14',
+    title: 'Tip Calculator: Split the Bill and Tip',
+    description: 'Work out the tip and split the bill between friends. Tip on the amount before tax, pick 15, 18, 20 or 25 percent, and round each share up to the dollar.',
+    intro: 'Find the tip and what each person pays, with the tip worked out before tax if you want and shares rounded up to the dollar.',
+    steps: ['Enter the bill amount.', 'Pick a tip percentage and the number of people.', 'Add the tax to tip on the pre-tax amount, or round each share up.'],
+    faq: [
+      { q: 'Should I tip on the amount before or after tax?', a: 'Many people tip on the pre-tax amount. Enter the tax shown on the receipt and the calculator works the tip out on the bill before tax.' },
+      { q: 'How do I split a bill evenly?', a: 'Enter the number of people. Each share is the bill plus tip divided by that number, rounded to the cent, or up to the next dollar if you tick the box.' },
+    ],
+    related: ['discount-calculator', 'percentage-calculator', 'salary-to-hourly-calculator'],
   },
 
   // Color (Phase 2)

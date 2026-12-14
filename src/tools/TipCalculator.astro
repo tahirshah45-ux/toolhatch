@@ -1,0 +1,56 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="tp-b">Bill amount ($)</label><input id="tp-b" type="number" min="0" step="any" inputmode="decimal" value="84.50" /></div>
+    <div class="field">
+      <label for="tp-p">Tip (%)</label>
+      <input id="tp-p" type="number" min="0" max="100" step="any" inputmode="decimal" value="20" />
+      <div class="tp-presets" role="group" aria-label="Common tip percentages">
+        <button type="button" class="btn secondary" data-pct="15">15%</button>
+        <button type="button" class="btn secondary" data-pct="18">18%</button>
+        <button type="button" class="btn secondary" data-pct="20">20%</button>
+        <button type="button" class="btn secondary" data-pct="25">25%</button>
+      </div>
+    </div>
+    <div class="field"><label for="tp-n">Split between (people)</label><input id="tp-n" type="number" min="1" max="100" step="1" inputmode="numeric" value="3" /></div>
+    <div class="field"><label for="tp-t">Tax on the bill ($, optional)</label><input id="tp-t" type="number" min="0" step="any" inputmode="decimal" value="0" /></div>
+    <label class="check"><input id="tp-r" type="checkbox" /> Round each share up to the next dollar</label>
+  </div>
+  <div class="stats" style="align-content:start" aria-live="polite">
+    <div class="stat"><strong id="tp-tip">—</strong><span>Tip</span></div>
+    <div class="stat"><strong id="tp-total">—</strong><span>Total with tip</span></div>
+    <div class="stat"><strong id="tp-pp">—</strong><span>Each person pays</span></div>
+    <div class="stat"><strong id="tp-tpp">—</strong><span>Tip per person</span></div>
+  </div>
+</div>
+<p class="status" id="tp-status" role="status" style="margin-top:12px"></p>
+<style>
+  .tp-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .tp-presets .btn { padding: 8px 14px; }
+  .check { display: flex; align-items: center; gap: 8px; }
+</style>
+<script>
+  import { tip } from '../../engine/src/dates.js';
+  import { $, setStatus, fmtMoney, fmtNum } from './_ui.js';
+  const val = (id: string) => ($(id) as HTMLInputElement).value;
+  const update = () => {
+    try {
+      const people = Number(val('tp-n'));
+      const r = tip(Number(val('tp-b')), Number(val('tp-p')), people, { tax: Number(val('tp-t')) || 0, roundUp: ($('tp-r') as HTMLInputElement).checked });
+      $('tp-tip')!.textContent = fmtMoney(r.tip); $('tp-total')!.textContent = fmtMoney(r.total);
+      $('tp-pp')!.textContent = fmtMoney(r.perPerson); $('tp-tpp')!.textContent = fmtMoney(r.tipPerPerson);
+      const notes: string[] = [];
+      if (Number(val('tp-t')) > 0) notes.push(`Tip is worked out on ${fmtMoney(r.base)}, the bill before tax.`);
+      if (($('tp-r') as HTMLInputElement).checked) notes.push(`Rounding up makes the tip ${fmtNum(r.effectivePct)}%.`);
+      if (people > 1 && !($('tp-r') as HTMLInputElement).checked && Math.abs(r.perPerson * people - r.total) > 0.004) notes.push('Shares are rounded to the cent, so they can differ from the total by a cent.');
+      setStatus($('tp-status')!, notes.join(' '));
+    } catch (e: any) {
+      ['tp-tip', 'tp-total', 'tp-pp', 'tp-tpp'].forEach((id) => ($(id)!.textContent = '—'));
+      setStatus($('tp-status')!, e.message, 'error');
+    }
+  };
+  ['tp-b', 'tp-p', 'tp-n', 'tp-t', 'tp-r'].forEach((id) => $(id)!.addEventListener('input', update));
+  document.querySelectorAll<HTMLButtonElement>('.tp-presets button').forEach((b) => b.addEventListener('click', () => {
+    ($('tp-p') as HTMLInputElement).value = b.dataset.pct!; update();
+  }));
+  update();
+</script>

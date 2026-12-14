@@ -81,3 +81,24 @@ export function discount(price, pct, extraPct = 0, taxPct = 0) {
   const tax = sale * (Number(taxPct) / 100);
   return { sale, saved: p - sale, effectivePct: p ? ((p - sale) / p) * 100 : 0, tax, total: sale + tax };
 }
+
+// Tip: tip on the bill before tax (when the tax amount is given), split between people,
+// optionally rounding each person's share up to the next whole dollar.
+const cents = (x) => Math.round(x * 100) / 100;
+export function tip(bill, pct, people = 1, { tax = 0, roundUp = false } = {}) {
+  const b = Number(bill), p = Number(pct), n = Number(people), tx = Number(tax) || 0;
+  if (!(b > 0)) throw new Error('Enter the bill amount.');
+  if (!(p >= 0 && p <= 100)) throw new Error('Enter a tip between 0% and 100%.');
+  if (!(Number.isInteger(n) && n >= 1 && n <= 100)) throw new Error('Enter a whole number of people from 1 to 100.');
+  if (!(tx >= 0 && tx < b)) throw new Error('The tax amount must be less than the bill.');
+  const base = b - tx;
+  let tipAmt = cents(base * p / 100);
+  let total = cents(b + tipAmt);
+  let perPerson = cents(total / n);
+  if (roundUp) {
+    perPerson = Math.ceil(perPerson - 1e-9);
+    total = perPerson * n;
+    tipAmt = cents(total - b);
+  }
+  return { base, tip: tipAmt, total, perPerson, tipPerPerson: cents(tipAmt / n), effectivePct: (tipAmt / base) * 100 };
+}

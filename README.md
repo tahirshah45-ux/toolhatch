@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://github.com/tahirshah45-ux/toolhatch/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/tahirshah45-ux/toolhatch/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="Tools live" src="https://img.shields.io/badge/tools-58%20live-111317?style=flat-square">
+  <img alt="Tools live" src="https://img.shields.io/badge/tools-60%20live-111317?style=flat-square">
   <a href="engine/LICENSE"><img alt="Engine: MIT" src="https://img.shields.io/badge/engine-MIT-2B4FE0?style=flat-square"></a>
   <a href="https://github.com/tahirshah45-ux/toolhatch/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/tahirshah45-ux/toolhatch?style=flat-square&color=FFC23D"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-067647?style=flat-square"></a>
@@ -54,10 +54,10 @@ Most free tool sites upload your text and files to their servers, bury the tool 
 | **Developer** | [JSON Formatter](https://toolhatch.net/json-formatter/) · [Base64 Encode & Decode](https://toolhatch.net/base64-encode-decode/) · [URL Encode & Decode](https://toolhatch.net/url-encode-decode/) · [YAML to JSON Converter](https://toolhatch.net/yaml-to-json/) · [UUID Generator](https://toolhatch.net/uuid-generator/) · [Hash Generator (SHA-256)](https://toolhatch.net/hash-generator/) · [JWT Decoder](https://toolhatch.net/jwt-decoder/) |
 | **Text** | [Word Counter](https://toolhatch.net/word-counter/) · [Case Converter](https://toolhatch.net/case-converter/) · [Remove Extra Spaces & Line Breaks](https://toolhatch.net/text-cleaner/) |
 | **Generators** | [Signature Generator](https://toolhatch.net/signature-generator/) · [Password Generator](https://toolhatch.net/password-generator/) · [QR Code Generator](https://toolhatch.net/qr-code-generator/) |
-| **Converters** | [Kg to Lbs Converter](https://toolhatch.net/kg-to-lbs/) · [Cm to Inches Converter](https://toolhatch.net/cm-to-inches/) · [Mm to Inches Converter](https://toolhatch.net/mm-to-inches/) · [Km to Miles Converter](https://toolhatch.net/km-to-miles/) · [Feet to Meters Converter](https://toolhatch.net/feet-to-meters/) · [Liters to Gallons Converter](https://toolhatch.net/liters-to-gallons/) · [Celsius to Fahrenheit Converter](https://toolhatch.net/celsius-to-fahrenheit/) |
-| **Calculators** | [Age Calculator](https://toolhatch.net/age-calculator/) · [Days Between Dates Calculator](https://toolhatch.net/days-between-dates/) · [Loan Calculator](https://toolhatch.net/loan-calculator/) · [Discount Calculator](https://toolhatch.net/discount-calculator/) · [Percentage Calculator](https://toolhatch.net/percentage-calculator/) · [Margin Calculator](https://toolhatch.net/margin-calculator/) · [Salary to Hourly Calculator](https://toolhatch.net/salary-to-hourly-calculator/) |
+| **Converters** | [Kg to Lbs Converter](https://toolhatch.net/kg-to-lbs/) · [Cm to Inches Converter](https://toolhatch.net/cm-to-inches/) · [Mm to Inches Converter](https://toolhatch.net/mm-to-inches/) · [Km to Miles Converter](https://toolhatch.net/km-to-miles/) · [Feet to Meters Converter](https://toolhatch.net/feet-to-meters/) · [Liters to Gallons Converter](https://toolhatch.net/liters-to-gallons/) · [Time Zone Converter](https://toolhatch.net/time-zone-converter/) · [Celsius to Fahrenheit Converter](https://toolhatch.net/celsius-to-fahrenheit/) |
+| **Calculators** | [Age Calculator](https://toolhatch.net/age-calculator/) · [Days Between Dates Calculator](https://toolhatch.net/days-between-dates/) · [Loan Calculator](https://toolhatch.net/loan-calculator/) · [Discount Calculator](https://toolhatch.net/discount-calculator/) · [Tip Calculator](https://toolhatch.net/tip-calculator/) · [Percentage Calculator](https://toolhatch.net/percentage-calculator/) · [Margin Calculator](https://toolhatch.net/margin-calculator/) · [Salary to Hourly Calculator](https://toolhatch.net/salary-to-hourly-calculator/) |
 
-<sub>58 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
+<sub>60 tools live. Generated from `src/data/tools.ts` by `npm run readme:tools`.</sub>
 <!-- tools:end -->
 
 Next up: Phase 2 batch B (more converters and calculators), then server-side SEO checks. See the [roadmap](docs/ROADMAP.md).

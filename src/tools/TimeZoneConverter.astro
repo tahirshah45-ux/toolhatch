@@ -1,0 +1,92 @@
+<div class="grid-2">
+  <div style="display:grid;gap:12px;align-content:start">
+    <div class="field"><label for="tz-from">From time zone</label><select id="tz-from"></select></div>
+    <div class="tz-row">
+      <div class="field"><label for="tz-date">Date</label><input id="tz-date" type="date" /></div>
+      <div class="field"><label for="tz-time">Time</label><input id="tz-time" type="time" step="60" /></div>
+    </div>
+    <div><button type="button" class="btn secondary" id="tz-now">Use the current time</button></div>
+    <div class="field">
+      <label for="tz-add">Add a time zone</label>
+      <div class="tz-row"><select id="tz-add"></select><button type="button" class="btn" id="tz-add-btn">Add</button></div>
+    </div>
+  </div>
+  <div style="display:grid;gap:10px;align-content:start">
+    <p class="tz-src" id="tz-src" aria-live="polite"></p>
+    <ul class="tz-list" id="tz-list" aria-live="polite"></ul>
+  </div>
+</div>
+<p class="status" id="tz-status" role="status" style="margin-top:12px"></p>
+<style>
+  .tz-row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+  .tz-row .field { flex: 1 1 140px; }
+  .tz-row select { flex: 1 1 180px; min-width: 0; }
+  .tz-src { margin: 0; color: var(--th-slate); }
+  .tz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tz-list li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--th-paper); border-radius: 14px; }
+  .tz-list .tz-time { font-family: var(--th-font-display); font-size: 26px; font-weight: 800; min-width: 92px; }
+  .tz-list .tz-meta { flex: 1; min-width: 0; }
+  .tz-list .tz-name { font-weight: 600; overflow-wrap: anywhere; }
+  .tz-list .tz-sub { font-size: 14px; color: var(--th-slate); }
+  .tz-list button { background: var(--th-white); color: var(--th-ink); border: 1px solid var(--th-ink); border-radius: 10px; min-height: 44px; min-width: 44px; cursor: pointer; font: inherit; }
+</style>
+<script>
+  import { convertTime, inZone, listZones, offsetMinutes, offsetLabel, isValidZone } from '../../engine/src/timezone.js';
+  import { $, setStatus } from './_ui.js';
+
+  const zones: string[] = listZones().includes('UTC') ? listZones() : ['UTC', ...listZones()];
+  const nice = (z: string) => {
+    if (z === 'UTC') return 'UTC';
+    const parts = z.split('/'); const city = parts[parts.length - 1].replace(/_/g, ' ');
+    return parts.length > 1 ? `${city} (${parts[0].replace(/_/g, ' ')})` : city;
+  };
+  const deviceZone = (() => { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; return z && isValidZone(z) ? z : 'UTC'; })();
+  const fill = (sel: HTMLSelectElement, selected?: string) => {
+    const now = Date.now();
+    const opts = zones.map((z) => ({ z, label: `${nice(z)}, ${offsetLabel(offsetMinutes(z, now))}` })).sort((a, b) => a.label.localeCompare(b.label));
+    sel.innerHTML = '';
+    for (const o of opts) { const op = document.createElement('option'); op.value = o.z; op.textContent = o.label; if (o.z === selected) op.selected = true; sel.appendChild(op); }
+  };
+  const from = $('tz-from') as HTMLSelectElement, add = $('tz-add') as HTMLSelectElement;
+  const dateEl = $('tz-date') as HTMLInputElement, timeEl = $('tz-time') as HTMLInputElement;
+  fill(from, deviceZone); fill(add, 'UTC');
+  let targets = ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Tokyo'].filter((z) => z !== deviceZone && zones.includes(z));
+
+  const setNow = () => { const v = inZone(Date.now(), from.value); dateEl.value = v.date; timeEl.value = v.time; };
+  const dayWord = (n: number) => (n === 0 ? 'Same day' : n === 1 ? 'Next day' : n === -1 ? 'Previous day' : `${n > 0 ? '+' : ''}${n} days`);
+  const diffWord = (m: number) => {
+    if (m === 0) return 'same time';
+    const a = Math.abs(m), h = Math.floor(a / 60), mm = a % 60;
+    return `${h ? h + ' h' : ''}${h && mm ? ' ' : ''}${mm ? mm + ' min' : ''} ${m > 0 ? 'ahead' : 'behind'}`;
+  };
+  const update = () => {
+    const list = $('tz-list')!;
+    try {
+      const r = convertTime(dateEl.value, timeEl.value.slice(0, 5), from.value, targets);
+      $('tz-src')!.textContent = `${r.from.weekday} ${r.from.date}, ${r.from.time} in ${nice(from.value)} (${r.from.offsetLabel})`;
+      list.innerHTML = '';
+      for (const x of r.results) {
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="tz-time"></span><span class="tz-meta"><span class="tz-name"></span><br><span class="tz-sub"></span></span><button type="button"></button>';
+        li.querySelector('.tz-time')!.textContent = x.time;
+        li.querySelector('.tz-name')!.textContent = nice(x.zone);
+        li.querySelector('.tz-sub')!.textContent = `${x.weekday} ${x.date} · ${dayWord(x.dayShift)} · ${x.offsetLabel} · ${diffWord(x.diffMinutes)}`;
+        const btn = li.querySelector('button')!; btn.textContent = '✕'; btn.setAttribute('aria-label', `Remove ${nice(x.zone)}`);
+        btn.addEventListener('click', () => { targets = targets.filter((z) => z !== x.zone); update(); });
+        list.appendChild(li);
+      }
+      if (!targets.length) setStatus($('tz-status')!, 'Add a time zone to compare.');
+      else if (r.gap) setStatus($('tz-status')!, `${timeEl.value} does not exist in ${nice(from.value)} on that day because the clocks move forward, so it is shown as ${r.from.time}.`);
+      else if (r.ambiguous) setStatus($('tz-status')!, `${timeEl.value} happens twice in ${nice(from.value)} on that day because the clocks go back. The first one (${r.from.offsetLabel}) is shown.`);
+      else setStatus($('tz-status')!, '');
+    } catch (e: any) {
+      list.innerHTML = ''; $('tz-src')!.textContent = '';
+      setStatus($('tz-status')!, e.message, 'error');
+    }
+  };
+  $('tz-add-btn')!.addEventListener('click', () => { if (!targets.includes(add.value)) targets.push(add.value); update(); });
+  $('tz-now')!.addEventListener('click', () => { setNow(); update(); });
+  [from, dateEl, timeEl].forEach((el) => el.addEventListener('input', update));
+  from.addEventListener('change', update);
+  setNow(); update();
+</script>
