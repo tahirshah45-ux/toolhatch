@@ -11,6 +11,13 @@ Source plans: 911 Makers project docs 33 (free tools site plan) and 34 (domains,
 
 ## Phase 2 (weeks 4–7): +40 tools
 - [x] Batch A (15): 6 unit converters (kg/lbs, cm/in, mm/in, km/mi, ft/m, L/gal), age, days between dates, loan, discount, HEX/RGB/HSL converter, contrast checker, palette generator, image color picker, signature generator.
+
+### Proposed next 6 tools (2026-12-14, waiting for Founder approval)
+Picked from Batch B because each answers a common everyday search and reuses code that already ships (the unit converter engine or the calculator layout), so each can be built, tested and given a full guide in about a day.
+- Week 1: Ounces to Grams, Milliliters to Ounces (US fluid ounces), Mph to Km/h. All three use `UnitConverter` and `engine/src/units.js`.
+- Week 2: Inches to Feet (shows feet and inches, reuses `feetInches`), Tip Calculator (split the bill, round up), Time Zone Converter (uses the browser's built-in time zone data, so no server).
+Each ships with its registry entry, a guide, tests in `scripts/check-phase2.mjs`, a What's new entry and a real `updated` date.
+
 - [ ] Batch B (next): more unit pairs with demand (oz/g, ml/oz, inches/feet, mph/kmh), BMI, tip, GPA, time zone, word-to-number tools, PSD to PNG.
 Long-tail converters and calculators from doc 33 section 5.2, color palette tools, contrast checker, signature generator.
 

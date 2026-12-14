@@ -1,0 +1,14 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { updates } from '../data/updates';
+import { formatDate } from '../lib/dates';
+---
+<Prose title="What's new on ToolHatch" description="Every update to ToolHatch with its date: new tools, new guides and site improvements, newest first.">
+  <p>Every change to ToolHatch is listed here with the date it went live, newest first. Tell us what to build or fix next on the <a href="/contact/">contact page</a>.</p>
+  {updates.map((u) => (
+    <section>
+      <h2><time datetime={u.date}>{formatDate(u.date)}</time>: {u.title}</h2>
+      <ul>{u.items.map((i) => <li>{i}</li>)}</ul>
+    </section>
+  ))}
+</Prose>

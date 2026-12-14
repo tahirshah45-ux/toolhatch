@@ -17,6 +17,8 @@ export interface Tool {
   steps: [string, string, string];
   faq: { q: string; a: string }[];
   related: string[];
+  /** Date the page content last changed (YYYY-MM-DD), taken from git history. Update it in the same commit as any content change. */
+  updated: string;
 }
 
 export const categories: Category[] = [
@@ -36,6 +38,7 @@ export const tools: Tool[] = [
   // PDF
   {
     slug: 'merge-pdf', name: 'Merge PDF', category: 'pdf', short: 'PDF',
+    updated: '2026-12-01',
     title: 'Merge PDF Files Online, Free and Private',
     description: 'Combine several PDF files into one in your browser. Reorder files before merging. No upload, no sign-up, no watermark. Works on phone and desktop.',
     intro: 'Join two or more PDFs into a single file. Your documents are combined on your device and never uploaded.',
@@ -48,6 +51,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'split-pdf', name: 'Split PDF', category: 'pdf', short: 'PDF',
+    updated: '2026-12-01',
     title: 'Split PDF: Extract Pages or Split by Range',
     description: 'Split a PDF by page ranges or into single pages. Extract the pages you need in your browser. Free, private, no sign-up. Works on phone and desktop.',
     intro: 'Pull out specific pages, split a document into several files, or save every page as its own PDF.',
@@ -60,6 +64,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'compress-pdf', name: 'Compress PDF', category: 'pdf', short: 'PDF',
+    updated: '2026-11-30',
     title: 'Compress PDF: Reduce PDF File Size Online',
     description: 'Make a PDF smaller in your browser. Basic mode keeps text selectable; strong mode shrinks scanned and image-heavy PDFs. No upload.',
     intro: 'Reduce PDF size for email and upload limits. You see the before and after size, and you get your original back if it cannot be made smaller.',
@@ -72,6 +77,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'jpg-to-pdf', name: 'JPG to PDF', category: 'pdf', short: 'JPG',
+    updated: '2026-12-01',
     title: 'JPG to PDF Converter: Images to PDF, Free',
     description: 'Convert JPG and PNG images to a PDF. Choose A4, Letter or image size, set margins and page order. Runs in your browser. Works on phone and desktop.',
     intro: 'Turn photos, scans and screenshots into one PDF document. Each image becomes a page.',
@@ -84,6 +90,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'pdf-to-jpg', name: 'PDF to JPG', category: 'pdf', short: 'JPG',
+    updated: '2026-12-01',
     title: 'PDF to JPG Converter: Save PDF Pages as Images',
     description: 'Convert PDF pages to JPG or PNG images at 108, 150 or 300 DPI. Pick pages or convert all. Free, in your browser. Works on phone and desktop.',
     intro: 'Save each PDF page as a high-quality image for slides, posts or previews.',
@@ -96,6 +103,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'rotate-pdf', name: 'Rotate PDF', category: 'pdf', short: 'PDF',
+    updated: '2026-12-14',
     title: 'Rotate PDF Pages Online and Save, Free',
     description: 'Rotate all pages or selected pages of a PDF by 90 or 180 degrees and save the file. Private, in your browser. Works on phone and desktop.',
     intro: 'Fix sideways or upside-down scans and save the PDF with the correct orientation.',
@@ -108,6 +116,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'organize-pdf', name: 'Organize PDF Pages', category: 'pdf', short: 'PDF',
+    updated: '2026-12-14',
     title: 'Organize PDF: Reorder and Delete PDF Pages',
     description: 'See page previews, move pages, delete pages you do not need and save a new PDF. Free, private, no sign-up. Works on phone and desktop.',
     intro: 'Rearrange pages and remove the ones you do not need, with a preview of every page.',
@@ -120,6 +129,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'add-page-numbers-to-pdf', name: 'Add Page Numbers to PDF', category: 'pdf', short: '#1',
+    updated: '2026-12-14',
     title: 'Add Page Numbers to PDF Online, Free',
     description: 'Number PDF pages with your choice of position, format (Page 1 of 10), start number and size. Skip the cover page. In your browser.',
     intro: 'Add page numbers to reports, contracts and course packs before you print or send them.',
@@ -132,6 +142,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'watermark-pdf', name: 'Watermark PDF', category: 'pdf', short: 'WM',
+    updated: '2026-12-14',
     title: 'Add a Watermark to PDF: Text Watermark, Free',
     description: 'Stamp text such as CONFIDENTIAL or DRAFT across every PDF page. Choose size, opacity, angle and color. Private and free.',
     intro: 'Mark documents as drafts, confidential or copies before sharing them.',
@@ -144,6 +155,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'pdf-metadata-editor', name: 'PDF Metadata Editor', category: 'pdf', short: 'META',
+    updated: '2026-12-14',
     title: 'PDF Metadata Editor: Change Title and Author',
     description: 'View and edit PDF metadata: title, author, subject, keywords, creator and producer. Remove personal details before sharing.',
     intro: 'Set a proper document title for search results and browser tabs, or remove author names before you share a file.',
@@ -158,6 +170,7 @@ export const tools: Tool[] = [
   // Image
   {
     slug: 'compress-image', name: 'Compress Image', category: 'image', short: 'IMG',
+    updated: '2026-11-30',
     title: 'Compress Image: Reduce JPG, PNG and WebP Size',
     description: 'Shrink JPG, PNG and WebP images in your browser. Set quality and max size, compress many files at once. No upload, no sign-up.',
     intro: 'Make photos and graphics smaller for websites, email and forms. You see the size before and after for every batch.',
@@ -170,6 +183,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'resize-image', name: 'Resize Image', category: 'image', short: 'IMG',
+    updated: '2026-11-30',
     title: 'Resize Image Online: Change Size in Pixels or %',
     description: 'Resize JPG, PNG, WebP and HEIC images to exact pixels or a percentage, keep proportions, and batch many files. Free and private.',
     intro: 'Change image dimensions for social posts, websites and upload forms that require an exact size.',
@@ -182,6 +196,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'crop-image', name: 'Crop Image', category: 'image', short: 'CROP',
+    updated: '2026-12-14',
     title: 'Crop Image to Square, 16:9, 4:5 or 9:16 Online',
     description: 'Crop photos to common aspect ratios for Instagram, Stories, YouTube and profile pictures, with a live preview. In your browser.',
     intro: 'Cut an image to the shape a platform expects, and choose which part of the photo to keep.',
@@ -194,6 +209,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'heic-to-jpg', name: 'HEIC to JPG', category: 'image', short: 'HEIC',
+    updated: '2026-12-01',
     title: 'HEIC to JPG Converter: iPhone Photos to JPG',
     description: 'Convert iPhone HEIC and HEIF photos to JPG or PNG in your browser. Batch convert many photos at once. No upload, no sign-up.',
     intro: 'iPhones save photos as HEIC, which many websites and Windows apps cannot open. Convert them to JPG in seconds.',
@@ -206,6 +222,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'image-to-text', name: 'Image to Text (OCR)', category: 'image', short: 'OCR',
+    updated: '2026-11-30',
     title: 'Image to Text Converter: Free OCR Online',
     description: 'Extract text from photos, scans and screenshots with OCR that runs in your browser. Copy or download the text. Free, no upload.',
     intro: 'Turn a picture of a document, receipt or screenshot into text you can copy and edit.',
@@ -218,6 +235,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'png-to-jpg', name: 'PNG to JPG', category: 'image', short: 'JPG',
+    updated: '2026-11-30',
     title: 'PNG to JPG Converter: Convert PNG to JPG, Free',
     description: 'Convert PNG images to JPG in your browser. Set quality, choose a background for transparent areas, and batch convert. No upload.',
     intro: 'Convert PNG screenshots and graphics to smaller JPG files that work everywhere.',
@@ -230,6 +248,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'jpg-to-png', name: 'JPG to PNG', category: 'image', short: 'PNG',
+    updated: '2026-12-14',
     title: 'JPG to PNG Converter: Convert JPG to PNG, Free',
     description: 'Convert JPG photos to lossless PNG in your browser. Batch convert many images. Free, private, no sign-up. Works on phone and desktop.',
     intro: 'Save JPG images as PNG for editing, design tools or upload forms that require PNG.',
@@ -242,6 +261,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'webp-to-jpg', name: 'WebP to JPG', category: 'image', short: 'JPG',
+    updated: '2026-12-14',
     title: 'WebP to JPG Converter: Convert WebP to JPG, Free',
     description: 'Convert WebP images to JPG in your browser so they open in any app. Batch convert, set quality. No upload, no sign-up. Works on phone and desktop.',
     intro: 'Open WebP images saved from websites in any program by converting them to JPG.',
@@ -254,6 +274,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'webp-to-png', name: 'WebP to PNG', category: 'image', short: 'PNG',
+    updated: '2026-12-14',
     title: 'WebP to PNG Converter: Convert WebP to PNG, Free',
     description: 'Convert WebP images to PNG in your browser and keep transparency. Batch convert many files. Free and private. Works on phone and desktop.',
     intro: 'Turn WebP images into PNG files with transparency kept, for editing and design tools.',
@@ -266,6 +287,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'png-to-webp', name: 'PNG to WebP', category: 'image', short: 'WEBP',
+    updated: '2026-12-14',
     title: 'PNG to WebP Converter: Smaller Web Images',
     description: 'Convert PNG to WebP in your browser. Keep transparency with much smaller files for faster websites. Batch convert, no upload.',
     intro: 'WebP files are often 25 to 35 percent smaller than PNG or JPG, which speeds up web pages.',
@@ -278,6 +300,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'jpg-to-webp', name: 'JPG to WebP', category: 'image', short: 'WEBP',
+    updated: '2026-12-14',
     title: 'JPG to WebP Converter: Convert JPG to WebP, Free',
     description: 'Convert JPG photos to WebP in your browser for smaller, faster-loading images. Set quality and batch convert. No upload.',
     intro: 'Convert photos to WebP to cut page weight and improve Core Web Vitals on your website.',
@@ -293,6 +316,7 @@ export const tools: Tool[] = [
   // Converters (Phase 2)
   {
     slug: 'kg-to-lbs', name: 'Kg to Lbs Converter', category: 'converters', short: 'LB',
+    updated: '2026-12-14',
     title: 'Kg to Lbs Converter: Kilograms to Pounds',
     description: 'Convert kilograms to pounds and pounds to kilograms instantly. Shows pounds and ounces, the exact formula and a quick conversion table.',
     intro: 'Type a weight in either box. The result also shows pounds and ounces, which is how body weight and parcels are often written in the US.',
@@ -305,6 +329,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'cm-to-inches', name: 'Cm to Inches Converter', category: 'converters', short: 'IN',
+    updated: '2026-12-14',
     title: 'Cm to Inches Converter: Centimeters to Inches',
     description: 'Convert centimeters to inches and inches to centimeters. Shows feet and inches for heights, the exact formula and a conversion table.',
     intro: 'Convert lengths for clothing sizes, screens and height. Values of 12 inches or more also show feet and inches.',
@@ -317,6 +342,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'mm-to-inches', name: 'Mm to Inches Converter', category: 'converters', short: 'IN',
+    updated: '2026-12-14',
     title: 'Mm to Inches Converter: Millimeters to Inches',
     description: 'Convert millimeters to inches and inches to millimeters for tools, screws, jewelry and print sizes. Exact formula and a quick table.',
     intro: 'Convert small measurements such as drill bits, bolts, ring sizes and paper margins between metric and imperial.',
@@ -329,6 +355,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'km-to-miles', name: 'Km to Miles Converter', category: 'converters', short: 'MI',
+    updated: '2026-12-14',
     title: 'Km to Miles Converter: Kilometers to Miles',
     description: 'Convert kilometers to miles and miles to kilometers for running, driving and travel distances. Exact formula and a conversion table.',
     intro: 'Convert race distances, speed limits and trip lengths. A 5K is 3.11 miles and a marathon is 42.195 km, or 26.2 miles.',
@@ -341,6 +368,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'feet-to-meters', name: 'Feet to Meters Converter', category: 'converters', short: 'M',
+    updated: '2026-12-14',
     title: 'Feet to Meters Converter: Ft to M and M to Ft',
     description: 'Convert feet to meters and meters to feet for height, rooms and construction. Shows centimeters too, with the exact formula and a table.',
     intro: 'Convert room sizes, ceiling heights and building plans between imperial and metric units.',
@@ -353,6 +381,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'liters-to-gallons', name: 'Liters to Gallons Converter', category: 'converters', short: 'GAL',
+    updated: '2026-12-14',
     title: 'Liters to Gallons Converter (US Gallons)',
     description: 'Convert liters to US gallons and gallons to liters for fuel, water and cooking. Exact formula, a conversion table, and no sign-up needed.',
     intro: 'Convert fuel, tank and container volumes. This tool uses the US liquid gallon, which is smaller than the UK gallon.',
@@ -367,6 +396,7 @@ export const tools: Tool[] = [
   // Calculators (Phase 2)
   {
     slug: 'age-calculator', name: 'Age Calculator', category: 'calculators', short: 'AGE',
+    updated: '2026-12-14',
     title: 'Age Calculator: Exact Age in Years, Months, Days',
     description: 'Calculate exact age from date of birth in years, months and days, plus total weeks and days and the countdown to the next birthday.',
     intro: 'Find your exact age on any date, or someone else\'s age on a past or future date.',
@@ -379,6 +409,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'days-between-dates', name: 'Days Between Dates Calculator', category: 'calculators', short: 'DAY',
+    updated: '2026-12-14',
     title: 'Days Between Dates Calculator and Date Adder',
     description: 'Count the days, weeks and weekdays between two dates, or add and subtract days from a date to find a deadline. Free and instant.',
     intro: 'Count days until a deadline, the length of a project or a stay, or find the date 30, 60 or 90 days from today.',
@@ -391,6 +422,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'loan-calculator', name: 'Loan Calculator', category: 'calculators', short: '$',
+    updated: '2026-12-14',
     title: 'Loan Calculator: Monthly Payment and Interest',
     description: 'Calculate the monthly payment, total interest and total cost of a fixed-rate loan, with a year-by-year amortization table. Free and private.',
     intro: 'Estimate payments for a car loan, personal loan or mortgage before you apply, and see how much goes to interest each year.',
@@ -403,6 +435,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'discount-calculator', name: 'Discount Calculator', category: 'calculators', short: '%OFF',
+    updated: '2026-12-14',
     title: 'Discount Calculator: Sale Price and Savings',
     description: 'Work out the sale price and savings for a percent-off discount, stacked discounts like 25% plus 10% off, and the final price with sales tax.',
     intro: 'See what you really pay during a sale, including an extra coupon on top and sales tax.',
@@ -417,6 +450,7 @@ export const tools: Tool[] = [
   // Color (Phase 2)
   {
     slug: 'hex-to-rgb', name: 'HEX to RGB Color Converter', category: 'color', short: 'HEX',
+    updated: '2026-12-14',
     title: 'HEX to RGB Converter: HEX, RGB and HSL Codes',
     description: 'Convert HEX color codes to RGB and HSL, or RGB and HSL back to HEX. Live preview, color picker and one-click copy for CSS.',
     intro: 'Paste any color code, or pick a color, and get the HEX, RGB and HSL values ready for CSS, Figma or Canva.',
@@ -429,6 +463,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'contrast-checker', name: 'Color Contrast Checker', category: 'color', short: 'AA',
+    updated: '2026-12-14',
     title: 'Color Contrast Checker: WCAG AA and AAA',
     description: 'Check the contrast ratio between text and background colors against WCAG 2 AA and AAA for normal text, large text and UI elements.',
     intro: 'Make sure text is readable for everyone. Enter two colors to get the contrast ratio and a pass or fail for each WCAG level.',
@@ -441,7 +476,8 @@ export const tools: Tool[] = [
   },
   {
     slug: 'color-palette-generator', name: 'Color Palette Generator', category: 'color', short: 'PAL',
-    title: 'Color Palette Generator: Harmonious Color Schemes',
+    updated: '2026-12-14',
+    title: 'Color Palette Generator: Color Schemes',
     description: 'Generate color palettes from a base color using analogous, complementary, triadic and monochrome rules. Copy hex codes or CSS variables.',
     intro: 'Start from your brand color and get five matching colors for a website, logo or social graphics.',
     steps: ['Enter or pick a base color.', 'Choose a color harmony.', 'Click a color to copy it, or copy all as CSS variables.'],
@@ -453,7 +489,8 @@ export const tools: Tool[] = [
   },
   {
     slug: 'image-color-picker', name: 'Image Color Picker', category: 'color', short: 'PICK',
-    title: 'Image Color Picker: Get Colors and Palette from Image',
+    updated: '2026-12-14',
+    title: 'Image Color Picker: Colors from an Image',
     description: 'Upload an image to find its main colors and click any pixel to get the HEX and RGB code. Download the palette as CSS. No upload to a server.',
     intro: 'Match a brand color from a logo, pick colors from a photo for a design, or extract a palette from artwork.',
     steps: ['Choose an image.', 'Click the image to read any color.', 'Click Get color palette to see the main colors.'],
@@ -467,6 +504,7 @@ export const tools: Tool[] = [
   // Generators (Phase 2)
   {
     slug: 'signature-generator', name: 'Signature Generator', category: 'generators', short: 'SIGN',
+    updated: '2026-12-14',
     title: 'Signature Generator: Type or Draw Your Signature',
     description: 'Create a handwritten-style signature by typing your name or drawing it. Pick a style and ink color, download a transparent PNG. Free, private.',
     intro: 'Make a signature image for email footers, documents and forms. Type your name in a script style or draw it with your finger or mouse.',
@@ -481,6 +519,7 @@ export const tools: Tool[] = [
   // Developer
   {
     slug: 'json-formatter', name: 'JSON Formatter', category: 'developer', short: '{ }',
+    updated: '2026-12-14',
     title: 'JSON Formatter & Validator, Free Online',
     description: 'Format, validate and minify JSON in your browser. Shows the line and column of syntax errors. Free, no sign-up, nothing uploaded.',
     intro: 'Paste JSON to pretty-print it with 2 or 4 spaces, minify it, or find the exact place a syntax error starts.',
@@ -493,6 +532,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'base64-encode-decode', name: 'Base64 Encode & Decode', category: 'developer', short: '64',
+    updated: '2026-12-14',
     title: 'Base64 Encode and Decode Online, Free',
     description: 'Encode text to Base64 or decode Base64 back to text. Full UTF-8 support, including emoji and non-Latin scripts. Runs in your browser.',
     intro: 'Convert text to Base64 and back. Unicode text is encoded as UTF-8 first, so Urdu, Arabic and emoji decode correctly.',
@@ -505,6 +545,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'url-encode-decode', name: 'URL Encode & Decode', category: 'developer', short: '%20',
+    updated: '2026-12-14',
     title: 'URL Encode and Decode Online, Free',
     description: 'Percent-encode text for URLs and query strings, or decode encoded URLs back to readable text. Free and private. Works on phone and desktop.',
     intro: 'Encode special characters so they are safe in a URL or query parameter, or decode a percent-encoded link to read it.',
@@ -517,6 +558,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'yaml-to-json', name: 'YAML to JSON Converter', category: 'developer', short: 'YML',
+    updated: '2026-12-14',
     title: 'YAML to JSON Converter (and JSON to YAML)',
     description: 'Convert YAML to JSON or JSON to YAML in your browser. Shows clear errors for bad indentation. Free, no sign-up. Works on phone and desktop.',
     intro: 'Convert config files between YAML and JSON. Useful for Kubernetes manifests, GitHub Actions and API specs.',
@@ -529,6 +571,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'uuid-generator', name: 'UUID Generator', category: 'developer', short: 'ID',
+    updated: '2026-12-14',
     title: 'UUID Generator (v4), Bulk and Free',
     description: 'Generate random version 4 UUIDs, one or up to 1,000 at a time, using your browser\'s secure random generator. Works on phone and desktop.',
     intro: 'Create random v4 UUIDs for database keys, test data and API requests.',
@@ -541,6 +584,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'hash-generator', name: 'Hash Generator (SHA-256)', category: 'developer', short: '#',
+    updated: '2026-12-14',
     title: 'SHA-256, SHA-1, SHA-384, SHA-512 Hash Generator',
     description: 'Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text with the Web Crypto API. Runs in your browser. Works on phone and desktop.',
     intro: 'Hash text to compare values or check integrity. All four SHA hashes are shown at once in hex.',
@@ -553,6 +597,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'jwt-decoder', name: 'JWT Decoder', category: 'developer', short: 'JWT',
+    updated: '2026-12-14',
     title: 'JWT Decoder, Read Token Header and Payload',
     description: 'Decode a JSON Web Token to read its header, payload and expiry time. The token never leaves your browser. Works on phone and desktop.',
     intro: 'Paste a JWT to see its header and claims, plus the issued-at and expiry times in your local time.',
@@ -567,6 +612,7 @@ export const tools: Tool[] = [
   // Text
   {
     slug: 'word-counter', name: 'Word Counter', category: 'text', short: 'Aa',
+    updated: '2026-12-14',
     title: 'Word Counter: Words, Characters, Reading Time',
     description: 'Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Free and private. Works on phone and desktop.',
     intro: 'Check length for essays, posts and meta descriptions. Counts update live as you type.',
@@ -579,6 +625,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'case-converter', name: 'Case Converter', category: 'text', short: 'aA',
+    updated: '2026-12-14',
     title: 'Case Converter: UPPER, lower, Title, Sentence',
     description: 'Change text to uppercase, lowercase, title case, sentence case, camelCase, snake_case or kebab-case in one click. Works on phone and desktop.',
     intro: 'Fix text typed with caps lock, format headings, or convert names for code.',
@@ -591,6 +638,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'text-cleaner', name: 'Remove Extra Spaces & Line Breaks', category: 'text', short: '¶',
+    updated: '2026-12-14',
     title: 'Remove Extra Spaces and Line Breaks from Text',
     description: 'Clean pasted text: remove extra spaces, line breaks, empty lines and tabs. Useful for PDF and email copy. Free. Works on phone and desktop.',
     intro: 'Text copied from PDFs and emails often has broken lines and double spaces. Pick what to remove and clean it in one step.',
@@ -605,6 +653,7 @@ export const tools: Tool[] = [
   // Generators
   {
     slug: 'password-generator', name: 'Password Generator', category: 'generators', short: 'PW',
+    updated: '2026-12-14',
     title: 'Strong Password Generator, Random and Free',
     description: 'Create strong random passwords with your choice of length, numbers and symbols. Uses secure browser randomness. Nothing is stored.',
     intro: 'Generate passwords from 8 to 128 characters. The strength estimate shows the entropy in bits.',
@@ -617,6 +666,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'qr-code-generator', name: 'QR Code Generator', category: 'generators', short: 'QR',
+    updated: '2026-12-14',
     title: 'Free QR Code Generator, PNG and SVG Download',
     description: 'Make a QR code for a link, text, email, phone number or Wi-Fi network. Choose colors and download PNG or SVG. No sign-up, no expiry.',
     intro: 'Static QR codes that never expire. The code holds your data directly, so it keeps working even if this site goes offline.',
@@ -631,6 +681,7 @@ export const tools: Tool[] = [
   // SEO
   {
     slug: 'meta-tag-generator', name: 'Meta Tag Generator', category: 'seo', short: 'META',
+    updated: '2026-12-14',
     title: 'Meta Tag Generator: Title, Description, OG Tags',
     description: 'Generate title, meta description, canonical, Open Graph and Twitter card tags with length checks. Copy the HTML for your page head.',
     intro: 'Fill in your page details and copy ready-to-paste HTML for the <head> of your page.',
@@ -643,6 +694,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'robots-txt-generator', name: 'Robots.txt Generator', category: 'seo', short: 'BOT',
+    updated: '2026-12-14',
     title: 'Robots.txt Generator with AI Crawler Rules',
     description: 'Build a robots.txt file with allow and disallow rules, sitemap link and optional rules for AI crawlers like GPTBot and ClaudeBot.',
     intro: 'Create a valid robots.txt for your site root, including whether AI crawlers may read your pages.',
@@ -655,6 +707,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'slug-generator', name: 'URL Slug Generator', category: 'seo', short: '/a-b',
+    updated: '2026-12-14',
     title: 'URL Slug Generator: SEO-Friendly Permalinks',
     description: 'Turn a title into a clean, lowercase URL slug. Removes accents, symbols and stop words. Free and instant. Works on phone and desktop.',
     intro: 'Create short, readable URLs from page titles and product names.',
@@ -667,6 +720,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'serp-snippet-preview', name: 'SERP Snippet Preview', category: 'seo', short: 'G',
+    updated: '2026-12-14',
     title: 'Google SERP Snippet Preview Tool',
     description: 'Preview how your title and meta description may look in Google results on desktop and mobile, with pixel-width checks. Works on phone and desktop.',
     intro: 'See an approximate search result for your page and catch titles and descriptions that will be cut off.',
@@ -679,6 +733,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'utm-builder', name: 'UTM Link Builder', category: 'seo', short: 'UTM',
+    updated: '2026-12-14',
     title: 'UTM Builder: Campaign URL Generator for GA4',
     description: 'Add utm_source, utm_medium, utm_campaign, utm_term and utm_content to any URL for tracking in Google Analytics 4. Works on phone and desktop.',
     intro: 'Build tagged links for ads, emails and social posts so each visit shows its source in Analytics.',
@@ -691,6 +746,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'keyword-density-checker', name: 'Keyword Density Checker', category: 'seo', short: 'KW',
+    updated: '2026-12-14',
     title: 'Keyword Density Checker: Top Words and Phrases',
     description: 'Find the most used words and two- and three-word phrases in your text, with counts and density percentages. Works on phone and desktop.',
     intro: 'Check whether a page repeats a phrase too often or barely mentions its main topic.',
@@ -705,6 +761,7 @@ export const tools: Tool[] = [
   // Converters
   {
     slug: 'celsius-to-fahrenheit', name: 'Celsius to Fahrenheit Converter', category: 'converters', short: '°F',
+    updated: '2026-12-14',
     title: 'Celsius to Fahrenheit (°C to °F) Converter',
     description: 'Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly, with the formula and a quick reference table. Works on phone and desktop.',
     intro: 'Type a temperature in either box and the other updates. Kelvin is shown too.',
@@ -719,6 +776,7 @@ export const tools: Tool[] = [
   // Calculators
   {
     slug: 'percentage-calculator', name: 'Percentage Calculator', category: 'calculators', short: '%',
+    updated: '2026-12-14',
     title: 'Percentage Calculator: % of, % Change, % Ratio',
     description: 'Work out X% of a number, what percent one number is of another, and percentage increase or decrease. Free. Works on phone and desktop.',
     intro: 'Three common percentage questions in one place, each with the formula shown.',
@@ -731,6 +789,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'margin-calculator', name: 'Margin Calculator', category: 'calculators', short: '$%',
+    updated: '2026-12-14',
     title: 'Profit Margin Calculator: Margin, Markup, Price',
     description: 'Calculate profit margin, markup and selling price from cost and price, or find the price for a target margin. Works on phone and desktop.',
     intro: 'Enter your cost and selling price to see profit, margin and markup, or set a target margin to get the price.',
@@ -743,6 +802,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'salary-to-hourly-calculator', name: 'Salary to Hourly Calculator', category: 'calculators', short: '/hr',
+    updated: '2026-12-14',
     title: 'Salary to Hourly Calculator and Hourly to Salary',
     description: 'Convert annual salary to hourly, daily, weekly and monthly pay, or hourly wage to yearly salary, using your own hours and weeks.',
     intro: 'Convert pay between yearly, monthly, weekly, daily and hourly figures. Results are before tax.',

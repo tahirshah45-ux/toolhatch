@@ -1,15 +1,31 @@
 ---
 import Prose from '../layouts/Prose.astro';
-import { tools } from '../data/tools';
+import { tools, activeCategories } from '../data/tools';
+import { updates } from '../data/updates';
+import { formatDate } from '../lib/dates';
+const latest = updates[0];
 ---
 <Prose title="About ToolHatch" description="ToolHatch is a free collection of browser-based PDF, image, SEO and developer tools, created by Tahir Shah Bukhari and maintained by 911 Makers.">
-  <p>ToolHatch is a collection of {tools.length} free online tools for PDF files, images, text, SEO, developer work, conversions and everyday calculations. Each tool runs in your web browser, so the text and files you work with stay on your device.</p>
+  <p>ToolHatch is a collection of {tools.length} free online tools in {activeCategories().length} categories: PDF files, images, color, SEO, developer work, text, generators, unit conversions and everyday calculations. Each tool runs in your web browser, so the text and files you work with stay on your device.</p>
+
   <h2>Who runs ToolHatch</h2>
   <p>ToolHatch was created in November 2026 by Tahir Shah Bukhari and is maintained by <a href="https://911makers.com">911 Makers</a>, a design and digital services company that works with small businesses in the United States. The site is funded by advertising, which keeps every tool free to use.</p>
+
+  <h2>Why the tools run in your browser</h2>
+  <p>Many online tools upload your file to a server, process it there and send it back. ToolHatch does the work on your own device instead, using standard browser features and well-known open-source libraries. Contracts, ID scans, photos and private text are never sent to us.</p>
+
+  <h2>How we test each tool</h2>
+  <p>A tool is only listed when it works end to end. The processing code has automated tests that run on every change, for example checks that a Base64 round trip returns the original text and that unit conversions use the exact defined factors. Before a release, each changed tool is opened with real input on a desktop screen and a phone-sized screen. Calculators give estimates for general information and are not financial, tax or legal advice.</p>
+
+  <h2>How the pages are written</h2>
+  <p>Every tool page explains what the tool does, how to use it, its limits and the questions people ask most, with worked examples you can check yourself. We do not copy text from other tool sites, and each page shows the date it was last updated.</p>
+
+  <h2>Updates</h2>
+  <p>The site is updated regularly. The latest update was on {formatDate(latest.date)}: {latest.title.toLowerCase()}. The <a href="/whats-new/">What's new</a> page lists every change with its date.</p>
+
   <h2>Open source</h2>
-  <p>The code that processes your files is public on <a href="https://github.com/tahirshah45-ux/toolhatch">GitHub</a>. Anyone can read it, report problems or suggest new tools.</p>
-  <h2>How the tools work</h2>
-  <p>The processing code (the ToolHatch engine) is open source under the MIT License. It uses standard browser features such as the Web Crypto API and well-known open-source libraries, which are listed with their licenses in our repository.</p>
-  <h2>Accuracy</h2>
-  <p>We test each tool before it is published. Calculators give estimates for general information and are not financial, tax or legal advice.</p>
+  <p>The code that processes your files is public on <a href="https://github.com/tahirshah45-ux/toolhatch">GitHub</a> under the MIT License. Anyone can read it, report problems or suggest new tools. The open-source libraries we use are listed with their licenses in the repository.</p>
+
+  <h2>Contact</h2>
+  <p>Found a bug or want a tool we do not have yet? Use the <a href="/contact/">contact page</a>. Please include the tool name and your browser.</p>
 </Prose>

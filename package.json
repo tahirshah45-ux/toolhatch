@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/write-headers.mjs",
     "preview": "astro preview",
-    "check:tools": "node scripts/check-tools.mjs && node scripts/check-pdf.mjs && node scripts/check-image.mjs && node scripts/check-phase2.mjs",
+    "check:tools": "node scripts/check-tools.mjs && node scripts/check-content.mjs && node scripts/check-pdf.mjs && node scripts/check-image.mjs && node scripts/check-phase2.mjs",
     "readme:tools": "node scripts/readme-tools.mjs",
     "predev": "node scripts/copy-vendor-assets.mjs",
     "prebuild": "node scripts/copy-vendor-assets.mjs"

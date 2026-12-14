@@ -6,6 +6,7 @@ import { activeCategories, toolsIn, tools } from '../../data/tools';
 <Base title="All Free Online Tools" description={`Browse all ${tools.length} free ToolHatch tools by category: PDF, image, SEO, developer, text, generators, converters and calculators. No sign-up.`}>
   <div class="wrap page">
     <h1>All tools</h1>
+    <p class="lead">ToolHatch has {tools.length} free tools in {activeCategories().length} categories. Every tool runs in your browser, so your files and text stay on your device, and every tool page has a short guide with worked examples. See the newest additions on the <a href="/whats-new/">What's new</a> page.</p>
     {activeCategories().map((c) => (
       <section>
         <h2><a href={`/category/${c.id}/`}>{c.name} tools</a></h2>
@@ -18,6 +19,7 @@ import { activeCategories, toolsIn, tools } from '../../data/tools';
 <style>
   .page { padding-top: 40px; }
   h1 { font-size: 44px; }
+  .lead { font-size: 18px; color: var(--th-ink-2); max-width: 760px; }
   section { margin-top: 36px; }
   h2 { font-size: 26px; } h2 a { color: var(--th-ink); text-decoration: none; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
