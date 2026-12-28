@@ -19,3 +19,9 @@ ToolHatch is a standalone 911 Makers product. It is never merged into 911makers.
 
 ## Before a release
 `npm run check:tools`, `npm run build`, open each changed tool with real input on desktop and a 390 px phone width, check keyboard focus and contrast, check no console or CSP errors.
+
+## README stays designed (Founder, 2026-12-28)
+
+- The README on `main` is always designed and current, never text heavy: banner, badges, one-line nav, short sections, tables or diagrams.
+- Every PR that changes what this repo does, its setup or its usage also updates `README.md` in the same PR, keeping the design.
+- Reference style: the designed README in the `storyhatch` repo.
